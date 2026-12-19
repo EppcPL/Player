@@ -2,195 +2,410 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:,">
-<meta name="referrer" content="no-referrer-when-downgrade">
 <title>Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --accent: #e63c5a; --bar: rgba(10,10,14,.82); --fg: #f2f2f5; --muted: #a9a9b5; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: #000; color: var(--fg);
-    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
-  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :root {
+    --a1: #ff4f8b;            /* akcent (parametr c) */
+    --a2: #8b5cff;            /* drugi kolor gradientu (parametr c2) */
+    --glass: rgba(20, 17, 32, .58);
+    --glass-hi: rgba(255, 255, 255, .09);
+    --line: rgba(255, 255, 255, .12);
+    --fg: #f6f4fb;
+    --muted: #aaa4bd;
+    --ui: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --display: "Unbounded", "Onest", system-ui, sans-serif;
+    --r: 18px;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: #000; color: var(--fg); font: 500 14px/1.4 var(--ui); overflow: hidden; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--a1); outline-offset: 2px; border-radius: 10px; }
+  svg { display: block; }
 
-  /* ---------- player ---------- */
-  #wrap { position: relative; width: 100%; height: 100%; background: #000; user-select: none; }
+  /* ============ PLAYER ============ */
+  #wrap { position: relative; width: 100%; height: 100%; background: #000; overflow: hidden; user-select: none; container-type: size; }
   #wrap.fake-fs { position: fixed; inset: 0; z-index: 99999; }
-  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
-  canvas.JASSUB { z-index: 1; }
-  #wrap.subs-off canvas.JASSUB { visibility: hidden; }
   #wrap.idle { cursor: none; }
 
-  #title { position: absolute; left: 0; right: 0; top: 0; z-index: 3; padding: 12px 16px 28px;
-    background: linear-gradient(rgba(0,0,0,.7), transparent); font-weight: 600; font-size: 15px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .25s; pointer-events: none; }
-  #title:empty { display: none; }
+  /* ambient: rozmyta kopia obrazu w czarnych pasach */
+  #amb { position: absolute; inset: -12%; width: 124%; height: 124%; filter: blur(60px) saturate(1.6) brightness(.75);
+    opacity: 0; transition: opacity 1s; pointer-events: none; }
+  #wrap.ambient.started #amb { opacity: .9; }
 
-  #big { position: absolute; left: 50%; top: 50%; z-index: 3; width: 72px; height: 72px; margin: -36px 0 0 -36px;
-    border-radius: 50%; background: var(--accent); display: grid; place-items: center;
-    box-shadow: 0 6px 30px rgba(0,0,0,.5); transition: transform .15s, opacity .2s; }
-  #big:hover { transform: scale(1.08); }
-  #big svg { width: 34px; height: 34px; margin-left: 4px; }
-  #wrap.playing #big { opacity: 0; pointer-events: none; }
+  video#v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: transparent; }
+  canvas.JASSUB { z-index: 1; }
+  #wrap.subs-off canvas.JASSUB { visibility: hidden; }
 
-  #spin { position: absolute; left: 50%; top: 50%; z-index: 3; width: 48px; height: 48px; margin: -24px 0 0 -24px;
-    border: 4px solid rgba(255,255,255,.2); border-top-color: var(--accent); border-radius: 50%;
-    animation: r .8s linear infinite; display: none; pointer-events: none; }
+  /* górny pasek */
+  #top { position: absolute; left: 0; right: 0; top: 0; z-index: 4; padding: 16px 18px 40px; display: flex; gap: 12px; align-items: flex-start;
+    background: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,0)); transition: opacity .3s, transform .3s var(--ease); pointer-events: none; }
+  #title { font: 700 clamp(13px, 2.4cqw, 19px)/1.2 var(--display); letter-spacing: -.01em; text-wrap: balance; max-width: 70%;
+    text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+  #title small { display: block; font: 500 13px/1.3 var(--ui); color: var(--muted); margin-top: 4px; letter-spacing: 0; }
+  #top:empty, #title:empty { display: none; }
+
+  /* duży przycisk startu */
+  #big { position: absolute; left: 50%; top: 50%; z-index: 4; width: 92px; height: 92px; translate: -50% -50%;
+    border-radius: 50%; display: grid; place-items: center; color: #fff;
+    background: conic-gradient(from 210deg, var(--a1), var(--a2), var(--a1));
+    box-shadow: 0 0 0 10px rgba(255,255,255,.08), 0 18px 60px -10px var(--a1); transition: transform .25s var(--ease), opacity .3s; }
+  #big:hover { transform: scale(1.07); }
+  #big svg { width: 38px; height: 38px; margin-left: 5px; }
+  #wrap.started #big { opacity: 0; pointer-events: none; transform: scale(.6); }
+
+  #spin { position: absolute; left: 50%; top: 50%; z-index: 4; width: 64px; height: 64px; translate: -50% -50%; display: none; pointer-events: none; }
+  #spin svg { width: 100%; height: 100%; animation: r 1s linear infinite; }
   #wrap.loading #spin { display: block; }
-  #wrap.loading #big { opacity: 0; }
-  @keyframes r { to { transform: rotate(360deg); } }
+  @keyframes r { to { rotate: 360deg; } }
 
-  #flash { position: absolute; left: 50%; top: 22%; z-index: 4; transform: translateX(-50%);
-    background: var(--bar); padding: 6px 14px; border-radius: 6px; font-weight: 600;
-    opacity: 0; transition: opacity .3s; pointer-events: none; }
-  #flash.on { opacity: 1; transition: none; }
+  /* pop ikonka na środku (play/pauza/skok) */
+  .pop { position: absolute; z-index: 5; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(0,0,0,.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    translate: -50% -50%; pointer-events: none; animation: pop .55s var(--ease) forwards; }
+  .pop svg { width: 34px; height: 34px; }
+  .pop b { position: absolute; bottom: -22px; font: 700 12px var(--ui); white-space: nowrap; text-shadow: 0 1px 6px #000; }
+  @keyframes pop { 0% { opacity: 0; scale: .6; } 25% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1.25; } }
+  .ripple { position: absolute; z-index: 3; top: 0; bottom: 0; width: 40%; pointer-events: none; overflow: hidden; }
+  .ripple.l { left: 0; border-radius: 0 50% 50% 0 / 0 100% 100% 0; } .ripple.r { right: 0; border-radius: 50% 0 0 50% / 100% 0 0 100%; }
+  .ripple::after { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,.12); animation: fade .6s forwards; }
+  @keyframes fade { from { opacity: 1; } to { opacity: 0; } }
 
-  #ctrl { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 26px 10px 6px;
-    background: linear-gradient(transparent, rgba(0,0,0,.85)); transition: opacity .25s; }
-  #wrap.idle #ctrl, #wrap.idle #title { opacity: 0; pointer-events: none; }
+  /* toast */
+  #toast { position: absolute; left: 50%; top: 18%; z-index: 6; translate: -50% 0; padding: 8px 16px; border-radius: 999px;
+    background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--line);
+    font-weight: 600; opacity: 0; transition: opacity .35s, translate .35s var(--ease); pointer-events: none; white-space: nowrap; }
+  #toast.on { opacity: 1; translate: -50% 6px; transition: opacity .1s, translate .3s var(--ease); }
 
-  #seek { position: relative; height: 16px; margin: 0 6px 2px; cursor: pointer; touch-action: none; }
-  #seek .track { position: absolute; left: 0; right: 0; top: 6px; height: 4px; background: rgba(255,255,255,.22);
-    border-radius: 2px; transition: height .1s, top .1s; }
-  #seek:hover .track, #seek.drag .track { top: 5px; height: 6px; }
-  #seek .buf, #seek .prog { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; width: 0; }
-  #seek .buf { background: rgba(255,255,255,.35); }
-  #seek .prog { background: var(--accent); }
-  #seek .knob { position: absolute; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%;
-    background: var(--accent); transform: scale(0); transition: transform .1s; }
-  #seek:hover .knob, #seek.drag .knob { transform: scale(1); }
-  #tip { position: absolute; bottom: 20px; transform: translateX(-50%); background: var(--bar); padding: 3px 7px;
-    border-radius: 4px; font-size: 12px; font-variant-numeric: tabular-nums; display: none; pointer-events: none; }
-  #seek:hover #tip, #seek.drag #tip { display: block; }
+  /* pigułka 2x */
+  #fast { position: absolute; left: 50%; top: 16px; z-index: 6; translate: -50% -20px; opacity: 0; padding: 7px 14px 7px 12px; border-radius: 999px;
+    background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--line);
+    display: flex; gap: 8px; align-items: center; font: 700 13px var(--ui); transition: .25s var(--ease); pointer-events: none; }
+  #fast.on { opacity: 1; translate: -50% 0; }
+  #fast i { display: flex; } #fast i svg { width: 16px; height: 16px; animation: nudge .7s infinite; }
+  #fast i svg + svg { animation-delay: .15s; margin-left: -8px; }
+  @keyframes nudge { 50% { opacity: .35; } }
+
+  /* ============ wyspa kontrolek ============ */
+  #ctrl { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 5; padding: 6px 10px 6px; border-radius: var(--r);
+    background: var(--glass); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4);
+    border: 1px solid var(--line); box-shadow: 0 20px 50px -20px rgba(0,0,0,.8);
+    transition: opacity .3s, transform .35s var(--ease); }
+  #wrap.idle #ctrl { opacity: 0; transform: translateY(18px); pointer-events: none; }
+  #wrap.idle #top { opacity: 0; transform: translateY(-14px); }
+  #wrap:not(.started) #ctrl { opacity: 0; transform: translateY(18px); pointer-events: none; }
+
+  /* pasek przewijania */
+  #seek { position: relative; height: 22px; margin: 0 4px; cursor: pointer; touch-action: none; }
+  #seek .track { position: absolute; left: 0; right: 0; top: 50%; height: 5px; translate: 0 -50%; border-radius: 99px;
+    background: rgba(255,255,255,.16); transition: height .2s var(--ease); }
+  #seek:hover .track, #seek.drag .track { height: 9px; }
+  #seek .buf, #seek .prog { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; width: 0; }
+  #seek .buf { background: rgba(255,255,255,.22); }
+  #seek .prog { background: linear-gradient(90deg, var(--a2), var(--a1)); box-shadow: 0 0 14px -2px var(--a1); }
+  #seek .mark { position: absolute; top: 0; bottom: 0; background: rgba(255,255,255,.35); border-radius: 2px; mix-blend-mode: overlay; }
+  #seek .hov { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: rgba(255,255,255,.18); opacity: 0; }
+  #seek:hover .hov { opacity: 1; }
+  #seek .knob { position: absolute; top: 50%; width: 16px; height: 16px; translate: -50% -50%; border-radius: 50%; background: #fff;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--a1) 45%, transparent), 0 0 18px var(--a1); scale: 0; transition: scale .2s var(--ease); }
+  #seek:hover .knob, #seek.drag .knob { scale: 1; }
+  #prev { position: absolute; bottom: 30px; translate: -50% 0; display: none; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+  #seek:hover #prev, #seek.drag #prev { display: flex; }
+  #prev .shot { width: 176px; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000;
+    border: 2px solid rgba(255,255,255,.85); box-shadow: 0 12px 30px rgba(0,0,0,.6); }
+  #prev .shot.none { display: none; }
+  #prev video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #prev span { padding: 3px 9px; border-radius: 8px; background: rgba(0,0,0,.75); font: 600 12px var(--ui); font-variant-numeric: tabular-nums; }
+  #prev em { font-style: normal; color: var(--a1); margin-left: 6px; }
 
   .row { display: flex; align-items: center; gap: 2px; }
   .row .sp { flex: 1; }
-  .b { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 6px; opacity: .92; position: relative; }
-  .b:hover { opacity: 1; background: rgba(255,255,255,.08); }
-  .b svg { width: 24px; height: 24px; fill: currentColor; }
-  .b.off { opacity: .45; }
-  #time { padding: 0 8px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; font-size: 13px; }
-  #time b { color: var(--fg); font-weight: 500; }
+  .b { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: var(--fg); position: relative;
+    transition: background .15s, transform .15s var(--ease); }
+  .b:hover { background: var(--glass-hi); }
+  .b:active { transform: scale(.9); }
+  .b svg { width: 22px; height: 22px; }
+  .b.on::after { content: ""; position: absolute; bottom: 6px; left: 50%; width: 14px; height: 3px; translate: -50% 0; border-radius: 3px;
+    background: linear-gradient(90deg, var(--a2), var(--a1)); }
+  #bPlay { width: 46px; height: 46px; }
+  #bPlay svg { width: 26px; height: 26px; }
+  #time { padding: 0 10px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; font-size: 13px; }
+  #time b { color: var(--fg); font-weight: 600; }
+  #time .rem { display: none; }
+  #time.remaining .cur { display: none; } #time.remaining .rem { display: inline; }
+  #time { cursor: pointer; }
 
-  #vol { width: 0; overflow: hidden; transition: width .2s; display: flex; align-items: center; }
-  .volgrp:hover #vol, #vol:focus-within { width: 84px; }
-  #vol input { width: 76px; margin: 0 4px; accent-color: var(--accent); }
+  #volgrp { display: flex; align-items: center; }
+  #vol { width: 0; overflow: hidden; transition: width .3s var(--ease); display: flex; align-items: center; }
+  #volgrp:hover #vol, #vol:focus-within { width: 92px; }
+  #volR { -webkit-appearance: none; appearance: none; width: 80px; height: 5px; margin: 0 8px 0 4px; border-radius: 9px; cursor: pointer;
+    background: linear-gradient(90deg, var(--a1) var(--p, 100%), rgba(255,255,255,.2) var(--p, 100%)); }
+  #volR::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 0; }
+  #volR::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 0; }
 
-  .menu { position: absolute; right: 8px; bottom: 58px; z-index: 5; background: var(--bar); border-radius: 8px;
-    padding: 6px; min-width: 150px; display: none; backdrop-filter: blur(8px); }
-  .menu.open { display: block; }
-  .menu h4 { margin: 4px 8px 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-  .menu button { display: block; width: 100%; text-align: left; padding: 6px 10px; border-radius: 5px; }
-  .menu button:hover { background: rgba(255,255,255,.1); }
-  .menu button.sel { color: var(--accent); font-weight: 600; }
+  /* pomiń OP / ED */
+  #skip { position: absolute; right: 22px; bottom: 112px; z-index: 5; display: flex; align-items: center; gap: 10px;
+    padding: 12px 18px 12px 16px; border-radius: 14px; font: 700 14px var(--ui); color: #fff; overflow: hidden;
+    background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--line);
+    opacity: 0; translate: 20px 0; pointer-events: none; transition: opacity .3s, translate .4s var(--ease); }
+  #skip.on { opacity: 1; translate: 0 0; pointer-events: auto; }
+  #skip svg { width: 18px; height: 18px; }
+  #skip::before { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: var(--left, 0%);
+    background: linear-gradient(90deg, var(--a2), var(--a1)); }
+  #skip:hover { background: rgba(255,255,255,.16); }
+  #wrap.idle #skip { bottom: 22px; }
 
-  #err { position: absolute; inset: 0; z-index: 6; display: none; place-items: center; text-align: center;
-    padding: 24px; background: rgba(0,0,0,.85); }
+  /* wznów */
+  #resume { position: absolute; left: 22px; bottom: 112px; z-index: 5; display: flex; gap: 6px; align-items: center; padding: 6px;
+    border-radius: 14px; background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--line);
+    opacity: 0; translate: -20px 0; pointer-events: none; transition: opacity .3s, translate .4s var(--ease); }
+  #resume.on { opacity: 1; translate: 0 0; pointer-events: auto; }
+  #resume button { padding: 8px 12px; border-radius: 10px; font-weight: 600; }
+  #resume .go { background: linear-gradient(90deg, var(--a2), var(--a1)); }
+  #resume .x { color: var(--muted); } #resume .x:hover { color: var(--fg); }
+
+  /* menu */
+  .menu { position: absolute; right: 14px; bottom: 92px; z-index: 7; width: 290px; max-height: calc(100% - 120px); overflow: auto;
+    padding: 8px; border-radius: var(--r); background: rgba(20, 17, 32, .82); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--line); box-shadow: 0 30px 60px -20px rgba(0,0,0,.9);
+    opacity: 0; transform: translateY(10px) scale(.97); transform-origin: bottom right; pointer-events: none; transition: .22s var(--ease); scrollbar-width: thin; }
+  .menu.open { opacity: 1; transform: none; pointer-events: auto; }
+  .sec { padding: 8px 8px 10px; }
+  .sec + .sec { border-top: 1px solid var(--line); }
+  .sec h4 { margin: 0 0 8px; font: 600 12px var(--ui); color: var(--muted); }
+  .seg { display: flex; gap: 3px; padding: 3px; border-radius: 12px; background: rgba(255,255,255,.06); }
+  .seg button { flex: 1; padding: 7px 0; border-radius: 9px; font-size: 12.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .seg button:hover { color: var(--fg); }
+  .seg button.sel { background: #fff; color: #111; }
+  .list button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 8px 10px; border-radius: 10px; }
+  .list button:hover { background: var(--glass-hi); }
+  .list button::before { content: ""; width: 16px; height: 16px; flex: none; border-radius: 50%; border: 2px solid rgba(255,255,255,.3); }
+  .list button.sel::before { border: 5px solid var(--a1); }
+  .delay { display: flex; gap: 6px; align-items: center; }
+  .delay button { padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,.07); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .delay button:hover { background: rgba(255,255,255,.14); }
+  .delay output { flex: 1; text-align: center; font: 700 15px var(--display); font-variant-numeric: tabular-nums; }
+  .tog { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 8px 10px; border-radius: 10px; }
+  .tog:hover { background: var(--glass-hi); }
+  .tog i { width: 36px; height: 21px; border-radius: 99px; background: rgba(255,255,255,.2); position: relative; transition: .2s; }
+  .tog i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 15px; height: 15px; border-radius: 50%; background: #fff; transition: .25s var(--ease); }
+  .tog[aria-checked="true"] i { background: linear-gradient(90deg, var(--a2), var(--a1)); }
+  .tog[aria-checked="true"] i::after { left: 18px; }
+  .linkbtn { width: 100%; padding: 9px 10px; border-radius: 10px; text-align: left; display: flex; gap: 10px; align-items: center; }
+  .linkbtn:hover { background: var(--glass-hi); }
+  .linkbtn svg { width: 18px; height: 18px; color: var(--muted); }
+
+  /* następny odcinek */
+  #next { position: absolute; inset: 0; z-index: 8; display: none; place-items: center; background: rgba(0,0,0,.55);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  #next.on { display: grid; }
+  #next .card { text-align: center; display: grid; justify-items: center; gap: 14px; padding: 20px; }
+  #next .ring { position: relative; width: 112px; height: 112px; }
+  #next .ring svg { width: 100%; height: 100%; rotate: -90deg; }
+  #next .ring button { position: absolute; inset: 14px; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--a2), var(--a1)); }
+  #next .ring button svg { width: 36px; height: 36px; rotate: 0deg; margin-left: 4px; }
+  #next h3 { margin: 0; font: 700 clamp(16px, 3cqw, 24px) var(--display); }
+  #next p { margin: 0; color: var(--muted); }
+  #next .cancel { padding: 8px 16px; border-radius: 10px; background: rgba(255,255,255,.08); font-weight: 600; }
+
+  /* skróty */
+  #keys { position: absolute; inset: 0; z-index: 9; display: none; place-items: center; background: rgba(0,0,0,.6);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  #keys.on { display: grid; }
+  #keys .box { width: min(520px, 92%); max-height: 90%; overflow: auto; padding: 22px 24px; border-radius: 22px; background: rgba(20,17,32,.9); border: 1px solid var(--line); }
+  #keys h3 { margin: 0 0 14px; font: 700 18px var(--display); }
+  #keys dl { display: grid; grid-template-columns: auto 1fr; gap: 9px 16px; margin: 0; }
+  #keys dt { display: flex; gap: 4px; justify-content: flex-end; }
+  #keys kbd { min-width: 26px; padding: 3px 7px; border-radius: 7px; background: rgba(255,255,255,.1); border-bottom: 2px solid rgba(255,255,255,.18);
+    font: 600 12px var(--ui); text-align: center; }
+  #keys dd { margin: 0; color: var(--muted); align-self: center; }
+
+  #err { position: absolute; inset: 0; z-index: 10; display: none; place-items: center; text-align: center; padding: 24px; background: rgba(0,0,0,.8); }
   #err.on { display: grid; }
-  #err div { max-width: 460px; }
-  #err b { display: block; font-size: 17px; margin-bottom: 6px; }
-  #err small { color: var(--muted); word-break: break-all; }
+  #err .box { max-width: 460px; display: grid; gap: 8px; justify-items: center; }
+  #err .ico { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,79,139,.15); color: var(--a1); }
+  #err b { font: 700 17px var(--display); }
+  #err span { color: var(--muted); }
+  #err small { color: #6f6a80; word-break: break-all; font-size: 11px; }
 
-  #drop { position: absolute; inset: 10px; z-index: 7; border: 3px dashed var(--accent); border-radius: 14px;
-    display: none; place-items: center; font-size: 18px; font-weight: 600; background: rgba(0,0,0,.6); pointer-events: none; }
+  #drop { position: absolute; inset: 12px; z-index: 11; border: 2px dashed var(--a1); border-radius: 22px; display: none; place-items: center;
+    font: 700 18px var(--display); background: rgba(0,0,0,.6); pointer-events: none; }
   #wrap.dragover #drop { display: grid; }
 
-  @media (max-width: 480px) {
-    .b { width: 34px; height: 34px; } .b svg { width: 21px; height: 21px; }
-    #time { font-size: 12px; padding: 0 4px; } .hide-sm { display: none; }
+  @container (max-width: 560px) {
+    #ctrl { left: 8px; right: 8px; bottom: 8px; padding: 4px 6px; border-radius: 14px; }
+    .b { width: 36px; height: 36px; } .b svg { width: 20px; height: 20px; } #bPlay { width: 38px; height: 38px; }
+    .wide { display: none !important; }
+    #time { font-size: 12px; padding: 0 4px; }
+    #skip, #resume { bottom: 78px; } #skip { right: 10px; } #resume { left: 10px; }
+    .menu { right: 8px; bottom: 70px; width: min(290px, calc(100% - 16px)); }
+    #prev .shot { width: 128px; }
+    #big { width: 72px; height: 72px; } #big svg { width: 30px; height: 30px; }
   }
+  @container (max-height: 260px) { #top { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
-  /* ---------- generator (strona bez parametrów) ---------- */
-  #gen { display: none; height: 100%; overflow: auto; background: #111117; }
-  body.gen #gen { display: block; } body.gen #wrap { display: none; }
-  body.gen { overflow: auto; }
-  #gen main { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
-  #gen h1 { margin: 0 0 4px; font-size: 24px; } #gen p.lead { margin: 0 0 24px; color: var(--muted); }
-  #gen label { display: block; font-weight: 600; margin: 16px 0 6px; }
-  #gen label span { font-weight: 400; color: var(--muted); font-size: 13px; }
-  #gen input[type=text], #gen textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #2c2c38;
-    background: #1a1a22; color: var(--fg); font: 13px ui-monospace, Consolas, monospace; }
+  /* ============ GENERATOR ============ */
+  #gen { display: none; min-height: 100%; background: radial-gradient(1200px 600px at 85% -10%, color-mix(in srgb, var(--a2) 22%, transparent), transparent),
+    radial-gradient(900px 500px at -10% 110%, color-mix(in srgb, var(--a1) 16%, transparent), transparent), #0c0a14; }
+  body.gen { overflow: auto; } body.gen #gen { display: block; } body.gen #wrap { display: none; }
+  #gen main { max-width: 820px; margin: 0 auto; padding: 48px 22px 80px; }
+  #gen h1 { margin: 0 0 8px; font: 800 clamp(26px, 5vw, 40px)/1.05 var(--display); letter-spacing: -.02em; }
+  #gen .lead { margin: 0 0 30px; color: var(--muted); font-size: 15px; max-width: 60ch; }
+  #gen .card { padding: 22px; border-radius: 20px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+  #gen .card + .card { margin-top: 14px; }
+  #gen .card h2 { margin: 0 0 4px; font: 700 15px var(--display); }
+  #gen .card > p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+  #gen label { display: block; font-weight: 600; margin: 14px 0 6px; font-size: 13px; }
+  #gen label span { font-weight: 400; color: var(--muted); }
+  #gen input[type=text], #gen textarea { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line);
+    background: rgba(0,0,0,.35); color: var(--fg); font: 13px ui-monospace, Consolas, monospace; transition: border-color .15s; }
+  #gen input[type=text]:focus, #gen textarea:focus { outline: none; border-color: var(--a1); }
   #gen textarea { resize: vertical; min-height: 64px; }
   #gen .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
-  #gen .btn { margin-top: 10px; padding: 9px 16px; border-radius: 8px; background: var(--accent); font-weight: 600; }
-  #gen .btn.ghost { background: #2a2a35; }
-  #gen .out { margin-top: 26px; padding-top: 10px; border-top: 1px solid #2a2a35; }
-  #gen .prev { margin-top: 18px; aspect-ratio: 16/9; background: #000; border-radius: 8px; overflow: hidden; }
-  #gen .prev iframe { width: 100%; height: 100%; border: 0; }
-  #gen .note { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  @media (max-width: 560px) { #gen .two { grid-template-columns: 1fr; } }
+  #gen .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  #gen .btn { padding: 12px 20px; border-radius: 12px; font-weight: 700; background: linear-gradient(90deg, var(--a2), var(--a1)); }
+  #gen .btn.ghost { background: rgba(255,255,255,.08); }
+  #gen .out { margin-top: 14px; }
+  #gen .prev { margin-top: 18px; aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+  #gen .prev iframe { width: 100%; height: 100%; border: 0; display: block; }
 </style>
 </head>
 <body>
 
-<div id="wrap" class="subs-on" tabindex="-1">
+<div id="wrap" class="ambient" tabindex="-1">
+  <canvas id="amb" width="48" height="27"></canvas>
   <video id="v" playsinline preload="metadata"></video>
-  <div id="title"></div>
-  <button id="big" aria-label="Odtwórz"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></button>
-  <div id="spin"></div>
-  <div id="flash"></div>
+
+  <div id="top"><div id="title"></div></div>
+
+  <button id="big" aria-label="Odtwórz"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></button>
+  <div id="spin"><svg viewBox="0 0 50 50"><defs><linearGradient id="sg"><stop offset="0" stop-color="var(--a2)"/><stop offset="1" stop-color="var(--a1)"/></linearGradient></defs><circle cx="25" cy="25" r="20" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="4"/><circle cx="25" cy="25" r="20" fill="none" stroke="url(#sg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="60 200"/></svg></div>
+  <div id="toast"></div>
+  <div id="fast"><span>2×</span><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5l10 7-10 7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5l10 7-10 7z"/></svg></i></div>
+
+  <button id="skip"><span id="skipT">Pomiń opening</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l9 7-9 7z"/><path d="M19 5v14"/></svg></button>
+  <div id="resume"><button class="go" id="resGo">Wznów od 0:00</button><button class="x" id="resX" aria-label="Zamknij">Od początku</button></div>
 
   <div id="ctrl">
-    <div id="seek"><div class="track"><div class="buf"></div><div class="prog"></div><div class="knob"></div></div><div id="tip">0:00</div></div>
+    <div id="seek" role="slider" aria-label="Przewijanie" tabindex="0">
+      <div class="track"><div class="buf"></div><div class="hov"></div><div class="prog"></div><div id="marks"></div><div class="knob"></div></div>
+      <div id="prev"><div class="shot"><video id="pv" muted playsinline preload="none"></video></div><span id="prevT">0:00</span></div>
+    </div>
     <div class="row">
-      <button class="b" id="bPlay" title="Odtwórz / pauza (spacja)"></button>
-      <button class="b hide-sm" id="bBack" title="-10 s (J)"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.5" font-size="7" text-anchor="middle" font-weight="700" fill="currentColor">10</text></svg></button>
-      <button class="b hide-sm" id="bFwd" title="+10 s (L)"><svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="16.5" font-size="7" text-anchor="middle" font-weight="700" fill="currentColor">10</text></svg></button>
-      <div class="row volgrp">
-        <button class="b" id="bMute" title="Wycisz (M)"></button>
+      <button class="b" id="bPlay" aria-label="Odtwórz"></button>
+      <button class="b wide" id="bBack" aria-label="10 sekund wstecz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><text x="12.5" y="15.6" font-size="7.5" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Onest,system-ui">10</text></svg></button>
+      <button class="b wide" id="bFwd" aria-label="10 sekund do przodu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><text x="11.5" y="15.6" font-size="7.5" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Onest,system-ui">10</text></svg></button>
+      <div id="volgrp">
+        <button class="b" id="bMute" aria-label="Wycisz"></button>
         <div id="vol"><input id="volR" type="range" min="0" max="1" step="0.02" value="1" aria-label="Głośność"></div>
       </div>
-      <div id="time"><b id="tCur">0:00</b> / <span id="tDur">0:00</span></div>
+      <div id="time" title="Kliknij: pozostały czas"><span class="cur"><b id="tCur">0:00</b> / <span id="tDur">0:00</span></span><span class="rem"><b id="tRem">-0:00</b></span></div>
       <div class="sp"></div>
-      <button class="b" id="bSubs" title="Napisy (C)"><svg viewBox="0 0 24 24"><path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-8 7H9.5v-.5h-2v3h2V13H11v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1zm7 0h-1.5v-.5h-2v3h2V13H18v1a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1z"/></svg></button>
-      <button class="b" id="bSet" title="Ustawienia"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.9a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
-      <button class="b" id="bFs" title="Pełny ekran (F)"></button>
+      <button class="b" id="bSubs" aria-label="Napisy (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M7 13h4M13 13h4M7 16h7"/></svg></button>
+      <button class="b wide" id="bPip" aria-label="Obraz w obrazie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><rect x="12" y="11" width="7" height="6" rx="1.5" fill="currentColor" stroke="none"/></svg></button>
+      <button class="b" id="bSet" aria-label="Ustawienia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+      <button class="b" id="bFs" aria-label="Pełny ekran (F)"></button>
     </div>
   </div>
 
-  <div class="menu" id="menu">
-    <h4>Prędkość</h4><div id="speeds"></div>
-    <h4 id="trkH">Napisy</h4><div id="tracks"></div>
-    <button id="loadLocal">Wczytaj własne .ass…</button>
+  <div class="menu" id="menu" role="dialog" aria-label="Ustawienia">
+    <div class="sec"><h4>Prędkość</h4><div class="seg" id="speeds"></div></div>
+    <div class="sec" id="secTracks"><h4>Napisy</h4><div class="list" id="tracks"></div></div>
+    <div class="sec" id="secDelay"><h4>Opóźnienie napisów</h4>
+      <div class="delay"><button id="dM1">−1</button><button id="dM">−0,1</button><output id="dVal">0,0 s</output><button id="dP">+0,1</button><button id="dP1">+1</button></div>
+    </div>
+    <div class="sec">
+      <button class="tog" id="tAmb" role="switch" aria-checked="true"><span>Poświata ambient</span><i></i></button>
+      <button class="tog" id="tSkip" role="switch" aria-checked="false"><span>Automatycznie pomijaj OP/ED</span><i></i></button>
+      <button class="linkbtn" id="loadLocal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Wczytaj własne napisy</button>
+      <button class="linkbtn" id="showKeys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M7 14h10M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01"/></svg>Skróty klawiszowe</button>
+    </div>
   </div>
 
-  <div id="err"><div><b id="errT">Nie udało się wczytać odcinka</b><span id="errM"></span><br><small id="errU"></small></div></div>
-  <div id="drop">Upuść plik .ass / .ssa / .srt albo wideo</div>
+  <div id="next"><div class="card">
+    <div class="ring"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="52" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="5"/><circle id="nextArc" cx="56" cy="56" r="52" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+      <button id="nextGo" aria-label="Następny odcinek"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></button></div>
+    <h3 id="nextH">Następny odcinek</h3><p id="nextP">za 8 s</p>
+    <button class="cancel" id="nextX">Zostań tutaj</button>
+  </div></div>
+
+  <div id="keys"><div class="box"><h3>Skróty klawiszowe</h3><dl>
+    <dt><kbd>Spacja</kbd><kbd>K</kbd></dt><dd>Odtwórz / pauza</dd>
+    <dt><kbd>←</kbd><kbd>→</kbd></dt><dd>5 s wstecz / do przodu</dd>
+    <dt><kbd>J</kbd><kbd>L</kbd></dt><dd>10 s wstecz / do przodu</dd>
+    <dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Głośność</dd>
+    <dt><kbd>M</kbd></dt><dd>Wycisz</dd>
+    <dt><kbd>F</kbd></dt><dd>Pełny ekran</dd>
+    <dt><kbd>C</kbd></dt><dd>Napisy wł. / wył.</dd>
+    <dt><kbd>G</kbd><kbd>H</kbd></dt><dd>Napisy 0,1 s wcześniej / później</dd>
+    <dt><kbd>S</kbd></dt><dd>Pomiń opening lub ending</dd>
+    <dt><kbd>&lt;</kbd><kbd>&gt;</kbd></dt><dd>Wolniej / szybciej</dd>
+    <dt><kbd>,</kbd><kbd>.</kbd></dt><dd>Klatka wstecz / do przodu (na pauzie)</dd>
+    <dt><kbd>0</kbd>–<kbd>9</kbd></dt><dd>Skok do 0–90%</dd>
+    <dt>przytrzymaj</dt><dd>Obraz wciśnięty = podgląd 2×</dd>
+    <dt><kbd>?</kbd></dt><dd>Ta lista</dd>
+  </dl></div></div>
+
+  <div id="err"><div class="box"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9.5"/></svg></div>
+    <b id="errT">Nie da się wczytać odcinka</b><span id="errM"></span><small id="errU"></small></div></div>
+  <div id="drop">Upuść napisy (.ass, .ssa, .srt) albo plik wideo</div>
   <input type="file" id="file" accept=".ass,.ssa,.srt,video/*" hidden>
 </div>
 
 <div id="gen"><main>
-  <h1>Generator osadzenia</h1>
-  <p class="lead">Wklej link do odcinka i napisów — dostaniesz kod <code>&lt;iframe&gt;</code> do wklejenia na dowolną stronę.</p>
+  <h1>Osadź odcinek z napisami</h1>
+  <p class="lead">Wklej link do wideo i napisów .ass. Dostaniesz kod &lt;iframe&gt;, który wklejasz na dowolną stronę.</p>
 
-  <label>Wideo (.mp4 / .webm) <span>— link z Dropboxa, GitHub Releases, własnego serwera albo ścieżka względna, np. <code>odcinki/ep01.mp4</code></span></label>
-  <input type="text" id="gV" placeholder="https://github.com/USER/REPO/releases/download/odcinki/ep01.mp4">
+  <section class="card">
+    <h2>Pliki</h2>
+    <p>Wideo musi mieć bezpośredni link (.mp4 z H.264 i AAC). Linki z Dropboxa i GitHuba możesz wklejać bez zmian.</p>
+    <label for="gV">Wideo</label>
+    <input type="text" id="gV" placeholder="https://www.dropbox.com/scl/fi/…/odcinek.mp4?rlkey=…&dl=0">
+    <label for="gS">Napisy <span>— jeden link na linię; nazwę ścieżki dodasz tak: Polskie | link</span></label>
+    <textarea id="gS" placeholder="napisy/ep01.ass"></textarea>
+    <label for="gF">Fonty <span>— opcjonalnie, .ttf / .otf / .woff2, jeden na linię</span></label>
+    <textarea id="gF" placeholder="fonty/MojFont.ttf"></textarea>
+  </section>
 
-  <label>Napisy .ass <span>(opcjonalnie; kilka wersji = jeden link na linię, możesz dodać nazwę: <code>Polskie | link</code>)</span></label>
-  <textarea id="gS" placeholder="napisy/ep01.ass"></textarea>
+  <section class="card">
+    <h2>Odcinek</h2>
+    <p>Czasy openingu i endingu wpisz jak na zegarze, np. 1:30-3:00. Pojawi się wtedy przycisk pomijania.</p>
+    <div class="two">
+      <div><label for="gT">Tytuł</label><input type="text" id="gT" placeholder="Nazwa anime"></div>
+      <div><label for="gE">Podtytuł</label><input type="text" id="gE" placeholder="Odcinek 1 — tytuł odcinka"></div>
+      <div><label for="gOp">Opening</label><input type="text" id="gOp" placeholder="1:30-3:00"></div>
+      <div><label for="gEd">Ending</label><input type="text" id="gEd" placeholder="21:40-23:10"></div>
+      <div><label for="gN">Następny odcinek <span>— link do playera</span></label><input type="text" id="gN" placeholder="https://…/player/?v=…"></div>
+      <div><label for="gP">Miniaturka</label><input type="text" id="gP" placeholder="miniaturki/ep01.jpg"></div>
+    </div>
+  </section>
 
-  <label>Dodatkowe fonty <span>(opcjonalnie, .ttf/.otf/.woff2 — jeden na linię; fonty wbudowane w .ass działają same)</span></label>
-  <textarea id="gF" placeholder="fonty/MojFont.ttf"></textarea>
+  <section class="card">
+    <h2>Wygląd</h2>
+    <div class="two">
+      <div><label for="gC">Kolory akcentu <span>— hex, jeden lub dwa</span></label><input type="text" id="gC" placeholder="ff4f8b, 8b5cff"></div>
+      <div><label for="gO">Przesunięcie napisów <span>— s, minus = wcześniej</span></label><input type="text" id="gO" placeholder="0"></div>
+    </div>
+    <div class="btns"><button class="btn" id="gGo">Generuj kod</button></div>
+  </section>
 
-  <div class="two">
-    <div><label>Tytuł <span>(opcjonalnie)</span></label><input type="text" id="gT" placeholder="Nazwa anime — odcinek 1"></div>
-    <div><label>Miniaturka <span>(opcjonalnie)</span></label><input type="text" id="gP" placeholder="miniaturki/ep01.jpg"></div>
-  </div>
-  <div class="two">
-    <div><label>Kolor akcentu <span>(hex bez #)</span></label><input type="text" id="gC" placeholder="e63c5a"></div>
-    <div><label>Opóźnienie napisów <span>(sekundy, np. -0.5)</span></label><input type="text" id="gO" placeholder="0"></div>
-  </div>
-
-  <button class="btn" id="gGo">Generuj</button>
-
-  <div class="out" id="gOut" hidden>
-    <label>Link do playera</label>
-    <input type="text" id="gLink" readonly>
-    <label>Kod do osadzenia</label>
+  <section class="card out" id="gOut" hidden>
+    <h2>Gotowe</h2>
+    <label for="gCode">Kod do wklejenia</label>
     <textarea id="gCode" readonly rows="4"></textarea>
-    <button class="btn" id="gCopy">Kopiuj kod</button>
-    <button class="btn ghost" id="gCopyL">Kopiuj link</button>
+    <label for="gLink">Bezpośredni link</label>
+    <input type="text" id="gLink" readonly>
+    <div class="btns"><button class="btn" id="gCopy">Kopiuj kod</button><button class="btn ghost" id="gCopyL">Kopiuj link</button></div>
     <div class="prev"><iframe id="gPrev" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
-  </div>
+  </section>
 </main></div>
 
 <script type="module">
@@ -198,47 +413,57 @@ const $ = s => document.querySelector(s);
 const q = new URLSearchParams(location.search);
 const BASE = new URL('.', location.href);
 
-/* Zamienia linki "github.com/.../blob/..." na bezpośrednie i rozwiązuje ścieżki względne */
+/* linki github.com/.../blob/... i Dropbox -> bezpośrednie; ścieżki względne -> pełne */
 function fixUrl(u) {
   if (!u) return u;
   u = u.trim();
   const m = u.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/(.+)$/);
   if (m) return `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}`;
-  // Dropbox: link "udostępnij" (?dl=0) -> bezpośredni plik (?raw=1), rlkey zostaje
   if (/^https?:\/\/(www\.)?dropbox\.com\//.test(u)) {
     const d = new URL(u); d.searchParams.delete('dl'); d.searchParams.set('raw', '1'); return d.href;
   }
   return new URL(u, BASE).href;
 }
 const nameOf = u => decodeURIComponent(u.split('?')[0].split('/').pop() || 'napisy');
+const parseT = s => { if (!s) return NaN; const p = String(s).trim().replace(',', '.').split(':').map(Number);
+  return p.reduce((a, x) => a * 60 + x, 0); };
+const parseRange = s => { if (!s) return null; const [a, b] = s.split('-').map(parseT); return isFinite(a) && isFinite(b) && b > a ? [a, b] : null; };
+function setAccent(c) {
+  const hex = (c || '').split(/[,\s]+/).map(x => x.replace(/[^0-9a-f]/gi, '')).filter(x => [3, 6, 8].includes(x.length));
+  if (hex[0]) document.documentElement.style.setProperty('--a1', '#' + hex[0]);
+  if (hex[1]) document.documentElement.style.setProperty('--a2', '#' + hex[1]);
+}
+setAccent(q.get('c') + ',' + (q.get('c2') || ''));
 
 /* ======================= GENERATOR ======================= */
 if (!q.get('v')) {
   document.body.classList.add('gen');
-  document.title = 'Generator osadzenia playera';
+  document.title = 'Osadź odcinek z napisami';
   const lines = el => $(el).value.split('\n').map(s => s.trim()).filter(Boolean);
+  $('#gC').addEventListener('input', e => setAccent(e.target.value));
   $('#gGo').onclick = () => {
     const v = $('#gV').value.trim();
     if (!v) { $('#gV').focus(); return; }
     const p = new URLSearchParams();
     p.set('v', v);
-    for (const l of lines('#gS')) {
-      const i = l.indexOf(' | ');
-      if (i > 0) { p.append('s', l.slice(i + 3).trim()); p.append('sl', l.slice(0, i).trim()); }
-      else { p.append('s', l); p.append('sl', ''); }
-    }
-    if (![...p.getAll('sl')].some(Boolean)) p.delete('sl');
+    const sub = lines('#gS'), labels = [];
+    for (const l of sub) { const i = l.indexOf(' | ');
+      if (i > 0) { p.append('s', l.slice(i + 3).trim()); labels.push(l.slice(0, i).trim()); } else { p.append('s', l); labels.push(''); } }
+    if (labels.some(Boolean)) labels.forEach(x => p.append('sl', x));
     for (const f of lines('#gF')) p.append('f', f);
-    for (const [k, id] of [['t', '#gT'], ['p', '#gP'], ['c', '#gC'], ['o', '#gO']]) {
-      const val = $(id).value.trim().replace(/^#/, ''); if (val && val !== '0') p.set(k, val);
+    for (const [k, id] of [['t', '#gT'], ['e', '#gE'], ['op', '#gOp'], ['ed', '#gEd'], ['next', '#gN'], ['p', '#gP'], ['o', '#gO']]) {
+      const val = $(id).value.trim(); if (val && val !== '0') p.set(k, val.replace(/\s/g, k === 'op' || k === 'ed' ? '' : ' '));
     }
+    const cs = $('#gC').value.split(/[,\s]+/).map(x => x.replace(/[^0-9a-f]/gi, '')).filter(Boolean);
+    if (cs[0]) p.set('c', cs[0]); if (cs[1]) p.set('c2', cs[1]);
     const link = location.origin + location.pathname + '?' + p.toString();
     $('#gLink').value = link;
-    $('#gCode').value = `<iframe src="${link.replace(/&/g, '&amp;')}" width="800" height="450" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="max-width:100%;aspect-ratio:16/9;height:auto"></iframe>`;
+    $('#gCode').value = `<iframe src="${link.replace(/&/g, '&amp;')}" width="800" height="450" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="max-width:100%;aspect-ratio:16/9;height:auto;border-radius:12px"></iframe>`;
     $('#gPrev').src = link;
     $('#gOut').hidden = false;
+    $('#gOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
-  const copy = (el, btn) => { navigator.clipboard?.writeText($(el).value); const b = $(btn), t = b.textContent; b.textContent = 'Skopiowano ✓'; setTimeout(() => b.textContent = t, 1400); };
+  const copy = (el, btn) => { navigator.clipboard?.writeText($(el).value); const b = $(btn), t = b.textContent; b.textContent = 'Skopiowano'; setTimeout(() => b.textContent = t, 1400); };
   $('#gCopy').onclick = () => copy('#gCode', '#gCopy');
   $('#gCopyL').onclick = () => copy('#gLink', '#gCopyL');
 }
@@ -246,71 +471,72 @@ if (!q.get('v')) {
 /* ======================= PLAYER ======================= */
 else {
   const wrap = $('#wrap'), v = $('#v');
-  const ico = {
-    play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
-    pause: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
-    vol: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>',
-    mute: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm18.3 1.4-1.4-1.4L17.5 11.4 15.1 9l-1.4 1.4 2.4 2.4-2.4 2.4 1.4 1.4 2.4-2.4 2.4 2.4 1.4-1.4-2.4-2.4z"/></svg>',
-    fs: '<svg viewBox="0 0 24 24"><path d="M5 5h5v2H7v3H5zm9 0h5v5h-2V7h-3zM5 14h2v3h3v2H5zm12 0h2v5h-5v-2h3z"/></svg>',
-    fsx: '<svg viewBox="0 0 24 24"><path d="M8 5h2v5H5V8h3zm6 0h2v3h3v2h-5zM5 14h5v5H8v-3H5zm9 0h5v2h-3v3h-2z"/></svg>'
+  const I = {
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="4" width="4.5" height="16" rx="1.6"/><rect x="14" y="4" width="4.5" height="16" rx="1.6"/></svg>',
+    vol: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+    volLow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/></svg>',
+    mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
+    fs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></svg>',
+    fsx: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v3.5A1.5 1.5 0 0 1 7.5 9H4M20 9h-3.5A1.5 1.5 0 0 1 15 7.5V4M15 20v-3.5a1.5 1.5 0 0 1 1.5-1.5H20M4 15h3.5A1.5 1.5 0 0 1 9 16.5V20"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12l-8.5-6zM21 6v12l-8.5-6z"/></svg>',
+    fwd: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 6v12l8.5-6zM3 6v12l8.5-6z"/></svg>'
   };
 
-  // --- parametry ---
+  // ---- parametry ----
   const src = fixUrl(q.get('v'));
   const subs = q.getAll('s').map(fixUrl);
   const subLabels = q.getAll('sl');
   const fonts = q.getAll('f').map(fixUrl);
-  const offset = parseFloat(q.get('o') || '0') || 0;
-  if (q.get('c')) document.documentElement.style.setProperty('--accent', '#' + q.get('c').replace(/[^0-9a-f]/gi, '').slice(0, 8));
-  if (q.get('t')) { $('#title').textContent = q.get('t'); document.title = q.get('t'); }
+  let subDelay = parseFloat((q.get('o') || '0').replace(',', '.')) || 0;
+  const OP = parseRange(q.get('op')), ED = parseRange(q.get('ed'));
+  const NEXT = q.get('next') ? fixUrl(q.get('next')) : null;
+  if (q.get('t') && q.get('notitle') !== '1') {
+    $('#title').textContent = q.get('t');
+    if (q.get('e')) { const s = document.createElement('small'); s.textContent = q.get('e'); $('#title').append(s); }
+    document.title = q.get('t') + (q.get('e') ? ' — ' + q.get('e') : '');
+  }
   if (q.get('p')) v.poster = fixUrl(q.get('p'));
   if (q.get('autoplay') === '1') { v.autoplay = true; v.muted = true; }
-  if (q.get('notitle') === '1') $('#title').remove();
 
   const store = { get(k) { try { return localStorage.getItem('pl_' + k); } catch { return null; } },
                   set(k, val) { try { localStorage.setItem('pl_' + k, val); } catch {} } };
 
-  // --- napisy (JASSUB = libass w WebAssembly) ---
-  let jassub = null, JASSUB = null, curTrack = -1;
+  // ---- napisy (JASSUB = libass w WebAssembly) ----
+  let jassub = null, curTrack = -1, lastTrack = 0;
   const tracks = subs.map((u, i) => ({ url: u, label: subLabels[i] || nameOf(u) }));
 
-  async function loadJassub() {
-    if (JASSUB) return JASSUB;
-    JASSUB = (await import('./jassub/jassub.js')).default;
-    return JASSUB;
-  }
   async function setTrack(i, content) {
     try {
-      if (i < 0 && content == null) { wrap.classList.add('subs-off'); curTrack = -1; renderTracks(); return; }
-      const J = await loadJassub();
-      const opt = content != null ? { subContent: content } : { subUrl: tracks[i].url };
+      if (i < 0) { wrap.classList.add('subs-off'); curTrack = -1; renderTracks(); return; }
+      const J = (await import('./jassub/jassub.js')).default;
       if (jassub) {
         if (content != null) await jassub.renderer.setTrack(content);
         else await jassub.renderer.setTrackByUrl(tracks[i].url);
       } else {
         const lib = new URL('./jassub/', import.meta.url).href;
         jassub = new J({
-          video: v, ...opt,
+          video: v, ...(content != null ? { subContent: content } : { subUrl: tracks[i].url }),
           workerUrl: lib + 'worker.js',
-          wasmUrl: lib + 'jassub-worker.wasm',
-          modernWasmUrl: lib + 'jassub-worker-modern.wasm',
-          wasmWorkerUrl: lib + 'jassub-worker.js',
-          modernWasmWorkerUrl: lib + 'jassub-worker-modern.js',
-          fonts, timeOffset: offset,
-          queryFonts: 'localandremote'
+          wasmUrl: lib + 'jassub-worker.wasm', modernWasmUrl: lib + 'jassub-worker-modern.wasm',
+          wasmWorkerUrl: lib + 'jassub-worker.js', modernWasmWorkerUrl: lib + 'jassub-worker-modern.js',
+          fonts, timeOffset: -subDelay, queryFonts: 'localandremote'
         });
         await jassub.ready;
       }
-      curTrack = i;
+      curTrack = lastTrack = i;
       wrap.classList.remove('subs-off');
       renderTracks();
-    } catch (e) {
-      console.error(e);
-      flash('Nie udało się wczytać napisów');
-    }
+    } catch (e) { console.error(e); toast('Nie udało się wczytać napisów'); }
+  }
+  function setDelay(d, show = true) {
+    subDelay = Math.round(d * 10) / 10;
+    if (jassub) { jassub.timeOffset = -subDelay; if (jassub._lastDemandTime) { try { jassub._demandRender(true)?.catch?.(() => {}); } catch {} } }
+    const txt = (subDelay > 0 ? '+' : '') + subDelay.toFixed(1).replace('.', ',') + ' s';
+    $('#dVal').textContent = txt;
+    if (show) toast('Opóźnienie napisów: ' + txt);
   }
 
-  // SRT -> ASS (żeby .srt też działało przez ten sam renderer)
   function srtToAss(srt) {
     const t = s => { const m = s.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/); if (!m) return '0:00:00.00';
       return `${+m[1]}:${m[2]}:${m[3]}.${m[4].padEnd(3, '0').slice(0, 2)}`; };
@@ -323,152 +549,281 @@ else {
     }).filter(Boolean).join('\n');
     return `[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,72,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,3.5,1.5,2,60,60,55,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n${ev}\n`;
   }
-
   async function loadLocalFile(file) {
     if (!file) return;
-    if (file.type.startsWith('video/')) { v.src = URL.createObjectURL(file); v.play().catch(() => {}); flash(file.name); return; }
+    if (file.type.startsWith('video/')) { v.src = URL.createObjectURL(file); $('#pv').removeAttribute('src'); v.play().catch(() => {}); toast(file.name); return; }
     let text = await file.text();
     if (/\.srt$/i.test(file.name)) text = srtToAss(text);
     tracks.push({ url: null, label: file.name, content: text });
     await setTrack(tracks.length - 1, text);
-    flash('Wczytano: ' + file.name);
+    toast('Wczytano ' + file.name);
   }
 
-  // --- wideo ---
+  // ---- wideo ----
   v.src = src;
   const vol = parseFloat(store.get('vol')); if (!isNaN(vol)) v.volume = vol;
   if (store.get('muted') === '1' && !v.autoplay) v.muted = true;
-  if (tracks.length && store.get('subs') !== 'off') setTrack(0);
-  else if (tracks.length) { curTrack = -1; wrap.classList.add('subs-off'); }
+  if (tracks.length && store.get('subs') !== 'off') setTrack(0); else wrap.classList.add('subs-off');
 
-  // --- UI ---
-  const fmt = s => { if (!isFinite(s)) return '0:00'; s = Math.floor(s);
+  // ---- helpers ----
+  const fmt = s => { if (!isFinite(s) || s < 0) s = 0; s = Math.floor(s);
     const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0');
     return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
-  let flashT;
-  function flash(msg) { const f = $('#flash'); f.textContent = msg; f.classList.add('on');
-    clearTimeout(flashT); flashT = setTimeout(() => f.classList.remove('on'), 900); }
+  let toastT;
+  function toast(msg) { const f = $('#toast'); f.textContent = msg; f.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => f.classList.remove('on'), 1100); }
+  function pop(icon, label, x = 50, y = 50) {
+    const d = document.createElement('div'); d.className = 'pop'; d.style.left = x + '%'; d.style.top = y + '%';
+    d.innerHTML = icon + (label ? `<b>${label}</b>` : ''); wrap.append(d); setTimeout(() => d.remove(), 600);
+  }
 
-  const updPlay = () => { $('#bPlay').innerHTML = v.paused ? ico.play : ico.pause; wrap.classList.toggle('playing', !v.paused); };
-  const updVol = () => { $('#bMute').innerHTML = v.muted || v.volume === 0 ? ico.mute : ico.vol; $('#volR').value = v.muted ? 0 : v.volume; };
-  const updFs = () => { $('#bFs').innerHTML = isFs() ? ico.fsx : ico.fs; };
+  // ---- stan UI ----
+  const updPlay = () => { $('#bPlay').innerHTML = v.paused ? I.play : I.pause; $('#bPlay').setAttribute('aria-label', v.paused ? 'Odtwórz' : 'Pauza'); };
+  const updVol = () => {
+    const m = v.muted || v.volume === 0;
+    $('#bMute').innerHTML = m ? I.mute : v.volume < .5 ? I.volLow : I.vol;
+    $('#volR').value = m ? 0 : v.volume; $('#volR').style.setProperty('--p', (m ? 0 : v.volume * 100) + '%');
+  };
+  function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement) || wrap.classList.contains('fake-fs'); }
+  const updFs = () => { $('#bFs').innerHTML = isFs() ? I.fsx : I.fs; };
   const updTime = () => {
     const d = v.duration || 0;
-    $('#tCur').textContent = fmt(v.currentTime); $('#tDur').textContent = fmt(d);
+    $('#tCur').textContent = fmt(v.currentTime); $('#tDur').textContent = fmt(d); $('#tRem').textContent = '-' + fmt(d - v.currentTime);
     const p = d ? v.currentTime / d * 100 : 0;
     $('#seek .prog').style.width = p + '%'; $('#seek .knob').style.left = p + '%';
     let b = 0; for (let i = 0; i < v.buffered.length; i++) if (v.buffered.start(i) <= v.currentTime + 1) b = v.buffered.end(i);
     $('#seek .buf').style.width = (d ? b / d * 100 : 0) + '%';
+    $('#seek').setAttribute('aria-valuetext', fmt(v.currentTime) + ' z ' + fmt(d));
   };
   updPlay(); updVol(); updFs();
-  $('#bSubs').style.display = tracks.length ? '' : 'none';
+  if (store.get('remain') === '1') $('#time').classList.add('remaining');
+  $('#time').onclick = () => { $('#time').classList.toggle('remaining'); store.set('remain', $('#time').classList.contains('remaining') ? '1' : '0'); };
 
-  const toggle = () => { if (v.paused) v.play().catch(err => console.warn(err)); else v.pause(); };
-  const skip = s => { v.currentTime = Math.max(0, Math.min((v.duration || 0), v.currentTime + s)); flash((s > 0 ? '+' : '') + s + ' s'); };
+  // znaczniki OP/ED na pasku
+  function drawMarks() {
+    const d = v.duration; if (!d) return; $('#marks').innerHTML = '';
+    for (const r of [OP, ED]) if (r) { const m = document.createElement('div'); m.className = 'mark';
+      m.style.left = r[0] / d * 100 + '%'; m.style.width = (r[1] - r[0]) / d * 100 + '%'; $('#marks').append(m); }
+  }
 
-  v.addEventListener('play', updPlay); v.addEventListener('pause', updPlay);
-  v.addEventListener('timeupdate', updTime); v.addEventListener('progress', updTime);
-  v.addEventListener('loadedmetadata', updTime); v.addEventListener('durationchange', updTime);
+  const toggle = () => { if (v.paused) v.play().catch(e => console.warn(e)); else v.pause(); };
+  const skip = s => { v.currentTime = Math.max(0, Math.min(v.duration || 0, v.currentTime + s)); };
+
+  v.addEventListener('play', () => { updPlay(); wrap.classList.add('started'); });
+  v.addEventListener('pause', updPlay);
+  v.addEventListener('timeupdate', () => { updTime(); checkSkip(); savePos(); });
+  v.addEventListener('progress', updTime);
+  v.addEventListener('loadedmetadata', () => { updTime(); drawMarks(); offerResume(); });
+  v.addEventListener('durationchange', () => { updTime(); drawMarks(); });
   v.addEventListener('volumechange', () => { updVol(); store.set('vol', v.volume); store.set('muted', v.muted ? '1' : '0'); });
-  v.addEventListener('waiting', () => wrap.classList.add('loading'));
-  v.addEventListener('seeking', () => wrap.classList.add('loading'));
+  for (const e of ['waiting', 'seeking']) v.addEventListener(e, () => wrap.classList.add('loading'));
   for (const e of ['playing', 'canplay', 'seeked', 'pause']) v.addEventListener(e, () => wrap.classList.remove('loading'));
+  v.addEventListener('ended', onEnded);
   v.addEventListener('error', () => {
-    const codes = { 2: 'Błąd sieci.', 3: 'Nie da się zdekodować pliku (sprawdź kodek: H.264 + AAC w .mp4).', 4: 'Plik nie istnieje albo format nie jest obsługiwany.' };
+    const codes = { 2: 'Problem z połączeniem. Sprawdź internet i odśwież stronę.', 3: 'Przeglądarka nie umie zdekodować pliku. Użyj MP4 z H.264 i dźwiękiem AAC.', 4: 'Plik nie istnieje, link wygasł albo format nie jest obsługiwany.' };
     $('#errM').textContent = codes[v.error?.code] || ''; $('#errU').textContent = src; $('#err').classList.add('on');
   });
 
-  $('#big').onclick = toggle; $('#bPlay').onclick = toggle;
-  $('#bBack').onclick = () => skip(-10); $('#bFwd').onclick = () => skip(10);
+  $('#big').onclick = () => { toggle(); };
+  $('#bPlay').onclick = toggle;
+  $('#bBack').onclick = () => { skip(-10); pop(I.back, '−10 s', 25); };
+  $('#bFwd').onclick = () => { skip(10); pop(I.fwd, '+10 s', 75); };
   $('#bMute').onclick = () => { v.muted = !v.muted; if (!v.muted && v.volume === 0) v.volume = .5; };
   $('#volR').oninput = e => { v.volume = +e.target.value; v.muted = v.volume === 0; };
 
-  // klik w obraz = play/pauza, dwuklik = pełny ekran
-  let clickT;
-  v.addEventListener('click', () => { clearTimeout(clickT); clickT = setTimeout(toggle, 220); });
-  v.addEventListener('dblclick', () => { clearTimeout(clickT); toggleFs(); });
+  // ---- ambient ----
+  const amb = $('#amb'), actx = amb.getContext('2d');
+  let ambOn = store.get('amb') !== '0';
+  wrap.classList.toggle('ambient', ambOn); $('#tAmb').setAttribute('aria-checked', ambOn);
+  setInterval(() => { if (ambOn && !v.paused && v.readyState >= 2 && !document.hidden) { try { actx.drawImage(v, 0, 0, 48, 27); } catch {} } }, 180);
+  v.addEventListener('seeked', () => { if (ambOn) try { actx.drawImage(v, 0, 0, 48, 27); } catch {} });
+  $('#tAmb').onclick = () => { ambOn = !ambOn; wrap.classList.toggle('ambient', ambOn); $('#tAmb').setAttribute('aria-checked', ambOn); store.set('amb', ambOn ? '1' : '0'); };
 
-  // pasek przewijania
-  const seek = $('#seek');
+  // ---- kliknięcia w obraz: klik = pauza, dwuklik = pełny ekran; dotyk: dwuklik po bokach = ±10 s; przytrzymanie = 2× ----
+  let clickT, holdT, holding = false, lastTap = 0, prevRate = 1;
+  const isTouch = e => e.pointerType === 'touch';
+  v.addEventListener('pointerdown', e => {
+    holdT = setTimeout(() => { if (v.paused) return; holding = true; prevRate = v.playbackRate; v.playbackRate = 2; $('#fast').classList.add('on'); }, 450);
+  });
+  const endHold = () => { clearTimeout(holdT); if (holding) { v.playbackRate = prevRate; $('#fast').classList.remove('on'); setTimeout(() => holding = false, 0); return true; } return false; };
+  v.addEventListener('pointerleave', endHold);
+  v.addEventListener('pointerup', e => {
+    if (endHold()) { e.preventDefault(); return; }
+    const r = wrap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+    if (isTouch(e)) {
+      const now = Date.now();
+      if (now - lastTap < 300 && (x < .35 || x > .65)) {
+        clearTimeout(clickT); const fwd = x > .5; skip(fwd ? 10 : -10);
+        const rp = document.createElement('div'); rp.className = 'ripple ' + (fwd ? 'r' : 'l'); wrap.append(rp); setTimeout(() => rp.remove(), 650);
+        pop(fwd ? I.fwd : I.back, fwd ? '+10 s' : '−10 s', fwd ? 80 : 20); lastTap = 0; return;
+      }
+      lastTap = now;
+      // pojedynczy tap: pokaż/ukryj kontrolki
+      clickT = setTimeout(() => { if (wrap.classList.contains('idle')) wake(); else if (!v.paused) { wrap.classList.add('idle'); wrap.classList.remove('ui'); } }, 300);
+      return;
+    }
+    clearTimeout(clickT);
+    clickT = setTimeout(() => { toggle(); pop(v.paused ? I.pause : I.play); }, 220);
+  });
+  v.addEventListener('dblclick', e => { clearTimeout(clickT); toggleFs(); });
+
+  // ---- pasek przewijania + podgląd klatki ----
+  const seek = $('#seek'), pv = $('#pv'), prev = $('#prev');
+  let pvT = 0, pvWant = -1, pvBusy = false, pvOk = true;
+  pv.addEventListener('error', () => { pvOk = false; prev.querySelector('.shot').classList.add('none'); });
+  pv.addEventListener('seeked', () => { pvBusy = false; if (pvWant >= 0 && Math.abs(pv.currentTime - pvWant) > .5) seekPv(pvWant); });
+  function seekPv(t) { pvWant = t; if (pvBusy || !pvOk) return; pvBusy = true; pv.currentTime = t; }
   const pct = e => { const r = seek.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); };
-  seek.addEventListener('pointermove', e => { const p = pct(e); $('#tip').style.left = p * 100 + '%'; $('#tip').textContent = fmt(p * (v.duration || 0));
-    if (seek.classList.contains('drag')) v.currentTime = p * (v.duration || 0); });
-  seek.addEventListener('pointerdown', e => { seek.setPointerCapture(e.pointerId); seek.classList.add('drag'); v.currentTime = pct(e) * (v.duration || 0); });
+  function hover(e) {
+    const p = pct(e), t = p * (v.duration || 0), r = seek.getBoundingClientRect();
+    const w = prev.offsetWidth || 180, x = Math.min(Math.max(p * r.width, w / 2 - 4), r.width - w / 2 + 4);
+    prev.style.left = x + 'px'; $('#seek .hov').style.width = p * 100 + '%';
+    let lbl = fmt(t); if (OP && t >= OP[0] && t < OP[1]) lbl += '<em>Opening</em>'; else if (ED && t >= ED[0] && t < ED[1]) lbl += '<em>Ending</em>';
+    $('#prevT').innerHTML = lbl;
+    if (e.pointerType !== 'touch' && pvOk && v.duration) { if (!pv.src) { pv.preload = 'metadata'; pv.src = v.currentSrc || src; } seekPv(t); }
+  }
+  seek.addEventListener('pointermove', e => { hover(e); if (seek.classList.contains('drag')) v.currentTime = pct(e) * (v.duration || 0); });
+  seek.addEventListener('pointerdown', e => { seek.setPointerCapture(e.pointerId); seek.classList.add('drag'); hover(e); v.currentTime = pct(e) * (v.duration || 0); });
   seek.addEventListener('pointerup', () => seek.classList.remove('drag'));
+  seek.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { skip(-5); e.preventDefault(); e.stopPropagation(); } if (e.key === 'ArrowRight') { skip(5); e.preventDefault(); e.stopPropagation(); } });
 
-  // pełny ekran — na całym kontenerze, żeby napisy (canvas) też były widoczne
-  function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement) || wrap.classList.contains('fake-fs'); }
+  // ---- pomijanie OP/ED ----
+  let autoSkip = store.get('autoskip') === '1', skipRange = null, skipped = new Set();
+  $('#tSkip').setAttribute('aria-checked', autoSkip);
+  $('#tSkip').style.display = OP || ED ? '' : 'none';
+  $('#tSkip').onclick = () => { autoSkip = !autoSkip; $('#tSkip').setAttribute('aria-checked', autoSkip); store.set('autoskip', autoSkip ? '1' : '0'); };
+  function checkSkip() {
+    const t = v.currentTime; let r = null, name = '';
+    if (OP && t >= OP[0] && t < OP[1] - 1) { r = OP; name = 'opening'; } else if (ED && t >= ED[0] && t < ED[1] - 1) { r = ED; name = 'ending'; }
+    if (r && autoSkip && !skipped.has(name) && !v.paused) { skipped.add(name); v.currentTime = r[1]; toast('Pominięto ' + name); r = null; }
+    skipRange = r;
+    $('#skip').classList.toggle('on', !!r);
+    if (r) { $('#skipT').textContent = 'Pomiń ' + name; $('#skip').style.setProperty('--left', (1 - (t - r[0]) / (r[1] - r[0])) * 100 + '%'); }
+  }
+  const doSkip = () => { if (skipRange) { v.currentTime = skipRange[1]; $('#skip').classList.remove('on'); } };
+  $('#skip').onclick = doSkip;
+
+  // ---- wznawianie ----
+  const posKey = 'pos:' + src.split('?')[0];
+  let lastSave = 0;
+  function savePos() { const now = Date.now(); if (now - lastSave < 4000) return; lastSave = now;
+    const d = v.duration; if (!d) return; if (v.currentTime > 20 && v.currentTime < d - 90) store.set(posKey, v.currentTime.toFixed(1)); else store.set(posKey, ''); }
+  function offerResume() {
+    const t = parseFloat(store.get(posKey)); if (!(t > 20) || t > v.duration - 30) return;
+    $('#resGo').textContent = 'Wznów od ' + fmt(t); $('#resume').classList.add('on');
+    const hide = () => $('#resume').classList.remove('on');
+    $('#resGo').onclick = () => { v.currentTime = t; v.play().catch(() => {}); hide(); };
+    $('#resX').onclick = hide; setTimeout(hide, 12000);
+  }
+
+  // ---- następny odcinek ----
+  let nextTimer = null;
+  function onEnded() {
+    store.set(posKey, '');
+    if (!NEXT) return;
+    $('#nextH').textContent = 'Następny odcinek'; $('#next').classList.add('on');
+    let left = 8; const arc = $('#nextArc'), C = 326.7;
+    const tick = () => { $('#nextP').textContent = `Start za ${left} s`; arc.style.transition = 'stroke-dashoffset 1s linear'; arc.style.strokeDashoffset = C * (left - 1) / 8; };
+    arc.style.transition = 'none'; arc.style.strokeDashoffset = C; requestAnimationFrame(tick);
+    nextTimer = setInterval(() => { left--; if (left <= 0) { clearInterval(nextTimer); location.href = NEXT; } else tick(); }, 1000);
+  }
+  $('#nextGo').onclick = () => { if (NEXT) location.href = NEXT; };
+  $('#nextX').onclick = () => { clearInterval(nextTimer); $('#next').classList.remove('on'); };
+
+  // ---- pełny ekran (cały kontener, żeby napisy też były) ----
   async function toggleFs() {
     if (isFs()) {
       if (wrap.classList.contains('fake-fs')) wrap.classList.remove('fake-fs');
       else (document.exitFullscreen || document.webkitExitFullscreen).call(document);
     } else {
       const req = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
-      if (req) { try { await req.call(wrap); } catch { wrap.classList.add('fake-fs'); } }
-      else wrap.classList.add('fake-fs'); // iPhone: brak Fullscreen API dla diva
+      if (req) { try { await req.call(wrap); } catch { wrap.classList.add('fake-fs'); } } else wrap.classList.add('fake-fs');
       try { await screen.orientation?.lock?.('landscape'); } catch {}
     }
-    setTimeout(updFs, 50);
+    setTimeout(updFs, 60);
   }
   $('#bFs').onclick = toggleFs;
   document.addEventListener('fullscreenchange', updFs); document.addEventListener('webkitfullscreenchange', updFs);
 
-  // menu
+  // ---- PiP ----
+  if (!document.pictureInPictureEnabled) $('#bPip').style.display = 'none';
+  $('#bPip').onclick = async () => { try { if (document.pictureInPictureElement) await document.exitPictureInPicture(); else { await v.requestPictureInPicture(); toast('W okienku napisy .ass nie są widoczne'); } } catch {} };
+
+  // ---- menu ----
   const menu = $('#menu');
-  $('#bSet').onclick = e => { e.stopPropagation(); menu.classList.toggle('open'); };
-  document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.classList.remove('open'); });
+  const openMenu = o => { menu.classList.toggle('open', o); $('#bSet').classList.toggle('on', o); };
+  $('#bSet').onclick = e => { e.stopPropagation(); openMenu(!menu.classList.contains('open')); };
+  document.addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !$('#bSet').contains(e.target)) openMenu(false); });
   const speeds = [0.5, 0.75, 1, 1.25, 1.5, 2];
   function renderSpeeds() { $('#speeds').innerHTML = ''; for (const s of speeds) { const b = document.createElement('button');
-    b.textContent = s === 1 ? 'Normalna' : s + '×'; b.className = v.playbackRate === s ? 'sel' : '';
+    b.textContent = s + '×'; b.className = v.playbackRate === s ? 'sel' : '';
     b.onclick = () => { v.playbackRate = s; renderSpeeds(); }; $('#speeds').append(b); } }
+  v.addEventListener('ratechange', () => { if (!holding) renderSpeeds(); });
   function renderTracks() {
     const box = $('#tracks'); box.innerHTML = '';
-    $('#bSubs').style.display = tracks.length ? '' : 'none';
-    $('#bSubs').classList.toggle('off', curTrack < 0);
-    $('#trkH').style.display = tracks.length ? '' : 'none';
-    if (!tracks.length) return;
+    const has = tracks.length > 0;
+    $('#bSubs').style.display = has ? '' : 'none';
+    $('#bSubs').classList.toggle('on', curTrack >= 0);
+    $('#secTracks').style.display = has ? '' : 'none';
+    $('#secDelay').style.display = has ? '' : 'none';
+    if (!has) return;
     const add = (label, i) => { const b = document.createElement('button'); b.textContent = label; b.className = curTrack === i ? 'sel' : '';
       b.onclick = () => { store.set('subs', i < 0 ? 'off' : 'on'); setTrack(i, i >= 0 ? tracks[i].content : undefined); }; box.append(b); };
     add('Wyłączone', -1); tracks.forEach((t, i) => add(t.label, i));
   }
-  renderSpeeds(); renderTracks();
+  renderSpeeds(); renderTracks(); setDelay(subDelay, false);
+  $('#dM').onclick = () => setDelay(subDelay - .1); $('#dP').onclick = () => setDelay(subDelay + .1);
+  $('#dM1').onclick = () => setDelay(subDelay - 1); $('#dP1').onclick = () => setDelay(subDelay + 1);
+  $('#dVal').onclick = () => setDelay(0);
   const toggleSubs = () => {
     if (!tracks.length) return;
-    if (curTrack >= 0) { setTrack(-1); store.set('subs', 'off'); flash('Napisy: wył.'); }
-    else { const i = Math.max(0, lastTrack); setTrack(i, tracks[i].content); store.set('subs', 'on'); flash('Napisy: wł.'); }
+    if (curTrack >= 0) { setTrack(-1); store.set('subs', 'off'); toast('Napisy wyłączone'); }
+    else { const i = Math.min(lastTrack, tracks.length - 1); setTrack(i, tracks[i].content); store.set('subs', 'on'); toast('Napisy włączone'); }
   };
-  let lastTrack = 0;
   $('#bSubs').onclick = toggleSubs;
-  setInterval(() => { if (curTrack >= 0) lastTrack = curTrack; }, 500);
+  $('#showKeys').onclick = () => { openMenu(false); $('#keys').classList.add('on'); };
+  $('#keys').onclick = () => $('#keys').classList.remove('on');
 
-  // własny plik: menu + przeciągnij i upuść
+  // własne pliki
   $('#loadLocal').onclick = () => $('#file').click();
   $('#file').onchange = e => loadLocalFile(e.target.files[0]);
   wrap.addEventListener('dragover', e => { e.preventDefault(); wrap.classList.add('dragover'); });
-  wrap.addEventListener('dragleave', e => { if (e.target === wrap || !wrap.contains(e.relatedTarget)) wrap.classList.remove('dragover'); });
+  wrap.addEventListener('dragleave', e => { if (!wrap.contains(e.relatedTarget)) wrap.classList.remove('dragover'); });
   wrap.addEventListener('drop', e => { e.preventDefault(); wrap.classList.remove('dragover'); loadLocalFile(e.dataTransfer.files[0]); });
 
-  // chowanie kontrolek
+  // ---- chowanie UI + podnoszenie napisów nad wyspę ----
   let idleT;
-  const wake = () => { wrap.classList.remove('idle'); clearTimeout(idleT);
-    idleT = setTimeout(() => { if (!v.paused && !menu.classList.contains('open')) wrap.classList.add('idle'); }, 2600); };
-  wrap.addEventListener('pointermove', wake); wrap.addEventListener('pointerdown', wake); v.addEventListener('play', wake);
-  v.addEventListener('pause', () => wrap.classList.remove('idle'));
+  function wake() {
+    wrap.classList.remove('idle'); wrap.classList.add('ui'); clearTimeout(idleT);
+    idleT = setTimeout(() => { if (!v.paused && !menu.classList.contains('open') && !seek.classList.contains('drag')) { wrap.classList.add('idle'); wrap.classList.remove('ui'); } }, 2800);
+  }
+  wrap.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') wake(); });
+  $('#ctrl').addEventListener('pointerdown', wake);
+  v.addEventListener('play', wake);
+  v.addEventListener('pause', () => { wrap.classList.remove('idle'); wrap.classList.add('ui'); });
 
-  // klawiatura
+  // ---- klawiatura ----
   document.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if ($('#keys').classList.contains('on')) { $('#keys').classList.remove('on'); e.preventDefault(); return; }
     const k = e.key.toLowerCase(); let hit = true;
-    if (k === ' ' || k === 'k') toggle();
-    else if (k === 'arrowleft') skip(-5); else if (k === 'arrowright') skip(5);
-    else if (k === 'j') skip(-10); else if (k === 'l') skip(10);
-    else if (k === 'arrowup') { v.muted = false; v.volume = Math.min(1, v.volume + .05); flash(Math.round(v.volume * 100) + '%'); }
-    else if (k === 'arrowdown') { v.volume = Math.max(0, v.volume - .05); flash(Math.round(v.volume * 100) + '%'); }
+    if (k === ' ' || k === 'k') { toggle(); pop(v.paused ? I.pause : I.play); }
+    else if (k === 'arrowleft') { skip(-5); pop(I.back, '−5 s', 25); }
+    else if (k === 'arrowright') { skip(5); pop(I.fwd, '+5 s', 75); }
+    else if (k === 'j') { skip(-10); pop(I.back, '−10 s', 25); }
+    else if (k === 'l') { skip(10); pop(I.fwd, '+10 s', 75); }
+    else if (k === 'arrowup') { v.muted = false; v.volume = Math.min(1, v.volume + .05); toast('Głośność ' + Math.round(v.volume * 100) + '%'); }
+    else if (k === 'arrowdown') { v.volume = Math.max(0, v.volume - .05); toast('Głośność ' + Math.round(v.volume * 100) + '%'); }
     else if (k === 'm') v.muted = !v.muted;
     else if (k === 'f') toggleFs();
     else if (k === 'c') toggleSubs();
+    else if (k === 'g') setDelay(subDelay - .1);
+    else if (k === 'h') setDelay(subDelay + .1);
+    else if (k === 's') doSkip();
+    else if (e.key === '>' || e.key === '<') { const i = speeds.indexOf(v.playbackRate); const n = speeds[Math.max(0, Math.min(speeds.length - 1, (i < 0 ? 2 : i) + (e.key === '>' ? 1 : -1)))]; v.playbackRate = n; toast('Prędkość ' + n + '×'); }
     else if (k === ',' && v.paused) v.currentTime -= 1 / 24;
     else if (k === '.' && v.paused) v.currentTime += 1 / 24;
+    else if (e.key === '?') $('#keys').classList.add('on');
+    else if (k === 'escape') openMenu(false);
     else if (/^[0-9]$/.test(k)) v.currentTime = (v.duration || 0) * (+k / 10);
     else hit = false;
     if (hit) { e.preventDefault(); wake(); }
