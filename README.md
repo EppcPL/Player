@@ -34,6 +34,7 @@ Linki z Dropboxa (`?dl=0`) i `github.com/.../blob/...` są zamieniane automatycz
 - Odliczanie do następnego odcinka
 - Przytrzymanie obrazu przyspiesza do 2×
 - Na telefonie dwuklik po lewej lub prawej stronie przewija o 10 s
+- Napisy dialogowe same podskakują nad pasek, kiedy kontrolki są widoczne (znaki z \pos zostają na miejscu); do wyłączenia w ⚙
 - Regulacja opóźnienia napisów w ⚙ (klawisze G / H)
 - Klik w czas przełącza na czas pozostały
 - Własne napisy .ass/.srt: przeciągnij plik na player albo wybierz go w ⚙
