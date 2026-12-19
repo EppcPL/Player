@@ -533,7 +533,7 @@ else {
         });
         await jassub.ready;
       }
-      origStyles = await jassub.renderer.getStyles();
+      curContent = content;
       curTrack = lastTrack = i;
       wrap.classList.remove('subs-off');
       renderTracks();
@@ -541,7 +541,10 @@ else {
     } catch (e) { console.error(e); toast('Nie udało się wczytać napisów'); }
   }
   // ---- napisy nad paskiem: podnosimy MarginV stylów wyrównanych do dołu (znaki z \\pos zostają na miejscu) ----
-  let origStyles = [], playResY = 288, liftApplied = 0, liftOn = store.get('lift') !== '0', liftBusy = false;
+  // Podnosimy MarginV stylów wyrównanych do dołu, przerabiając tekst napisów i podmieniając całą ścieżkę naraz.
+  // Dzięki temu warstwy (np. tekst + obramowania karaoke w osobnych stylach) zawsze ruszają się razem,
+  // a znaki z \pos albo wyrównane do góry zostają na miejscu.
+  let curContent = null, playResY = 288, liftApplied = 0, liftOn = store.get('lift') !== '0', liftBusy = false, liftT;
   function liftUnits() {
     if (!liftOn || !wrap.classList.contains('ui') || !wrap.classList.contains('started')) return 0;
     const W = wrap.clientWidth, H = wrap.clientHeight, vw = v.videoWidth || 16, vh = v.videoHeight || 9;
@@ -549,15 +552,29 @@ else {
     const need = $('#ctrl').offsetHeight + 14 + 6 - barBottom;   // ile wyspa wchodzi na obraz
     return need > 0 ? Math.round(need / frameH * playResY) : 0;
   }
-  async function applyLift() {
-    if (!jassub || !origStyles.length || curTrack < 0) return;
-    const u = liftUnits(); if (u === liftApplied || liftBusy) return;
+  function liftText(txt, u) {
+    if (!u) return txt;
+    let inStyles = false, fmt = null;
+    return txt.split(/\r?\n/).map(line => {
+      const t = line.trim();
+      if (/^\[.*\]$/.test(t)) { inStyles = /^\[v4\+?\s*styles\]$/i.test(t); return line; }
+      if (!inStyles) return line;
+      if (/^format\s*:/i.test(t)) { fmt = t.slice(t.indexOf(':') + 1).split(',').map(x => x.trim().toLowerCase()); return line; }
+      if (!fmt || !/^style\s*:/i.test(t)) return line;
+      const ai = fmt.indexOf('alignment'), mi = fmt.indexOf('marginv'); if (ai < 0 || mi < 0) return line;
+      const c = line.indexOf(':'), parts = line.slice(c + 1).split(',');
+      if (![1, 2, 3].includes(parseInt(parts[ai]))) return line;
+      parts[mi] = String((parseFloat(parts[mi]) || 0) + u);
+      return line.slice(0, c + 1) + parts.join(',');
+    }).join('\n');
+  }
+  function applyLift() { clearTimeout(liftT); liftT = setTimeout(doLift, 60); }
+  async function doLift() {
+    if (!jassub || curContent == null || curTrack < 0 || liftBusy) return;
+    const u = liftUnits(); if (u === liftApplied) return;
     liftBusy = true;
     try {
-      for (let k = 0; k < origStyles.length; k++) {
-        const st = origStyles[k]; if (![1, 2, 3].includes(st.Alignment)) continue;
-        await jassub.renderer.setStyle({ ...st, MarginV: st.MarginV + u }, k);
-      }
+      await jassub.renderer.setTrack(liftText(curContent, u));   // jedna operacja = wszystkie style naraz
       liftApplied = u;
       if (jassub._lastDemandTime) { try { await jassub._demandRender(true); } catch {} }
     } catch (e) { console.warn(e); }
