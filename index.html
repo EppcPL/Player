@@ -162,7 +162,7 @@
   <h1>Generator osadzenia</h1>
   <p class="lead">Wklej link do odcinka i napisów — dostaniesz kod <code>&lt;iframe&gt;</code> do wklejenia na dowolną stronę.</p>
 
-  <label>Wideo (.mp4 / .webm) <span>— link z GitHub Releases, GitHub Pages albo ścieżka względna, np. <code>odcinki/ep01.mp4</code></span></label>
+  <label>Wideo (.mp4 / .webm) <span>— link z Dropboxa, GitHub Releases, własnego serwera albo ścieżka względna, np. <code>odcinki/ep01.mp4</code></span></label>
   <input type="text" id="gV" placeholder="https://github.com/USER/REPO/releases/download/odcinki/ep01.mp4">
 
   <label>Napisy .ass <span>(opcjonalnie; kilka wersji = jeden link na linię, możesz dodać nazwę: <code>Polskie | link</code>)</span></label>
@@ -204,6 +204,10 @@ function fixUrl(u) {
   u = u.trim();
   const m = u.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/(.+)$/);
   if (m) return `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}`;
+  // Dropbox: link "udostępnij" (?dl=0) -> bezpośredni plik (?raw=1), rlkey zostaje
+  if (/^https?:\/\/(www\.)?dropbox\.com\//.test(u)) {
+    const d = new URL(u); d.searchParams.delete('dl'); d.searchParams.set('raw', '1'); return d.href;
+  }
   return new URL(u, BASE).href;
 }
 const nameOf = u => decodeURIComponent(u.split('?')[0].split('/').pop() || 'napisy');
