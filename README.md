@@ -38,6 +38,7 @@ Linki z Dropboxa (`?dl=0`) i `github.com/.../blob/...` są zamieniane automatycz
 - Regulacja opóźnienia napisów w ⚙ (klawisze G / H)
 - Klik w czas przełącza na czas pozostały
 - Własne napisy .ass/.srt: przeciągnij plik na player albo wybierz go w ⚙
+- Małe okienko (PiP) razem z napisami .ass w Chrome i Edge; w innych przeglądarkach zwykłe okienko bez napisów
 - Lista skrótów pod klawiszem `?`
 
 ## Przygotowanie odcinka (ffmpeg)

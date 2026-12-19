@@ -345,6 +345,7 @@
     <dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Głośność</dd>
     <dt><kbd>M</kbd></dt><dd>Wycisz</dd>
     <dt><kbd>F</kbd></dt><dd>Pełny ekran</dd>
+    <dt><kbd>P</kbd></dt><dd>Małe okienko (z napisami)</dd>
     <dt><kbd>C</kbd></dt><dd>Napisy wł. / wył.</dd>
     <dt><kbd>G</kbd><kbd>H</kbd></dt><dd>Napisy 0,1 s wcześniej / później</dd>
     <dt><kbd>S</kbd></dt><dd>Pomiń opening lub ending</dd>
@@ -410,7 +411,8 @@
 </main></div>
 
 <script type="module">
-const $ = s => document.querySelector(s);
+let ROOT = document;  // przy okienku PiP elementy playera siedzą w innym dokumencie
+const $ = s => ROOT.querySelector(s) || document.querySelector(s);
 const q = new URLSearchParams(location.search);
 const BASE = new URL('.', location.href);
 
@@ -783,14 +785,62 @@ else {
   document.addEventListener('fullscreenchange', updFs); document.addEventListener('webkitfullscreenchange', updFs);
 
   // ---- PiP ----
-  if (!document.pictureInPictureEnabled) $('#bPip').style.display = 'none';
-  $('#bPip').onclick = async () => { try { if (document.pictureInPictureElement) await document.exitPictureInPicture(); else { await v.requestPictureInPicture(); toast('W okienku napisy .ass nie są widoczne'); } } catch {} };
+  // ---- okienko (PiP) ----
+  // Chrome/Edge: przenosimy cały player do okienka (Document PiP), więc napisy .ass jadą razem z obrazem.
+  // Inne przeglądarki: zwykły PiP samego wideo (tam napisów .ass nie da się pokazać).
+  let pipWin = null;
+  const docPip = 'documentPictureInPicture' in window;
+  if (!docPip && !document.pictureInPictureEnabled) $('#bPip').style.display = 'none';
+  async function togglePip() {
+    if (pipWin) { pipWin.close(); return; }
+    if (!docPip) {
+      try { if (document.pictureInPictureElement) await document.exitPictureInPicture(); else { await v.requestPictureInPicture(); toast('W zwykłym okienku napisy .ass nie są widoczne'); } } catch {}
+      return;
+    }
+    try {
+      const ar = (v.videoWidth && v.videoHeight) ? v.videoWidth / v.videoHeight : 16 / 9;
+      const w = Math.min(640, Math.round(screen.availWidth * .4));
+      pipWin = await documentPictureInPicture.requestWindow({ width: w, height: Math.round(w / ar) });
+    } catch (e) { console.warn(e); return; }
+    const pd = pipWin.document;
+    for (const ss of document.styleSheets) {
+      try { const st = pd.createElement('style'); st.textContent = [...ss.cssRules].map(r => r.cssText).join('\n'); pd.head.append(st); }
+      catch { if (ss.href) { const l = pd.createElement('link'); l.rel = 'stylesheet'; l.href = ss.href; pd.head.append(l); } }
+    }
+    pd.title = document.title;
+    const ph = document.createElement('div');
+    ph.style.cssText = 'position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:14px;background:#000;color:#aaa4bd;font:600 15px var(--ui);text-align:center;padding:20px';
+    ph.innerHTML = '<span>Odcinek gra w małym okienku</span><button style="padding:10px 18px;border-radius:12px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--a2),var(--a1))">Wróć tutaj</button>';
+    ph.querySelector('button').onclick = () => pipWin?.close();
+    wrap.before(ph);
+    pd.body.append(wrap);
+    ROOT = pd;
+    pd.addEventListener('keydown', onKey);
+    pd.addEventListener('pointerdown', closeMenuOutside);
+    pipWin.addEventListener('resize', () => { resub(); });
+    $('#bPip').classList.add('on'); $('#bFs').style.display = 'none';
+    pipWin.addEventListener('pagehide', () => {
+      ph.replaceWith(wrap); ROOT = document; pipWin = null;
+      $('#bPip').classList.remove('on'); $('#bFs').style.display = '';
+      setTimeout(() => { resub(); }, 50);
+    });
+    setTimeout(() => { resub(); }, 50);
+  }
+  $('#bPip').onclick = togglePip;
+
+  // ---- zmiana ekranu / skali / pełnego ekranu: przelicz pozycję napisów ----
+  const resub = () => { if (jassub) jassub.ready.then(() => jassub.resize()).then(applyLift).catch(() => {}); };
+  (function watchDpr() { const m = matchMedia(`(resolution: ${devicePixelRatio}dppx)`); m.addEventListener('change', () => { resub(); watchDpr(); }, { once: true }); })();
+  for (const e of ['fullscreenchange', 'webkitfullscreenchange', 'visibilitychange']) document.addEventListener(e, () => setTimeout(resub, 80));
+  window.addEventListener('resize', () => setTimeout(resub, 80));
+  v.addEventListener('loadedmetadata', resub); v.addEventListener('resize', resub);
 
   // ---- menu ----
   const menu = $('#menu');
   const openMenu = o => { menu.classList.toggle('open', o); $('#bSet').classList.toggle('on', o); };
   $('#bSet').onclick = e => { e.stopPropagation(); openMenu(!menu.classList.contains('open')); };
-  document.addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !$('#bSet').contains(e.target)) openMenu(false); });
+  function closeMenuOutside(e) { if (!menu.contains(e.target) && !$('#bSet').contains(e.target)) openMenu(false); }
+  document.addEventListener('pointerdown', closeMenuOutside);
   const speeds = [0.5, 0.75, 1, 1.25, 1.5, 2];
   function renderSpeeds() { $('#speeds').innerHTML = ''; for (const s of speeds) { const b = document.createElement('button');
     b.textContent = s + '×'; b.className = v.playbackRate === s ? 'sel' : '';
@@ -841,7 +891,7 @@ else {
   v.addEventListener('play', () => applyLift());
 
   // ---- klawiatura ----
-  document.addEventListener('keydown', e => {
+  function onKey(e) {
     if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
     if ($('#keys').classList.contains('on')) { $('#keys').classList.remove('on'); e.preventDefault(); return; }
     const k = e.key.toLowerCase(); let hit = true;
@@ -853,7 +903,8 @@ else {
     else if (k === 'arrowup') { v.muted = false; v.volume = Math.min(1, v.volume + .05); toast('Głośność ' + Math.round(v.volume * 100) + '%'); }
     else if (k === 'arrowdown') { v.volume = Math.max(0, v.volume - .05); toast('Głośność ' + Math.round(v.volume * 100) + '%'); }
     else if (k === 'm') v.muted = !v.muted;
-    else if (k === 'f') toggleFs();
+    else if (k === 'f') { if (!pipWin) toggleFs(); }
+    else if (k === 'p') togglePip();
     else if (k === 'c') toggleSubs();
     else if (k === 'g') setDelay(subDelay - .1);
     else if (k === 'h') setDelay(subDelay + .1);
@@ -866,7 +917,8 @@ else {
     else if (/^[0-9]$/.test(k)) v.currentTime = (v.duration || 0) * (+k / 10);
     else hit = false;
     if (hit) { e.preventDefault(); wake(); }
-  });
+  }
+  document.addEventListener('keydown', onKey);
 }
 </script>
 </body>
