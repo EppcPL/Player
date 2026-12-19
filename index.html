@@ -228,6 +228,7 @@
 
   #err { position: absolute; inset: 0; z-index: 10; display: none; place-items: center; text-align: center; padding: 24px; background: rgba(0,0,0,.8); }
   #err.on { display: grid; }
+  #wrap:has(#err.on) #big, #wrap:has(#err.on) #spin { display: none; }
   #err .box { max-width: 460px; display: grid; gap: 8px; justify-items: center; }
   #err .ico { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,79,139,.15); color: var(--a1); }
   #err b { font: 700 17px var(--display); }
@@ -317,6 +318,7 @@
   </div>
 
   <div class="menu" id="menu" role="dialog" aria-label="Ustawienia">
+    <div class="sec" id="secQ" style="display:none"><h4>Jakość</h4><div class="seg" id="quals"></div></div>
     <div class="sec"><h4>Prędkość</h4><div class="seg" id="speeds"></div></div>
     <div class="sec" id="secTracks"><h4>Napisy</h4><div class="list" id="tracks"></div></div>
     <div class="sec" id="secDelay"><h4>Opóźnienie napisów</h4>
@@ -368,7 +370,7 @@
 
   <section class="card">
     <h2>Pliki</h2>
-    <p>Wideo musi mieć bezpośredni link (.mp4 z H.264 i AAC). Linki z Dropboxa i GitHuba możesz wklejać bez zmian.</p>
+    <p>Wideo musi mieć bezpośredni link: plik .mp4 (H.264 + AAC) albo strumień .m3u8. Linki z Dropboxa i GitHuba możesz wklejać bez zmian.</p>
     <label for="gV">Wideo</label>
     <input type="text" id="gV" placeholder="https://www.dropbox.com/scl/fi/…/odcinek.mp4?rlkey=…&dl=0">
     <label for="gS">Napisy <span>— jeden link na linię; nazwę ścieżki dodasz tak: Polskie | link</span></label>
@@ -606,7 +608,7 @@ else {
   }
   async function loadLocalFile(file) {
     if (!file) return;
-    if (file.type.startsWith('video/')) { v.src = URL.createObjectURL(file); $('#pv').removeAttribute('src'); v.play().catch(() => {}); toast(file.name); return; }
+    if (file.type.startsWith('video/')) { if (hls) { hls.destroy(); hls = null; $('#secQ').style.display = 'none'; } v.src = URL.createObjectURL(file); $('#pv').removeAttribute('src'); v.play().catch(() => {}); toast(file.name); return; }
     let text = await file.text();
     if (/\.srt$/i.test(file.name)) text = srtToAss(text);
     tracks.push({ url: null, label: file.name, content: text });
@@ -615,7 +617,48 @@ else {
   }
 
   // ---- wideo ----
-  v.src = src;
+  // ---- źródło: zwykły plik albo strumień HLS (.m3u8) ----
+  let hls = null, hlsFailed = false;
+  const isHls = /\.m3u8(\?|#|$)/i.test(src) || q.get('hls') === '1';
+  async function loadSource() {
+    if (!isHls || v.canPlayType('application/vnd.apple.mpegurl')) { v.src = src; return; }   // Safari/iPhone grają HLS same
+    let Hls;
+    try { Hls = (await import('./lib/hls.min.mjs')).default; } catch (e) { console.error(e); v.src = src; return; }
+    if (!Hls.isSupported()) { v.src = src; return; }
+    hls = new Hls({ enableWorker: true, backBufferLength: 60, maxBufferLength: 40 });
+    let netRetry = 0, mediaRetry = 0;
+    hls.on(Hls.Events.MANIFEST_PARSED, () => renderQuals());
+    hls.on(Hls.Events.LEVEL_SWITCHED, () => renderQuals());
+    hls.on(Hls.Events.ERROR, (_, d) => {
+      if (!d.fatal) return;
+      if (d.type === Hls.ErrorTypes.NETWORK_ERROR && netRetry++ < 2 && d.details !== 'manifestLoadError') { hls.startLoad(); return; }
+      if (d.type === Hls.ErrorTypes.MEDIA_ERROR && mediaRetry++ < 2) { hls.recoverMediaError(); return; }
+      hlsFailed = true;
+      const manifest = /manifest/i.test(d.details || '');
+      showError(manifest
+        ? 'Nie da się pobrać strumienia. Link mógł wygasnąć albo serwer nie pozwala odtwarzać go na innych stronach (VLC to obchodzi, przeglądarka nie).'
+        : 'Strumień przestał się ładować. Link mógł wygasnąć w trakcie albo serwer blokuje odtwarzanie w przeglądarce.');
+      hls.destroy(); hls = null;
+    });
+    hls.loadSource(src);
+    hls.attachMedia(v);
+  }
+  function renderQuals() {
+    const box = $('#quals'); box.innerHTML = '';
+    if (!hls || hls.levels.length < 2) { $('#secQ').style.display = 'none'; return; }
+    $('#secQ').style.display = '';
+    const name = l => l.height ? l.height + 'p' : Math.round(l.bitrate / 1000) + 'k';
+    const add = (label, i) => { const b = document.createElement('button'); b.textContent = label;
+      b.className = (hls.manualLevel ?? -1) === i || (i === -1 && hls.autoLevelEnabled) ? 'sel' : '';
+      b.onclick = () => { hls.currentLevel = i; toast(i < 0 ? 'Jakość: auto' : 'Jakość: ' + label); renderQuals(); }; box.append(b); };
+    const cur = hls.levels[hls.currentLevel];
+    add(hls.autoLevelEnabled && cur ? 'Auto · ' + name(cur) : 'Auto', -1);
+    hls.levels.map((l, i) => [l, i]).sort((a, b) => (b[0].height || b[0].bitrate) - (a[0].height || a[0].bitrate))
+      .slice(0, 4).forEach(([l, i]) => add(name(l), i));
+  }
+  function showError(msg) { $('#errM').textContent = msg; $('#errU').textContent = src.length > 120 ? src.slice(0, 117) + '…' : src; $('#err').classList.add('on'); }
+  loadSource();
+  if (isHls) $('#prev .shot').classList.add('none');   // podgląd klatki tylko dla zwykłych plików
   const vol = parseFloat(store.get('vol')); if (!isNaN(vol)) v.volume = vol;
   if (store.get('muted') === '1' && !v.autoplay) v.muted = true;
   if (tracks.length && store.get('subs') !== 'off') setTrack(0); else wrap.classList.add('subs-off');
@@ -674,8 +717,9 @@ else {
   for (const e of ['playing', 'canplay', 'seeked', 'pause']) v.addEventListener(e, () => wrap.classList.remove('loading'));
   v.addEventListener('ended', onEnded);
   v.addEventListener('error', () => {
+    if (hls || hlsFailed) return;   // błędy HLS obsługuje hls.js
     const codes = { 2: 'Problem z połączeniem. Sprawdź internet i odśwież stronę.', 3: 'Przeglądarka nie umie zdekodować pliku. Użyj MP4 z H.264 i dźwiękiem AAC.', 4: 'Plik nie istnieje, link wygasł albo format nie jest obsługiwany.' };
-    $('#errM').textContent = codes[v.error?.code] || ''; $('#errU').textContent = src; $('#err').classList.add('on');
+    $('#errM').textContent = isHls ? 'Nie da się odtworzyć strumienia. Link mógł wygasnąć (takie linki często działają tylko kilka godzin) albo serwer blokuje odtwarzanie w przeglądarce.' : (codes[v.error?.code] || ''); $('#errU').textContent = src; $('#err').classList.add('on');
   });
 
   $('#big').onclick = () => { toggle(); };
@@ -736,7 +780,7 @@ else {
     prev.style.left = x + 'px'; $('#seek .hov').style.width = p * 100 + '%';
     let lbl = fmt(t); if (OP && t >= OP[0] && t < OP[1]) lbl += '<em>Opening</em>'; else if (ED && t >= ED[0] && t < ED[1]) lbl += '<em>Ending</em>';
     $('#prevT').innerHTML = lbl;
-    if (e.pointerType !== 'touch' && pvOk && v.duration) { if (!pv.src) { pv.preload = 'metadata'; pv.src = v.currentSrc || src; } seekPv(t); }
+    if (e.pointerType !== 'touch' && pvOk && !isHls && v.duration) { if (!pv.src) { pv.preload = 'metadata'; pv.src = v.currentSrc || src; } seekPv(t); }
   }
   seek.addEventListener('pointermove', e => { hover(e); if (seek.classList.contains('drag')) v.currentTime = pct(e) * (v.duration || 0); });
   seek.addEventListener('pointerdown', e => { seek.setPointerCapture(e.pointerId); seek.classList.add('drag'); hover(e); v.currentTime = pct(e) * (v.duration || 0); });

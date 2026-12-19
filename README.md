@@ -9,7 +9,7 @@ Otwórz playera bez parametrów, a pojawi się generator kodu `<iframe>`.
 Parametry w linku:
 | param | co robi |
 |---|---|
-| `v` | wideo (.mp4 H.264 + AAC albo .webm) **wymagane** |
+| `v` | wideo: plik .mp4 (H.264 + AAC) / .webm albo strumień HLS .m3u8 **wymagane** |
 | `s` | napisy .ass/.ssa (możesz podać kilka razy) |
 | `sl` | nazwy ścieżek napisów (w tej samej kolejności co `s`) |
 | `f` | dodatkowy font .ttf/.otf/.woff2 (można powtarzać) |
@@ -25,6 +25,9 @@ Parametry w linku:
 | `notitle=1` | ukrywa tytuł |
 
 Linki z Dropboxa (`?dl=0`) i `github.com/.../blob/...` są zamieniane automatycznie na bezpośrednie. Ścieżki mogą być też względne (`v=odcinki/ep01.mp4`).
+
+## Strumienie .m3u8
+Linki .m3u8 (takie jak do VLC) też działają. Chrome, Edge i Safari grają je same; Firefox przez dołączoną bibliotekę hls.js (`lib/`), z wyborem jakości w ⚙. Przeglądarka, w przeciwieństwie do VLC, odtworzy strumień tylko wtedy, gdy serwer na to pozwala, a wiele takich linków wygasa po kilku godzinach.
 
 ## Bajery
 - Podgląd klatki po najechaniu na pasek przewijania
