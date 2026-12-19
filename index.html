@@ -620,8 +620,10 @@ else {
   // ---- źródło: zwykły plik albo strumień HLS (.m3u8) ----
   let hls = null, hlsFailed = false;
   const isHls = /\.m3u8(\?|#|$)/i.test(src) || q.get('hls') === '1';
-  async function loadSource() {
-    if (!isHls || v.canPlayType('application/vnd.apple.mpegurl')) { v.src = src; return; }   // Safari/iPhone grają HLS same
+  let triedNative = false;
+  async function loadSource(forceJs = false) {
+    // przeglądarki z wbudowanym HLS (Chrome, Edge, Safari) próbują najpierw same; jak się nie uda, przełączamy na hls.js
+    if (!isHls || (!forceJs && v.canPlayType('application/vnd.apple.mpegurl'))) { triedNative = isHls; v.src = src; return; }
     let Hls;
     try { Hls = (await import('./lib/hls.min.mjs')).default; } catch (e) { console.error(e); v.src = src; return; }
     if (!Hls.isSupported()) { v.src = src; return; }
@@ -718,6 +720,7 @@ else {
   v.addEventListener('ended', onEnded);
   v.addEventListener('error', () => {
     if (hls || hlsFailed) return;   // błędy HLS obsługuje hls.js
+    if (isHls && triedNative && !hls) { triedNative = false; console.warn('Wbudowany HLS nie dał rady, próbuję hls.js'); v.removeAttribute('src'); v.load(); loadSource(true); return; }
     const codes = { 2: 'Problem z połączeniem. Sprawdź internet i odśwież stronę.', 3: 'Przeglądarka nie umie zdekodować pliku. Użyj MP4 z H.264 i dźwiękiem AAC.', 4: 'Plik nie istnieje, link wygasł albo format nie jest obsługiwany.' };
     $('#errM').textContent = isHls ? 'Nie da się odtworzyć strumienia. Link mógł wygasnąć (takie linki często działają tylko kilka godzin) albo serwer blokuje odtwarzanie w przeglądarce.' : (codes[v.error?.code] || ''); $('#errU').textContent = src; $('#err').classList.add('on');
   });
