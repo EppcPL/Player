@@ -39,7 +39,7 @@ Linki .m3u8 (takie jak do VLC) też działają. Chrome, Edge i Safari grają je 
 - Na telefonie dwuklik po lewej lub prawej stronie przewija o 10 s
 - Napisy dialogowe same podskakują nad pasek, kiedy kontrolki są widoczne (znaki z \pos zostają na miejscu); do wyłączenia w ⚙
 - Regulacja opóźnienia napisów w ⚙ (klawisze G / H)
-- Przesuwanie napisów: ⚙ → „Przesuń napisy” (albo klawisz T) i przeciągasz w górę/dół; pozycja się zapamiętuje, znaki zostają na miejscu
+- Przesuwanie napisów: w ⚙ wyłącz „Zablokuj napisy” (albo klawisz T), złap napisy myszką lub palcem i przeciągnij gdziekolwiek; Shift+strzałki przesuwają o 1%. Pozycja się zapamiętuje, znaki zostają na miejscu
 - Klik w czas przełącza na czas pozostały
 - Własne napisy .ass/.srt: przeciągnij plik na player albo wybierz go w ⚙
 - Małe okienko (PiP) razem z napisami .ass w Chrome i Edge; w innych przeglądarkach zwykłe okienko bez napisów

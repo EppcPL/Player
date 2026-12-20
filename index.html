@@ -235,22 +235,13 @@
   #err span { color: var(--muted); }
   #err small { color: #6f6a80; word-break: break-all; font-size: 11px; }
 
-  /* tryb przesuwania napisów */
-  #subEdit { position: absolute; inset: 0; z-index: 7; display: none; cursor: ns-resize; touch-action: none;
-    background: linear-gradient(rgba(0,0,0,.35), transparent 30%, transparent 60%, rgba(0,0,0,.35)); }
-  #subEdit.on { display: block; }
-  #wrap.editing #ctrl, #wrap.editing #top, #wrap.editing #skip, #wrap.editing #resume { opacity: 0; pointer-events: none; }
-  #subEdit .bar { position: absolute; top: 16px; left: 50%; translate: -50% 0; display: flex; gap: 8px; align-items: center;
-    padding: 6px; border-radius: 14px; background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--line); cursor: default; }
-  #subEdit .bar span { padding: 0 8px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  #subEdit .bar button { padding: 8px 14px; border-radius: 10px; font-weight: 700; background: rgba(255,255,255,.1); }
-  #subEdit .bar button:hover { background: rgba(255,255,255,.18); }
-  #subEdit .bar .go { background: linear-gradient(90deg, var(--a2), var(--a1)); }
-  #subEdit .hint { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; gap: 8px;
-    color: #fff; font-weight: 700; text-shadow: 0 2px 10px #000; pointer-events: none; transition: opacity .2s; text-align: center; padding: 0 16px; }
-  #subEdit .hint svg { width: 40px; height: 40px; }
-  #subEdit.drag .hint { opacity: 0; }
-  @container (max-width: 560px) { #subEdit .bar span { display: none; } }
+  /* odblokowane napisy: można je łapać i przeciągać */
+  #wrap.unlocked video#v { cursor: grab; touch-action: none; }
+  #wrap.subdrag video#v { cursor: grabbing; }
+  #wrap.subdrag #ctrl, #wrap.subdrag #top { opacity: 0; pointer-events: none; }
+  #subPos { position: absolute; left: 50%; top: 16px; z-index: 6; translate: -50% 0; padding: 7px 14px; border-radius: 999px; font-weight: 700;
+    background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--line); opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap; }
+  #wrap.subdrag #subPos { opacity: 1; }
   #drop { position: absolute; inset: 12px; z-index: 11; border: 2px dashed var(--a1); border-radius: 22px; display: none; place-items: center;
     font: 700 18px var(--display); background: rgba(0,0,0,.6); pointer-events: none; }
   #wrap.dragover #drop { display: grid; }
@@ -339,7 +330,8 @@
     <div class="sec" id="secTracks"><h4>Napisy</h4><div class="list" id="tracks"></div></div>
     <div class="sec" id="secDelay"><h4>Opóźnienie napisów</h4>
       <div class="delay"><button id="dM1">−1</button><button id="dM">−0,1</button><output id="dVal">0,0 s</output><button id="dP">+0,1</button><button id="dP1">+1</button></div>
-      <button class="linkbtn" id="moveSubs" style="margin-top:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>Przesuń napisy</button>
+      <button class="tog" id="tLock" role="switch" aria-checked="true" style="margin-top:8px"><span>Zablokuj napisy</span><i></i></button>
+      <button class="linkbtn" id="resetPos" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Przywróć pozycję napisów</button>
     </div>
     <div class="sec">
       <button class="tog" id="tAmb" role="switch" aria-checked="true"><span>Poświata ambient</span><i></i></button>
@@ -367,7 +359,8 @@
     <dt><kbd>P</kbd></dt><dd>Małe okienko (z napisami)</dd>
     <dt><kbd>C</kbd></dt><dd>Napisy wł. / wył.</dd>
     <dt><kbd>G</kbd><kbd>H</kbd></dt><dd>Napisy 0,1 s wcześniej / później</dd>
-    <dt><kbd>T</kbd></dt><dd>Przesuń napisy (przeciągnij albo ↑ ↓)</dd>
+    <dt><kbd>T</kbd></dt><dd>Zablokuj / odblokuj napisy (odblokowane przeciągasz myszką)</dd>
+    <dt><kbd>Shift</kbd>+<kbd>↑↓←→</kbd></dt><dd>Przesuń odblokowane napisy o 1%</dd>
     <dt><kbd>S</kbd></dt><dd>Pomiń opening lub ending</dd>
     <dt><kbd>&lt;</kbd><kbd>&gt;</kbd></dt><dd>Wolniej / szybciej</dd>
     <dt><kbd>,</kbd><kbd>.</kbd></dt><dd>Klatka wstecz / do przodu (na pauzie)</dd>
@@ -378,10 +371,7 @@
 
   <div id="err"><div class="box"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9.5"/></svg></div>
     <b id="errT">Nie da się wczytać odcinka</b><span id="errM"></span><small id="errU"></small></div></div>
-  <div id="subEdit">
-    <div class="bar"><span id="seVal">Pozycja napisów: domyślna</span><button id="seReset">Domyślnie</button><button class="go" id="seDone">Gotowe</button></div>
-    <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>Przeciągnij w górę albo w dół</div>
-  </div>
+  <div id="subPos">Przeciągnij napisy</div>
   <div id="drop">Upuść napisy (.ass, .ssa, .srt) albo plik wideo</div>
   <input type="file" id="file" accept=".ass,.ssa,.srt,video/*" hidden>
 </div>
@@ -543,7 +533,8 @@ else {
       }
       const rx = content.match(/^\s*PlayResX\s*:\s*(\d+)/mi), ry = content.match(/^\s*PlayResY\s*:\s*(\d+)/mi);
       playResY = ry ? +ry[1] : rx ? Math.round(+rx[1] * 3 / 4) : 288;
-      liftApplied = '0';
+      playResX = rx ? +rx[1] : ry ? Math.round(+ry[1] * 4 / 3) : 384;
+      liftApplied = '0,0';
       if (jassub) {
         await jassub.renderer.setTrack(content);
       } else {
@@ -568,9 +559,10 @@ else {
   // Podnosimy MarginV stylów wyrównanych do dołu, przerabiając tekst napisów i podmieniając całą ścieżkę naraz.
   // Dzięki temu warstwy (np. tekst + obramowania karaoke w osobnych stylach) zawsze ruszają się razem,
   // a znaki z \pos albo wyrównane do góry zostają na miejscu.
-  let curContent = null, playResY = 288, liftApplied = '0', liftOn = store.get('lift') !== '0', liftBusy = false, liftT;
+  let curContent = null, playResY = 288, playResX = 384, liftApplied = '0,0', liftOn = store.get('lift') !== '0', liftBusy = false, liftT;
   // subShift = przesunięcie ustawione przez widza (ułamek wysokości obrazu, + = wyżej)
-  let subShift = Math.max(-0.08, Math.min(0.8, parseFloat(store.get('subpos')) || 0)), editing = false;
+  const clampY = y => Math.max(-0.08, Math.min(0.85, y)), clampX = x => Math.max(-0.45, Math.min(0.45, x));
+  let subShift = clampY(parseFloat(store.get('subpos')) || 0), subShiftX = clampX(parseFloat(store.get('subposx')) || 0), editing = false;
   function frameBox() {
     const W = wrap.clientWidth, H = wrap.clientHeight, vw = v.videoWidth || 16, vh = v.videoHeight || 9;
     const sc = Math.min(W / vw, H / vh), frameH = vh * sc; return { frameH, barBottom: (H - frameH) / 2 };
@@ -585,8 +577,9 @@ else {
     // wyspa i własne przesunięcie się nie sumują: bierzemy większe z nich
     return Math.round(Math.max(auto, subShift) * playResY) || (subShift < 0 ? Math.round(subShift * playResY) : 0);
   }
-  function liftText(txt, u, preview = false) {
-    if (!u && !preview) return txt;
+  const liftX = () => Math.round(subShiftX * playResX);
+  function liftText(txt, u, preview = false, ux = 0) {
+    if (!u && !ux && !preview) return txt;
     let inStyles = false, inEvents = false, fmt = null, previewStyle = null, firstBottom = null, added = false;
     const out = txt.split(/\r?\n/).map(line => {
       const t = line.trim();
@@ -604,6 +597,11 @@ else {
       const name = parts[fmt.indexOf('name')]?.trim();
       if (parseInt(parts[ai]) === 2) { if (!firstBottom) firstBottom = name; if (!previewStyle && /default|podstaw|dialog|main|tekst/i.test(name)) previewStyle = name; }
       parts[mi] = String(Math.max(0, (parseFloat(parts[mi]) || 0) + u));
+      if (ux) {   // w poziomie: przesuwamy marginesy lewy/prawy w tę samą stronę
+        const li = fmt.indexOf('marginl'), ri = fmt.indexOf('marginr');
+        if (li >= 0) parts[li] = String(Math.round((parseFloat(parts[li]) || 0) + ux));
+        if (ri >= 0) parts[ri] = String(Math.round((parseFloat(parts[ri]) || 0) - ux));
+      }
       return line.slice(0, c + 1) + parts.join(',');
     }).join('\n');
     return out;
@@ -619,45 +617,49 @@ else {
   async function doLift() {
     if (!jassub || curContent == null || curTrack < 0 || liftBusy) return;
     const prev = editing && !activeAt(curContent, v.currentTime + subDelay);
-    const u = liftUnits(), key = u + (prev ? 'e' : ''); if (key === liftApplied) return;
+    const u = liftUnits(), ux = liftX(), key = u + ',' + ux + (prev ? 'e' : ''); if (key === liftApplied) return;
     liftBusy = true;
     try {
-      await jassub.renderer.setTrack(liftText(curContent, u, prev));   // jedna operacja = wszystkie style naraz
+      await jassub.renderer.setTrack(liftText(curContent, u, prev, ux));   // jedna operacja = wszystkie style naraz
       liftApplied = key;
       if (jassub._lastDemandTime) { try { await jassub._demandRender(true); } catch {} }
     } catch (e) { console.warn(e); }
     liftBusy = false;
-    if (liftUnits() + (editing && !activeAt(curContent, v.currentTime + subDelay) ? 'e' : '') !== liftApplied) applyLift();
+    if (liftUnits() + ',' + liftX() + (editing && !activeAt(curContent, v.currentTime + subDelay) ? 'e' : '') !== liftApplied) applyLift();
   }
-  // ---- tryb przesuwania napisów ----
-  const se = $('#subEdit');
-  function seLabel() {
-    const pct = Math.round(subShift * 100);
-    $('#seVal').textContent = pct === 0 ? 'Pozycja napisów: domyślna' : 'Napisy ' + (pct > 0 ? pct + '% wyżej' : (-pct) + '% niżej');
+  // ---- blokada napisów: odblokowane można złapać i przeciągnąć w dowolne miejsce ----
+  let locked = true;   // zawsze startujemy zablokowani, żeby nikt przypadkiem nie przesunął napisów klikając w obraz
+  function setLocked(on, quiet) {
+    locked = on; wrap.classList.toggle('unlocked', !on); $('#tLock').setAttribute('aria-checked', on);
+    if (!quiet) toast(on ? 'Napisy zablokowane' : 'Złap napisy i przeciągnij je, gdzie chcesz');
   }
-  function startSubEdit() {
-    if (curTrack < 0) { toast('Najpierw włącz napisy'); return; }
-    openMenu(false); editing = true; wrap.classList.add('editing'); se.classList.add('on'); seLabel(); liftApplied = null; applyLift();
+  function posLabel() {
+    const y = Math.round(subShift * 100), x = Math.round(subShiftX * 100);
+    if (!y && !x) return 'Napisy w domyślnym miejscu';
+    const parts = [];
+    if (y) parts.push(y > 0 ? y + '% wyżej' : -y + '% niżej');
+    if (x) parts.push(x > 0 ? x + '% w prawo' : -x + '% w lewo');
+    return 'Napisy ' + parts.join(', ');
   }
-  function endSubEdit() {
-    editing = false; wrap.classList.remove('editing'); se.classList.remove('on', 'drag'); store.set('subpos', subShift.toFixed(3)); liftApplied = null; applyLift();
-    toast(Math.round(subShift * 100) === 0 ? 'Napisy w domyślnym miejscu' : 'Zapamiętano pozycję napisów');
+  function updReset() { $('#resetPos').style.display = (Math.round(subShift * 100) || Math.round(subShiftX * 100)) ? '' : 'none'; }
+  function savePosSubs() { store.set('subpos', subShift.toFixed(3)); store.set('subposx', subShiftX.toFixed(3)); updReset(); }
+  let sd = null;   // stan przeciągania
+  function subDragStart(e) { sd = { x0: e.clientX, y0: e.clientY, sx: subShiftX, sy: subShift, moved: false }; }
+  function subDragMove(e) {
+    if (!sd) return false;
+    const dx = e.clientX - sd.x0, dy = e.clientY - sd.y0;
+    if (!sd.moved && Math.hypot(dx, dy) < 8) return false;
+    if (!sd.moved) { sd.moved = true; editing = true; wrap.classList.add('subdrag'); clearTimeout(holdT); try { v.setPointerCapture(e.pointerId); } catch {} }
+    const { frameH } = frameBox(), frameW = frameH * ((v.videoWidth || 16) / (v.videoHeight || 9));
+    subShift = clampY(sd.sy - dy / frameH); subShiftX = clampX(sd.sx + dx / frameW);
+    $('#subPos').textContent = posLabel(); applyLift();
+    return true;
   }
-  let seY0 = 0, seS0 = 0;
-  se.addEventListener('pointerdown', e => {
-    if (e.target.closest('.bar')) return;
-    se.setPointerCapture(e.pointerId); se.classList.add('drag'); seY0 = e.clientY; seS0 = subShift;
-  });
-  se.addEventListener('pointermove', e => {
-    if (!se.classList.contains('drag')) return;
-    const { frameH } = frameBox();
-    subShift = Math.max(-0.08, Math.min(0.8, seS0 + (seY0 - e.clientY) / frameH));
-    seLabel(); applyLift();
-  });
-  const seUp = () => se.classList.remove('drag');
-  se.addEventListener('pointerup', seUp); se.addEventListener('pointercancel', seUp);
-  $('#seDone').onclick = endSubEdit;
-  $('#seReset').onclick = () => { subShift = 0; seLabel(); applyLift(); };
+  function subDragEnd() {
+    if (!sd) return false; const moved = sd.moved; sd = null;
+    if (moved) { editing = false; wrap.classList.remove('subdrag'); savePosSubs(); applyLift(); }
+    return moved;
+  }
 
   function setUi(on) { wrap.classList.toggle('ui', on); wrap.classList.toggle('idle', !on && !v.paused); applyLift(); }
   new ResizeObserver(() => applyLift()).observe(wrap);
@@ -822,11 +824,15 @@ else {
   let clickT, holdT, holding = false, lastTap = 0, prevRate = 1;
   const isTouch = e => e.pointerType === 'touch';
   v.addEventListener('pointerdown', e => {
+    if (!locked && curTrack >= 0) subDragStart(e);
     holdT = setTimeout(() => { if (v.paused) return; holding = true; prevRate = v.playbackRate; v.playbackRate = 2; $('#fast').classList.add('on'); }, 450);
   });
   const endHold = () => { clearTimeout(holdT); if (holding) { v.playbackRate = prevRate; $('#fast').classList.remove('on'); setTimeout(() => holding = false, 0); return true; } return false; };
-  v.addEventListener('pointerleave', endHold);
+  v.addEventListener('pointerleave', e => { if (!sd?.moved) endHold(); });
+  v.addEventListener('pointermove', e => { if (subDragMove(e)) e.preventDefault(); });
+  v.addEventListener('pointercancel', () => subDragEnd());
   v.addEventListener('pointerup', e => {
+    if (subDragEnd()) { clearTimeout(clickT); lastTap = 0; return; }   // to było przeciąganie napisów, nie klik
     if (endHold()) { e.preventDefault(); return; }
     const r = wrap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
     if (isTouch(e)) {
@@ -1008,7 +1014,9 @@ else {
     else { const i = Math.min(lastTrack, tracks.length - 1); setTrack(i, tracks[i].content); store.set('subs', 'on'); toast('Napisy włączone'); }
   };
   $('#bSubs').onclick = toggleSubs;
-  $('#moveSubs').onclick = startSubEdit;
+  $('#tLock').onclick = () => { setLocked(!locked); if (!locked) openMenu(false); };
+  $('#resetPos').onclick = () => { subShift = 0; subShiftX = 0; savePosSubs(); applyLift(); toast('Napisy w domyślnym miejscu'); };
+  updReset();
   $('#showKeys').onclick = () => { openMenu(false); $('#keys').classList.add('on'); };
   $('#keys').onclick = () => $('#keys').classList.remove('on');
 
@@ -1035,10 +1043,10 @@ else {
   function onKey(e) {
     if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
     if ($('#keys').classList.contains('on')) { $('#keys').classList.remove('on'); e.preventDefault(); return; }
-    if (editing) {
-      if (e.key === 'Escape' || e.key === 'Enter') { endSubEdit(); e.preventDefault(); }
-      else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { subShift = Math.max(-0.08, Math.min(0.8, subShift + (e.key === 'ArrowUp' ? .01 : -.01))); seLabel(); applyLift(); e.preventDefault(); }
-      return;
+    if (!locked && e.shiftKey && e.key.startsWith('Arrow')) {   // Shift + strzałki = przesuwanie napisów o 1%
+      if (e.key === 'ArrowUp') subShift = clampY(subShift + .01); else if (e.key === 'ArrowDown') subShift = clampY(subShift - .01);
+      else if (e.key === 'ArrowLeft') subShiftX = clampX(subShiftX - .01); else subShiftX = clampX(subShiftX + .01);
+      savePosSubs(); applyLift(); toast(posLabel()); e.preventDefault(); return;
     }
     const k = e.key.toLowerCase(); let hit = true;
     if (k === ' ' || k === 'k') { toggle(); pop(v.paused ? I.pause : I.play); }
@@ -1055,7 +1063,7 @@ else {
     else if (k === 'g') setDelay(subDelay - .1);
     else if (k === 'h') setDelay(subDelay + .1);
     else if (k === 's') doSkip();
-    else if (k === 't') startSubEdit();
+    else if (k === 't') { if (curTrack >= 0) setLocked(!locked); }
     else if (e.key === '>' || e.key === '<') { const i = speeds.indexOf(v.playbackRate); const n = speeds[Math.max(0, Math.min(speeds.length - 1, (i < 0 ? 2 : i) + (e.key === '>' ? 1 : -1)))]; v.playbackRate = n; toast('Prędkość ' + n + '×'); }
     else if (k === ',' && v.paused) v.currentTime -= 1 / 24;
     else if (k === '.' && v.paused) v.currentTime += 1 / 24;
