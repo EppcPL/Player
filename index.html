@@ -235,6 +235,22 @@
   #err span { color: var(--muted); }
   #err small { color: #6f6a80; word-break: break-all; font-size: 11px; }
 
+  /* tryb przesuwania napisów */
+  #subEdit { position: absolute; inset: 0; z-index: 7; display: none; cursor: ns-resize; touch-action: none;
+    background: linear-gradient(rgba(0,0,0,.35), transparent 30%, transparent 60%, rgba(0,0,0,.35)); }
+  #subEdit.on { display: block; }
+  #wrap.editing #ctrl, #wrap.editing #top, #wrap.editing #skip, #wrap.editing #resume { opacity: 0; pointer-events: none; }
+  #subEdit .bar { position: absolute; top: 16px; left: 50%; translate: -50% 0; display: flex; gap: 8px; align-items: center;
+    padding: 6px; border-radius: 14px; background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--line); cursor: default; }
+  #subEdit .bar span { padding: 0 8px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #subEdit .bar button { padding: 8px 14px; border-radius: 10px; font-weight: 700; background: rgba(255,255,255,.1); }
+  #subEdit .bar button:hover { background: rgba(255,255,255,.18); }
+  #subEdit .bar .go { background: linear-gradient(90deg, var(--a2), var(--a1)); }
+  #subEdit .hint { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; gap: 8px;
+    color: #fff; font-weight: 700; text-shadow: 0 2px 10px #000; pointer-events: none; transition: opacity .2s; text-align: center; padding: 0 16px; }
+  #subEdit .hint svg { width: 40px; height: 40px; }
+  #subEdit.drag .hint { opacity: 0; }
+  @container (max-width: 560px) { #subEdit .bar span { display: none; } }
   #drop { position: absolute; inset: 12px; z-index: 11; border: 2px dashed var(--a1); border-radius: 22px; display: none; place-items: center;
     font: 700 18px var(--display); background: rgba(0,0,0,.6); pointer-events: none; }
   #wrap.dragover #drop { display: grid; }
@@ -323,6 +339,7 @@
     <div class="sec" id="secTracks"><h4>Napisy</h4><div class="list" id="tracks"></div></div>
     <div class="sec" id="secDelay"><h4>Opóźnienie napisów</h4>
       <div class="delay"><button id="dM1">−1</button><button id="dM">−0,1</button><output id="dVal">0,0 s</output><button id="dP">+0,1</button><button id="dP1">+1</button></div>
+      <button class="linkbtn" id="moveSubs" style="margin-top:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>Przesuń napisy</button>
     </div>
     <div class="sec">
       <button class="tog" id="tAmb" role="switch" aria-checked="true"><span>Poświata ambient</span><i></i></button>
@@ -350,6 +367,7 @@
     <dt><kbd>P</kbd></dt><dd>Małe okienko (z napisami)</dd>
     <dt><kbd>C</kbd></dt><dd>Napisy wł. / wył.</dd>
     <dt><kbd>G</kbd><kbd>H</kbd></dt><dd>Napisy 0,1 s wcześniej / później</dd>
+    <dt><kbd>T</kbd></dt><dd>Przesuń napisy (przeciągnij albo ↑ ↓)</dd>
     <dt><kbd>S</kbd></dt><dd>Pomiń opening lub ending</dd>
     <dt><kbd>&lt;</kbd><kbd>&gt;</kbd></dt><dd>Wolniej / szybciej</dd>
     <dt><kbd>,</kbd><kbd>.</kbd></dt><dd>Klatka wstecz / do przodu (na pauzie)</dd>
@@ -360,6 +378,10 @@
 
   <div id="err"><div class="box"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9.5"/></svg></div>
     <b id="errT">Nie da się wczytać odcinka</b><span id="errM"></span><small id="errU"></small></div></div>
+  <div id="subEdit">
+    <div class="bar"><span id="seVal">Pozycja napisów: domyślna</span><button id="seReset">Domyślnie</button><button class="go" id="seDone">Gotowe</button></div>
+    <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>Przeciągnij w górę albo w dół</div>
+  </div>
   <div id="drop">Upuść napisy (.ass, .ssa, .srt) albo plik wideo</div>
   <input type="file" id="file" accept=".ass,.ssa,.srt,video/*" hidden>
 </div>
@@ -521,7 +543,7 @@ else {
       }
       const rx = content.match(/^\s*PlayResX\s*:\s*(\d+)/mi), ry = content.match(/^\s*PlayResY\s*:\s*(\d+)/mi);
       playResY = ry ? +ry[1] : rx ? Math.round(+rx[1] * 3 / 4) : 288;
-      liftApplied = 0;
+      liftApplied = '0';
       if (jassub) {
         await jassub.renderer.setTrack(content);
       } else {
@@ -546,43 +568,97 @@ else {
   // Podnosimy MarginV stylów wyrównanych do dołu, przerabiając tekst napisów i podmieniając całą ścieżkę naraz.
   // Dzięki temu warstwy (np. tekst + obramowania karaoke w osobnych stylach) zawsze ruszają się razem,
   // a znaki z \pos albo wyrównane do góry zostają na miejscu.
-  let curContent = null, playResY = 288, liftApplied = 0, liftOn = store.get('lift') !== '0', liftBusy = false, liftT;
-  function liftUnits() {
-    if (!liftOn || !wrap.classList.contains('ui') || !wrap.classList.contains('started')) return 0;
+  let curContent = null, playResY = 288, liftApplied = '0', liftOn = store.get('lift') !== '0', liftBusy = false, liftT;
+  // subShift = przesunięcie ustawione przez widza (ułamek wysokości obrazu, + = wyżej)
+  let subShift = Math.max(-0.08, Math.min(0.8, parseFloat(store.get('subpos')) || 0)), editing = false;
+  function frameBox() {
     const W = wrap.clientWidth, H = wrap.clientHeight, vw = v.videoWidth || 16, vh = v.videoHeight || 9;
-    const sc = Math.min(W / vw, H / vh), frameH = vh * sc, barBottom = (H - frameH) / 2;
-    const need = $('#ctrl').offsetHeight + 14 + 6 - barBottom;   // ile wyspa wchodzi na obraz
-    return need > 0 ? Math.round(need / frameH * playResY) : 0;
+    const sc = Math.min(W / vw, H / vh), frameH = vh * sc; return { frameH, barBottom: (H - frameH) / 2 };
   }
-  function liftText(txt, u) {
-    if (!u) return txt;
-    let inStyles = false, fmt = null;
-    return txt.split(/\r?\n/).map(line => {
+  function liftUnits() {
+    const { frameH, barBottom } = frameBox();
+    let auto = 0;
+    if (liftOn && !editing && wrap.classList.contains('ui') && wrap.classList.contains('started')) {
+      const need = $('#ctrl').offsetHeight + 14 + 6 - barBottom;   // ile wyspa wchodzi na obraz
+      if (need > 0) auto = need / frameH;
+    }
+    // wyspa i własne przesunięcie się nie sumują: bierzemy większe z nich
+    return Math.round(Math.max(auto, subShift) * playResY) || (subShift < 0 ? Math.round(subShift * playResY) : 0);
+  }
+  function liftText(txt, u, preview = false) {
+    if (!u && !preview) return txt;
+    let inStyles = false, inEvents = false, fmt = null, previewStyle = null, firstBottom = null, added = false;
+    const out = txt.split(/\r?\n/).map(line => {
       const t = line.trim();
-      if (/^\[.*\]$/.test(t)) { inStyles = /^\[v4\+?\s*styles\]$/i.test(t); return line; }
+      if (/^\[.*\]$/.test(t)) { inStyles = /^\[v4\+?\s*styles\]$/i.test(t); inEvents = /^\[events\]$/i.test(t); return line; }
+      if (inEvents && preview && !added && /^format\s*:/i.test(t)) {
+        added = true;   // przykładowa linijka widoczna tylko w trybie przesuwania
+        return line + '\nDialogue: 0,0:00:00.00,9:59:59.00,' + (previewStyle || firstBottom || 'Default') + ',,0,0,0,,{\\alpha&H30&}Tak będą wyglądać napisy';
+      }
       if (!inStyles) return line;
       if (/^format\s*:/i.test(t)) { fmt = t.slice(t.indexOf(':') + 1).split(',').map(x => x.trim().toLowerCase()); return line; }
       if (!fmt || !/^style\s*:/i.test(t)) return line;
       const ai = fmt.indexOf('alignment'), mi = fmt.indexOf('marginv'); if (ai < 0 || mi < 0) return line;
       const c = line.indexOf(':'), parts = line.slice(c + 1).split(',');
-      if (![1, 2, 3].includes(parseInt(parts[ai]))) return line;
-      parts[mi] = String((parseFloat(parts[mi]) || 0) + u);
+      if (parseInt(parts[ai]) !== 2 && ![1, 3].includes(parseInt(parts[ai]))) return line;
+      const name = parts[fmt.indexOf('name')]?.trim();
+      if (parseInt(parts[ai]) === 2) { if (!firstBottom) firstBottom = name; if (!previewStyle && /default|podstaw|dialog|main|tekst/i.test(name)) previewStyle = name; }
+      parts[mi] = String(Math.max(0, (parseFloat(parts[mi]) || 0) + u));
       return line.slice(0, c + 1) + parts.join(',');
     }).join('\n');
+    return out;
+  }
+  // czy w tej chwili na ekranie jest jakaś linijka? (wtedy nie dokładamy przykładowej, żeby nie rozjechać warstw)
+  function activeAt(txt, t) {
+    const re = /^Dialogue:\s*[^,]*,(\d+):(\d+):(\d+)[.:](\d+),(\d+):(\d+):(\d+)[.:](\d+),/gm; let m;
+    const sec = (h, mi, s2, c) => +h * 3600 + +mi * 60 + +s2 + +('0.' + c);
+    while ((m = re.exec(txt))) if (t >= sec(m[1], m[2], m[3], m[4]) && t < sec(m[5], m[6], m[7], m[8])) return true;
+    return false;
   }
   function applyLift() { clearTimeout(liftT); liftT = setTimeout(doLift, 60); }
   async function doLift() {
     if (!jassub || curContent == null || curTrack < 0 || liftBusy) return;
-    const u = liftUnits(); if (u === liftApplied) return;
+    const prev = editing && !activeAt(curContent, v.currentTime + subDelay);
+    const u = liftUnits(), key = u + (prev ? 'e' : ''); if (key === liftApplied) return;
     liftBusy = true;
     try {
-      await jassub.renderer.setTrack(liftText(curContent, u));   // jedna operacja = wszystkie style naraz
-      liftApplied = u;
+      await jassub.renderer.setTrack(liftText(curContent, u, prev));   // jedna operacja = wszystkie style naraz
+      liftApplied = key;
       if (jassub._lastDemandTime) { try { await jassub._demandRender(true); } catch {} }
     } catch (e) { console.warn(e); }
     liftBusy = false;
-    if (liftUnits() !== liftApplied) applyLift();
+    if (liftUnits() + (editing && !activeAt(curContent, v.currentTime + subDelay) ? 'e' : '') !== liftApplied) applyLift();
   }
+  // ---- tryb przesuwania napisów ----
+  const se = $('#subEdit');
+  function seLabel() {
+    const pct = Math.round(subShift * 100);
+    $('#seVal').textContent = pct === 0 ? 'Pozycja napisów: domyślna' : 'Napisy ' + (pct > 0 ? pct + '% wyżej' : (-pct) + '% niżej');
+  }
+  function startSubEdit() {
+    if (curTrack < 0) { toast('Najpierw włącz napisy'); return; }
+    openMenu(false); editing = true; wrap.classList.add('editing'); se.classList.add('on'); seLabel(); liftApplied = null; applyLift();
+  }
+  function endSubEdit() {
+    editing = false; wrap.classList.remove('editing'); se.classList.remove('on', 'drag'); store.set('subpos', subShift.toFixed(3)); liftApplied = null; applyLift();
+    toast(Math.round(subShift * 100) === 0 ? 'Napisy w domyślnym miejscu' : 'Zapamiętano pozycję napisów');
+  }
+  let seY0 = 0, seS0 = 0;
+  se.addEventListener('pointerdown', e => {
+    if (e.target.closest('.bar')) return;
+    se.setPointerCapture(e.pointerId); se.classList.add('drag'); seY0 = e.clientY; seS0 = subShift;
+  });
+  se.addEventListener('pointermove', e => {
+    if (!se.classList.contains('drag')) return;
+    const { frameH } = frameBox();
+    subShift = Math.max(-0.08, Math.min(0.8, seS0 + (seY0 - e.clientY) / frameH));
+    seLabel(); applyLift();
+  });
+  const seUp = () => se.classList.remove('drag');
+  se.addEventListener('pointerup', seUp); se.addEventListener('pointercancel', seUp);
+  $('#seDone').onclick = endSubEdit;
+  $('#seReset').onclick = () => { subShift = 0; seLabel(); applyLift(); };
+
   function setUi(on) { wrap.classList.toggle('ui', on); wrap.classList.toggle('idle', !on && !v.paused); applyLift(); }
   new ResizeObserver(() => applyLift()).observe(wrap);
 
@@ -932,6 +1008,7 @@ else {
     else { const i = Math.min(lastTrack, tracks.length - 1); setTrack(i, tracks[i].content); store.set('subs', 'on'); toast('Napisy włączone'); }
   };
   $('#bSubs').onclick = toggleSubs;
+  $('#moveSubs').onclick = startSubEdit;
   $('#showKeys').onclick = () => { openMenu(false); $('#keys').classList.add('on'); };
   $('#keys').onclick = () => $('#keys').classList.remove('on');
 
@@ -958,6 +1035,11 @@ else {
   function onKey(e) {
     if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
     if ($('#keys').classList.contains('on')) { $('#keys').classList.remove('on'); e.preventDefault(); return; }
+    if (editing) {
+      if (e.key === 'Escape' || e.key === 'Enter') { endSubEdit(); e.preventDefault(); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { subShift = Math.max(-0.08, Math.min(0.8, subShift + (e.key === 'ArrowUp' ? .01 : -.01))); seLabel(); applyLift(); e.preventDefault(); }
+      return;
+    }
     const k = e.key.toLowerCase(); let hit = true;
     if (k === ' ' || k === 'k') { toggle(); pop(v.paused ? I.pause : I.play); }
     else if (k === 'arrowleft') { skip(-5); pop(I.back, '−5 s', 25); }
@@ -973,6 +1055,7 @@ else {
     else if (k === 'g') setDelay(subDelay - .1);
     else if (k === 'h') setDelay(subDelay + .1);
     else if (k === 's') doSkip();
+    else if (k === 't') startSubEdit();
     else if (e.key === '>' || e.key === '<') { const i = speeds.indexOf(v.playbackRate); const n = speeds[Math.max(0, Math.min(speeds.length - 1, (i < 0 ? 2 : i) + (e.key === '>' ? 1 : -1)))]; v.playbackRate = n; toast('Prędkość ' + n + '×'); }
     else if (k === ',' && v.paused) v.currentTime -= 1 / 24;
     else if (k === '.' && v.paused) v.currentTime += 1 / 24;
