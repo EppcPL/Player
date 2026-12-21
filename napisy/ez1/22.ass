@@ -39,7 +39,7 @@ Dialogue: 0,0:00:00.91,0:00:02.50,Edens Zero - Podstawowa,,0,0,0,,Tak myślałem
 Dialogue: 0,0:00:02.50,0:00:04.29,Edens Zero - Podstawowa,,0,0,0,,Długo czekałem na tę chwilę.
 Dialogue: 0,0:00:04.79,0:00:08.55,Edens Zero - Podstawowa,,0,0,0,,Dzięki tej kostce odkryjesz\N prawdę na temat Walkirii.
 Dialogue: 0,0:00:13.72,0:00:17.26,Edens Zero - Podstawowa,,0,0,0,,To była... prawda o Walkirii...
-Dialogue: 0,0:01:58.45,0:02:02.20,Edens Zero - Podstawowa,,0,440,0,,{\an8}Na tej planecie, może nie ma kultury,\N ale całkiem przyjemnie się tu mieszkało.
+Dialogue: 0,0:02:03.45,0:02:07.20,Edens Zero - Podstawowa,,0,440,0,,{\an8}Na tej planecie, może nie ma kultury,\N ale całkiem przyjemnie się tu mieszkało.
 Dialogue: 0,0:02:07.20,0:02:08.37,Edens Zero - Podstawowa,,0,0,0,,Co nie?
 Dialogue: 0,0:02:08.99,0:02:10.69,Edens Zero - Podstawowa,,0,0,0,,A sushi było przepyszne!
 Dialogue: 0,0:02:12.37,0:02:14.15,Edens Zero - Podstawowa,,0,0,0,,Racja. Jest całkiem smaczne.
@@ -348,8 +348,8 @@ Comment: 0,0:00:00.00,0:00:00.00,Edens Zero - Podstawowa,,0,0,0,,{Typesetting}
 Dialogue: 1,0:05:05.38,0:05:07.32,Edens Zero - Typesetting,,0,0,0,,{\blur0.3\fnAriendezze PL\fs49\c&H2A3235&\pos(959.73,404.4)}Budynek administracji
 Dialogue: 0,0:05:05.38,0:05:07.32,Edens Zero - Typesetting,,0,0,0,,{\bord5\blur0.3\fnAriendezze PL\fs49\c&H2A3235&\3c&HE5F2F7&\pos(959.73,404.4)}Budynek administracji
 Dialogue: 0,0:02:05.27,0:02:09.65,Edens Zero - Tytuł,,0,0,0,,{\fad(470,470)\pos(1614.664,913.327)}Mechaniczna matka
-Dialogue: 0,0:01:56.03,0:02:00.00,Edens Zero - Typesetting,,0,0,0,,{\p1\c&HFFFFFF&\bord0\shad0\fscx345\fscy1518\pos(1613.333,623.999)}m 0 0 l 60 0 l 60 33 l 0 33
-Dialogue: 0,0:01:56.03,0:02:00.00,Edens Zero - Typesetting,,0,0,0,,{\c&H000000&\pos(1616,466.667)}Planeta Oedo \N\N\N10 lat temu
+Dialogue: 0,0:02:01.03,0:02:05.00,Edens Zero - Typesetting,,0,0,0,,{\p1\c&HFFFFFF&\bord0\shad0\fscx345\fscy1518\pos(1613.333,623.999)}m 0 0 l 60 0 l 60 33 l 0 33
+Dialogue: 0,0:02:01.03,0:02:05.00,Edens Zero - Typesetting,,0,0,0,,{\c&H000000&\pos(1616,466.667)}Planeta Oedo \N\N\N10 lat temu
 Dialogue: 0,0:03:59.02,0:04:03.08,Edens Zero - Podstawowa,,0,0,0,,{\p1\c&HFFFFFF&\bord0\shad0\fscx345\fscy1518\pos(1653.333,429.332)}m 0 0 l 30 0 l 30 20 l 0 20
 Dialogue: 0,0:03:59.02,0:04:03.08,Edens Zero - Typesetting,,0,0,0,,{\c&H000000&\pos(1651.666,338.667)}Pięć lat\Npóźniej
 Dialogue: 0,0:09:16.88,0:09:22.04,Edens Zero - Podstawowa,,0,0,0,,{\bord6\an7\fscx100\fscy100\p1\c&HFFFFFF&\shad0\fade(0,600)\fscx100\fscy100\p1\3c&H000000&\pos(1628.8,635.2)}m -161 -541 l 163 -541 163 5 -161 5
