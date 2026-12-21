@@ -35,410 +35,389 @@ Style: Edens Zero - OPBORD2,@NudMotoya Maru W55 W3 PL,70,&H00FFFFFF,&H000000FF,&
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:01.50,0:00:03.40,Edens Zero - Podstawowa,,0,0,0,,Jesteśmy coraz bliżej Homury!
-Dialogue: 0,0:00:04.07,0:00:06.09,Edens Zero - Podstawowa,,0,0,0,,Przysięgam, że cię do niej zabiorę.
-Dialogue: 0,0:00:06.09,0:00:09.11,Edens Zero - Podstawowa,,0,0,0,,Teraz i ja mam Eter Gear!
-Dialogue: 0,0:00:16.43,0:00:18.08,Edens Zero - Podstawowa,,0,0,0,,Takie ścierwo jak ty,
-Dialogue: 0,0:00:18.64,0:00:20.94,Edens Zero - Podstawowa,,0,0,0,,zasługuje na osąd z miecza mojej mistrzyni.
-Dialogue: 0,0:00:23.40,0:00:24.57,Edens Zero - Podstawowa,,0,0,0,,Mistrzyni...
-Dialogue: 0,0:00:25.98,0:00:29.45,Edens Zero - Podstawowa,,0,0,0,,Znowu mnie uratowałaś.
-Dialogue: 0,0:00:33.99,0:00:36.20,Edens Zero - Podstawowa,,0,0,0,,Mój Szkarłatny Rycerz...
-Dialogue: 0,0:00:36.20,0:00:38.66,Edens Zero - Podstawowa,,0,0,0,,przyparty do muru przez jakiegoś śmiertelnika?
-Dialogue: 0,0:00:40.87,0:00:42.65,Edens Zero - Podstawowa,,0,0,0,,Nadlatuje tu statek Drakkena Joe!
-Dialogue: 0,0:00:43.17,0:00:46.90,Edens Zero - Podstawowa,,0,0,0,,Szlag! Nie mam czasu na walkę z tym bachorem!
-Dialogue: 0,0:00:47.27,0:00:51.34,Edens Zero - Podstawowa,,0,0,0,,Nie mam wyboru, muszę ukarać Drakkena\Nza próbę kradzieży Szkarłatnego Oka!
-Dialogue: 0,0:00:51.93,0:00:53.85,Edens Zero - Podstawowa,,0,0,0,,Pełna moc!
-Dialogue: 0,0:00:54.43,0:00:56.79,Edens Zero - Podstawowa,,0,0,0,,Ukaż mi swoją prawdziwą potęgę,
-Dialogue: 0,0:00:58.04,0:00:59.50,Edens Zero - Podstawowa,,0,0,0,,Szkarłatny Rycerzu!
-Dialogue: 0,0:01:14.70,0:01:16.39,Edens Zero - Podstawowa,,0,0,0,,Gdzie ty w ogóle celujesz?!
-Dialogue: 0,0:01:17.33,0:01:20.79,Edens Zero - Podstawowa,,0,0,0,,Po prostu kupuję sobie czas,\Ndopóki pociski nie namierzą ciebie.
-Dialogue: 0,0:01:21.66,0:01:22.85,Edens Zero - Podstawowa,,0,0,0,,Żegnaj chłopcze!
-Dialogue: 0,0:01:23.54,0:01:24.83,Edens Zero - Podstawowa,,0,0,0,,Queen Nova!
-Dialogue: 0,0:01:27.09,0:01:28.05,Edens Zero - Podstawowa,,0,0,0,,Ognia!
-Dialogue: 0,0:03:12.61,0:03:14.03,Edens Zero - Podstawowa,,0,0,0,,To na nic!
-Dialogue: 0,0:03:14.61,0:03:17.32,Edens Zero - Podstawowa,,0,0,0,,Queen Nova nigdy nie chybia!
-Dialogue: 0,0:03:21.20,0:03:23.54,Edens Zero - Podstawowa,,0,0,0,,W takim razie zaciągnę cię w kozi róg
-Dialogue: 0,0:03:23.54,0:03:25.83,Edens Zero - Podstawowa,,0,0,0,,i uniknę ich w ostatniej chwili!
-Dialogue: 0,0:03:27.46,0:03:29.52,Edens Zero - Podstawowa,,0,0,0,,To powinno je zatrzymać...
-Dialogue: 0,0:03:36.01,0:03:38.01,Edens Zero - Podstawowa,,0,0,0,,Bardzo mi przykro,
-Dialogue: 0,0:03:38.01,0:03:40.51,Edens Zero - Podstawowa,,0,0,0,,ale te pociski nie przestaną,\Ndopóki nie trafią swojego celu!
-Dialogue: 0,0:03:41.10,0:03:42.26,Edens Zero - Podstawowa,,0,0,0,,Łapię.
-Dialogue: 0,0:03:45.77,0:03:47.49,Edens Zero - Podstawowa,,0,0,0,,W takim razie co powiesz na to?
-Dialogue: 0,0:03:47.49,0:03:48.19,Edens Zero - Podstawowa,,0,0,0,,Co?!
-Dialogue: 0,0:03:48.21,0:03:51.88,Edens Zero - Podstawowa,,0,0,0,,Jeśli znowu chcesz je uniknąć,\Nto nic ci to nie da!
-Dialogue: 0,0:03:52.40,0:03:57.28,Edens Zero - Podstawowa,,0,0,0,,Zbroja Szkarłatnego Rycerza nie może zostać \Nuszkodzona przez jej własną broń!
-Dialogue: 0,0:03:57.34,0:03:59.61,Edens Zero - Podstawowa,,0,0,0,,Ale mogę ją uszkodzić pięściami.
-Dialogue: 0,0:03:59.61,0:04:00.74,Edens Zero - Podstawowa,,0,0,0,,Co?
-Dialogue: 0,0:04:02.45,0:04:03.74,Edens Zero - Podstawowa,,0,0,0,,Nie będę ich unikał.
-Dialogue: 0,0:04:05.79,0:04:07.60,Edens Zero - Podstawowa,,0,0,0,,Po prostu dadzą mi potrzebnego kopa!
-Dialogue: 0,0:04:07.62,0:04:09.62,Edens Zero - Podstawowa,,0,0,0,,Dajesz się trafić pociskom?!
-Dialogue: 0,0:04:10.23,0:04:12.52,Edens Zero - Podstawowa,,0,0,0,,Nie... ty je odpychasz przy pomocy grawitacji!
-Dialogue: 0,0:04:19.27,0:04:23.28,Edens Zero - Podstawowa,,0,0,0,,Zmienia energię kinetyczną pocisków w grawitację?!
-Dialogue: 0,0:04:23.81,0:04:26.27,Edens Zero - Podstawowa,,0,0,0,,Zostaniesz zmiażdżona przez grawitację!
-Dialogue: 0,0:04:26.27,0:04:28.06,Edens Zero - Podstawowa,,0,0,0,,Niemożliwe!
-Dialogue: 0,0:04:28.06,0:04:30.25,Edens Zero - Podstawowa,,0,0,0,,Jakim cudem potrafi skupiać\Ncałą tę moc w jednym punkcie?!
-Dialogue: 0,0:04:34.19,0:04:36.03,Edens Zero - Podstawowa,,0,0,0,,Atak Magimech...
-Dialogue: 0,0:04:40.53,0:04:43.01,Edens Zero - Podstawowa,,0,0,0,,Grawitacyjne Uderzenie!
-Dialogue: 0,0:04:59.55,0:05:01.38,Edens Zero - Podstawowa,,0,0,0,,Niemożliwe...
-Dialogue: 0,0:05:02.34,0:05:06.26,Edens Zero - Podstawowa,,0,0,0,,Jak to możliwe, że człowiek\Nzniszczył mojego Szkarłatnego Rycerza?
-Dialogue: 0,0:05:11.56,0:05:14.00,Edens Zero - Podstawowa,,0,0,0,,Czy ty w ogóle...
-Dialogue: 0,0:05:14.61,0:05:15.73,Edens Zero - Podstawowa,,0,0,0,,jesteś człowiekiem?
-Dialogue: 0,0:05:20.30,0:05:21.65,Edens Zero - Podstawowa,,0,0,0,,Przestańcie!
-Dialogue: 0,0:05:22.28,0:05:24.41,Edens Zero - Podstawowa,,0,0,0,,Patrzcie, to kaci...
-Dialogue: 0,0:05:26.31,0:05:27.41,Edens Zero - Podstawowa,,0,0,0,,Wyłączyli się?
-Dialogue: 0,0:05:27.91,0:05:30.35,Edens Zero - Podstawowa,,0,0,0,,Czy my ich pokonaliśmy?
-Dialogue: 0,0:05:31.62,0:05:33.81,Edens Zero - Podstawowa,,0,0,0,,Może i chińskie bajki ocalą wszechświat...
-Dialogue: 0,0:05:35.71,0:05:36.59,Edens Zero - Podstawowa,,0,0,0,,ale...
-Dialogue: 0,0:05:37.30,0:05:39.21,Edens Zero - Podstawowa,,0,0,0,,czy ja będę w stanie ocalić choć jedną osobę?
-Dialogue: 0,0:05:43.55,0:05:45.97,Edens Zero - Podstawowa,,0,0,0,,Czemu to się stało?
-Dialogue: 0,0:05:46.93,0:05:48.51,Edens Zero - Podstawowa,,0,0,0,,Nino je dla nas wyłączył.
-Dialogue: 0,0:05:49.56,0:05:52.33,Edens Zero - Podstawowa,,0,0,0,,Tak na marginesie, kim był tamten stary brodacz?
-Dialogue: 0,0:05:52.33,0:05:54.49,Edens Zero - Podstawowa,,0,0,0,,To znany B-Cuber.
-Dialogue: 0,0:05:54.49,0:05:57.21,Edens Zero - Podstawowa,,0,0,0,,No i chyba nie był aż taki stary.
-Dialogue: 0,0:05:57.73,0:05:59.94,Edens Zero - Podstawowa,,0,0,0,,Bardzo was wszystkich przepraszam.
-Dialogue: 0,0:06:00.64,0:06:03.84,Edens Zero - Podstawowa,,0,0,0,,Gdybym walczyła z wami wcześniej,
-Dialogue: 0,0:06:03.84,0:06:07.03,Edens Zero - Podstawowa,,0,0,0,,być może szkody byłyby mniejsze.
-Dialogue: 0,0:06:08.58,0:06:11.00,Edens Zero - Podstawowa,,0,0,0,,Nie obwiniaj się o to, Homuro.
-Dialogue: 0,0:06:11.00,0:06:11.70,Edens Zero - Podstawowa,,0,0,0,,Ale...
-Dialogue: 0,0:06:11.70,0:06:12.35,Edens Zero - Podstawowa,,0,0,0,,No nie wierzę!
-Dialogue: 0,0:06:12.35,0:06:13.46,Edens Zero - Podstawowa,,0,0,0,,Niemożliwe!
-Dialogue: 0,0:06:14.96,0:06:16.00,Edens Zero - Podstawowa,,0,0,0,,Siemka!
-Dialogue: 0,0:06:16.00,0:06:17.15,Edens Zero - Podstawowa,,0,0,0,,Shiki!
-Dialogue: 0,0:06:17.15,0:06:19.23,Edens Zero - Podstawowa,,900,0,0,,Mistrzu!
-Dialogue: 0,0:06:17.15,0:06:19.23,Edens Zero - Podstawowa,,0,900,0,,Co się stało z twoim ubraniem?!
-Dialogue: 0,0:06:20.30,0:06:22.36,Edens Zero - Podstawowa,,0,0,0,,Właśnie tego chciała Walkiria, prawda?
-Dialogue: 0,0:06:25.55,0:06:27.89,Edens Zero - Podstawowa,,0,0,0,,Byś zobaczyła się z tą kobietą.
-Dialogue: 0,0:06:27.89,0:06:29.51,Edens Zero - Podstawowa,,0,0,0,,To przecież Szkarłatna Kobieta!
-Dialogue: 0,0:06:29.51,0:06:30.63,Edens Zero - Podstawowa,,0,0,0,,Co ona tu robi?
-Dialogue: 0,0:06:30.63,0:06:31.87,Edens Zero - Podstawowa,,0,0,0,,Co tu jest grane?
-Dialogue: 0,0:06:34.06,0:06:35.02,Edens Zero - Podstawowa,,0,0,0,,Homura...
-Dialogue: 0,0:06:36.06,0:06:37.11,Edens Zero - Podstawowa,,0,0,0,,Mama?
-Dialogue: 0,0:06:38.02,0:06:40.40,Edens Zero - Podstawowa,,0,0,0,,To ten chłopak ją tu przyprowadził?
-Dialogue: 0,0:06:40.98,0:06:42.84,Edens Zero - Podstawowa,,0,0,0,,Kim on w ogóle jest?
-Dialogue: 0,0:06:42.84,0:06:44.45,Edens Zero - Podstawowa,,0,0,0,,Świetna robota, chłopcze!
-Dialogue: 0,0:06:44.45,0:06:46.95,Edens Zero - Podstawowa,,0,0,0,,Teraz dostanie to, na co zasłużyła!
-Dialogue: 0,0:06:46.95,0:06:48.62,Edens Zero - Podstawowa,,0,0,0,,Czas zemścić się za Walkirię!
-Dialogue: 0,0:06:48.62,0:06:51.99,Edens Zero - Podstawowa,,0,0,0,,Nie, zemścimy się za \Nwszystko, co nam zrobiła!
-Dialogue: 0,0:06:52.35,0:06:53.58,Edens Zero - Podstawowa,,0,0,0,,Idziesz z nami!
-Dialogue: 0,0:06:53.58,0:06:55.31,Edens Zero - Podstawowa,,0,0,0,,Żyłaś w dobrobycie,\Nkiedy my ciężko harowaliśmy!
-Dialogue: 0,0:06:55.31,0:06:56.75,Edens Zero - Podstawowa,,0,0,0,,{\an8}Łapy precz!
-Dialogue: 0,0:06:55.31,0:06:56.75,Edens Zero - Podstawowa,,0,0,0,,Zapłacisz nam za to!
-Dialogue: 0,0:06:56.75,0:06:57.92,Edens Zero - Podstawowa,,0,0,0,,Poczekajcie.
-Dialogue: 0,0:06:59.75,0:07:03.71,Edens Zero - Podstawowa,,0,0,0,,Uważam, że to Homura powinna\Nzdecydować, co z nią zrobić.
-Dialogue: 0,0:07:04.17,0:07:04.92,Edens Zero - Podstawowa,,0,0,0,,Że co?!
-Dialogue: 0,0:07:04.99,0:07:06.38,Edens Zero - Podstawowa,,0,0,0,,Czemu niby?
-Dialogue: 0,0:07:08.47,0:07:12.01,Edens Zero - Podstawowa,,0,0,0,,To on tu przyprowadził\NSzkarłatną Kobietę.
-Dialogue: 0,0:07:12.88,0:07:16.42,Edens Zero - Podstawowa,,0,0,0,,Niech on ma w tej kwestii\Nostatnie zdanie.
-Dialogue: 0,0:07:16.42,0:07:17.44,Edens Zero - Podstawowa,,0,0,0,,Paul...
-Dialogue: 0,0:07:17.52,0:07:21.69,Edens Zero - Podstawowa,,0,0,0,,Zresztą, Homura jest \Nnajważniejszą uczennicą Walkirii
-Dialogue: 0,0:07:21.69,0:07:23.61,Edens Zero - Podstawowa,,0,0,0,,oraz córką Szkarłatnej Kobiety.
-Dialogue: 0,0:07:25.28,0:07:27.41,Edens Zero - Podstawowa,,0,0,0,,To ona powinna decydować,\Nco z nią zrobić.
-Dialogue: 0,0:07:28.45,0:07:31.33,Edens Zero - Podstawowa,,0,0,0,,Ale przecież my też cierpieliśmy.
-Dialogue: 0,0:07:31.33,0:07:33.58,Edens Zero - Podstawowa,,0,0,0,,Nie, on ma rację.
-Dialogue: 0,0:07:33.58,0:07:34.97,Edens Zero - Podstawowa,,0,0,0,,Posłuchajmy, co ma do powiedzenia.
-Dialogue: 0,0:07:34.97,0:07:35.79,Edens Zero - Podstawowa,,0,0,0,,Staruszku!
-Dialogue: 0,0:07:35.79,0:07:39.21,Edens Zero - Podstawowa,,0,0,0,,Skoro dajemy ci ten wybór,\Nmamy nadzieję, że postąpisz odpowiednio.
-Dialogue: 0,0:07:39.79,0:07:42.00,Edens Zero - Podstawowa,,0,0,0,,Tylko nie okazuj jej współczucia.
-Dialogue: 0,0:07:42.91,0:07:45.34,Edens Zero - Podstawowa,,0,0,0,,Uszanujemy twój wybór.
-Dialogue: 0,0:07:46.17,0:07:48.45,Edens Zero - Podstawowa,,0,0,0,,Pasuje wam to, chłopaki?
-Dialogue: 0,0:07:48.68,0:07:50.14,Edens Zero - Podstawowa,,0,0,0,,No dobrze...
-Dialogue: 0,0:07:57.35,0:07:58.39,Edens Zero - Podstawowa,,0,0,0,,Homura...
-Dialogue: 0,0:08:00.40,0:08:03.15,Edens Zero - Podstawowa,,0,0,0,,Wyglądasz tak samo jak ja za młodu.
-Dialogue: 0,0:08:03.67,0:08:05.32,Edens Zero - Podstawowa,,0,0,0,,Aleś wyrosła.
-Dialogue: 0,0:08:06.28,0:08:09.16,Edens Zero - Podstawowa,,0,0,0,,Mogłabyś mnie rozwiązać, córeczko?
-Dialogue: 0,0:08:09.16,0:08:11.16,Edens Zero - Podstawowa,,0,0,0,,Chciałabym cię przytulić.
-Dialogue: 0,0:08:12.33,0:08:15.16,Edens Zero - Podstawowa,,0,0,0,,No powiedz coś, Homuro.
-Dialogue: 0,0:08:15.77,0:08:19.27,Edens Zero - Podstawowa,,0,0,0,,Wiem, że popełniłam sporo błędów.
-Dialogue: 0,0:08:19.81,0:08:24.23,Edens Zero - Podstawowa,,0,0,0,,Ale wiedz, że nigdy o tobie nie zapomniałam.
-Dialogue: 0,0:08:32.18,0:08:34.49,Edens Zero - Podstawowa,,0,0,0,,A cóż to?
-Dialogue: 0,0:08:35.45,0:08:37.37,Edens Zero - Wspomnienia,,0,0,0,,To jest prezent od mamy.
-Dialogue: 0,0:08:37.79,0:08:41.77,Edens Zero - Wspomnienia,,0,0,0,,Noszę go przy sobie przez cały ten czas, \Nżeby była w stanie mnie znaleźć.
-Dialogue: 0,0:08:42.50,0:08:44.07,Edens Zero - Podstawowa,,0,0,0,,Nie pamiętasz?
-Dialogue: 0,0:08:44.07,0:08:47.40,Edens Zero - Podstawowa,,0,0,0,,Hę? Cóż, ja...
-Dialogue: 0,0:08:47.40,0:08:50.51,Edens Zero - Podstawowa,,0,0,0,,To jedyna rzecz, która nas łączy.
-Dialogue: 0,0:08:51.74,0:08:55.08,Edens Zero - Podstawowa,,0,0,0,,Ale widzę, że nawet ta \Nwięź została zerwana.
-Dialogue: 0,0:08:55.08,0:08:57.81,Edens Zero - Podstawowa,,0,0,0,,Co ty wyprawiasz, Homuro?
-Dialogue: 0,0:08:58.52,0:09:00.08,Edens Zero - Podstawowa,,0,0,0,,Uspokój się!
-Dialogue: 0,0:09:00.08,0:09:01.77,Edens Zero - Podstawowa,,0,0,0,,Zapomniałaś, że jestem twoją matką?
-Dialogue: 0,0:09:02.29,0:09:04.59,Edens Zero - Podstawowa,,0,0,0,,Nie podejmuj pochopnych decyzji!
-Dialogue: 0,0:09:04.59,0:09:06.55,Edens Zero - Podstawowa,,0,0,0,,Pomóż mi!
-Dialogue: 0,0:09:06.55,0:09:08.76,Edens Zero - Podstawowa,,0,0,0,,Błagam, nie chcę jeszcze umierać!
-Dialogue: 0,0:09:09.24,0:09:11.80,Edens Zero - Podstawowa,,0,0,0,,Jestem pewna, że ci,\Nktórzy zginęli z twojej ręki,
-Dialogue: 0,0:09:11.80,0:09:14.70,Edens Zero - Podstawowa,,0,0,0,,pewnie błagali cię tak samo\N jak teraz ty mnie.
-Dialogue: 0,0:09:17.07,0:09:19.56,Edens Zero - Podstawowa,,0,0,0,,Nie!
-Dialogue: 0,0:09:27.13,0:09:28.40,Edens Zero - Podstawowa,,0,0,0,,Homuro…
-Dialogue: 0,0:09:29.65,0:09:31.91,Edens Zero - Podstawowa,,0,0,0,,Wybaczyłaś mi?
-Dialogue: 0,0:09:33.13,0:09:35.68,Edens Zero - Podstawowa,,0,0,0,,Ale z ciebie dobre dziecko!
-Dialogue: 0,0:09:35.68,0:09:37.66,Edens Zero - Podstawowa,,0,0,0,,To nie dlatego, że ci wybaczyłam.
-Dialogue: 0,0:09:39.12,0:09:41.46,Edens Zero - Podstawowa,,0,0,0,,Nie znaczy to też, że ci nie wybaczyłam.
-Dialogue: 0,0:09:43.17,0:09:45.64,Edens Zero - Podstawowa,,0,0,0,,Nic dla mnie nie znaczysz.
-Dialogue: 0,0:09:47.34,0:09:51.30,Edens Zero - Podstawowa,,0,0,0,,Chcę ci jedynie podziękować,\Nże wydałaś mnie na ten świat.
-Dialogue: 0,0:09:51.72,0:09:52.84,Edens Zero - Podstawowa,,0,0,0,,Ale...
-Dialogue: 0,0:09:53.55,0:09:57.66,Edens Zero - Podstawowa,,0,0,0,,nic więcej do ciebie nie czuję.
-Dialogue: 0,0:09:58.43,0:10:03.35,Edens Zero - Podstawowa,,0,0,0,,Moja mistrzyni sądziła, że potrzebuję \Nmatki, więc cię poszukiwała.
-Dialogue: 0,0:10:04.15,0:10:05.10,Edens Zero - Podstawowa,,0,0,0,,Jednakże...
-Dialogue: 0,0:10:06.27,0:10:10.17,Edens Zero - Podstawowa,,0,0,0,,nie byłaś tą matką, której było mi trzeba.
-Dialogue: 0,0:10:11.61,0:10:15.59,Edens Zero - Podstawowa,,0,0,0,,Potrzebowałam kogoś, kogo mogłam kochać.
-Dialogue: 0,0:10:16.25,0:10:18.66,Edens Zero - Podstawowa,,0,0,0,,Może i jesteś moją prawdziwą matką,
-Dialogue: 0,0:10:18.66,0:10:20.79,Edens Zero - Podstawowa,,0,0,0,,ale cię nie kocham,\Nani nie potrzebuję.
-Dialogue: 0,0:10:21.84,0:10:25.54,Edens Zero - Podstawowa,,0,0,0,,Mimo że nie łączyły mnie z nią więzy krwi...\NMimo że była jedynie maszyną...
-Dialogue: 0,0:10:27.17,0:10:30.99,Edens Zero - Podstawowa,,0,0,0,,To ją kochałam całym swoim sercem\Ni to właśnie jej potrzebowałam.
-Dialogue: 0,0:10:32.42,0:10:34.72,Edens Zero - Podstawowa,,0,0,0,,To właśnie Walkiria była dla mnie tą...
-Dialogue: 0,0:10:35.32,0:10:38.62,Edens Zero - Podstawowa,,0,0,0,,którą kochałam i potrzebowałam.
-Dialogue: 0,0:10:40.62,0:10:41.56,Edens Zero - Podstawowa,,0,0,0,,I właśnie dlatego...
-Dialogue: 0,0:10:42.27,0:10:46.02,Edens Zero - Podstawowa,,0,0,0,,nie czuję do ciebie ani gniewu, \Nani złości, ani sympatii.
-Dialogue: 0,0:10:46.81,0:10:51.03,Edens Zero - Podstawowa,,0,0,0,,I dlatego chciałabym, żebyś \Nnatychmiast zeszła mi z moich oczu.
-Dialogue: 0,0:10:51.82,0:10:53.03,Edens Zero - Podstawowa,,0,0,0,,Oraz...
-Dialogue: 0,0:10:54.28,0:11:02.16,Edens Zero - Podstawowa,,0,0,0,,całym swoim sercem proszę cię, \Nżebyś znikła z mojego życia.
-Dialogue: 0,0:11:26.10,0:11:28.48,Edens Zero - Podstawowa,,0,0,0,,Ale z niej naiwniak!
-Dialogue: 0,0:11:29.56,0:11:33.01,Edens Zero - Podstawowa,,0,0,0,,Myślała, że to jej głupie \Nprzemówienie mnie ruszy?
-Dialogue: 0,0:11:33.03,0:11:34.49,Edens Zero - Podstawowa,,0,0,0,,Hej, ho!
-Dialogue: 0,0:11:46.37,0:11:48.12,Edens Zero - Podstawowa,,0,0,0,,Siemka, stara kurwo!
-Dialogue: 0,0:11:48.12,0:11:49.90,Edens Zero - Podstawowa,,0,0,0,,Dobrze cię znowu widzieć.
-Dialogue: 0,0:11:49.90,0:11:52.25,Edens Zero - Podstawowa,,0,0,0,,Ten głos...
-Dialogue: 0,0:12:01.72,0:12:02.97,Edens Zero - Podstawowa,,0,0,0,,Brać ją.
-Dialogue: 0,0:12:03.68,0:12:06.64,Edens Zero - Podstawowa,,0,0,0,,Ej, jest seksowniejsza, niż mówiłeś!
-Dialogue: 0,0:12:06.64,0:12:07.41,Edens Zero - Podstawowa,,0,0,0,,Ło panie!
-Dialogue: 0,0:12:07.41,0:12:09.10,Edens Zero - Podstawowa,,0,0,0,,Puszczajcie mnie! Przestańcie!
-Dialogue: 0,0:12:09.19,0:12:10.73,Edens Zero - Podstawowa,,0,0,0,,Nie wiecie, kim jes...
-Dialogue: 0,0:12:12.31,0:12:14.19,Edens Zero - Podstawowa,,0,0,0,,Jesteś popierdoloną, starą kurwą.
-Dialogue: 0,0:12:14.78,0:12:17.40,Edens Zero - Podstawowa,,0,0,0,,A od teraz i naszym zwierzątkiem.
-Dialogue: 0,0:12:18.36,0:12:21.43,Edens Zero - Podstawowa,,0,0,0,,Karma zawsze wraca.
-Dialogue: 0,0:12:21.43,0:12:24.72,Edens Zero - Podstawowa,,0,0,0,,Aleś ty mądry, panie Cedricu!
-Dialogue: 0,0:12:24.95,0:12:25.83,Edens Zero - Podstawowa,,0,0,0,,Przestańcie...
-Dialogue: 0,0:12:25.83,0:12:27.39,Edens Zero - Podstawowa,,0,0,0,,„Przestańcie”
-Dialogue: 0,0:12:29.12,0:12:33.75,Edens Zero - Podstawowa,,0,0,0,,Nie!
-Dialogue: 0,0:12:43.39,0:12:47.35,Edens Zero - Podstawowa,,0,0,0,,Skoro ten pluszak ma symbolizować\Nmoją więź z matką,
-Dialogue: 0,0:12:49.01,0:12:51.27,Edens Zero - Podstawowa,,0,0,0,,to chciałabym, żebyś to ty go miała.
-Dialogue: 0,0:12:55.07,0:12:58.19,Edens Zero - Podstawowa,,0,0,0,,Bo jesteś moją mistrzynią, moją przyjaciółką
-Dialogue: 0,0:12:59.03,0:13:00.15,Edens Zero - Podstawowa,,0,0,0,,oraz moją matką.
-Dialogue: 0,0:13:02.41,0:13:04.33,Edens Zero - Podstawowa,,0,0,0,,Dziękuję za wszystko, co dla mnie zrobiłaś,
-Dialogue: 0,0:13:06.16,0:13:07.20,Edens Zero - Podstawowa,,0,0,0,,mamo.
-Dialogue: 0,0:13:10.77,0:13:12.88,Edens Zero - Narracja,,0,0,0,,Dzięki dobrym czynom \NShikiego oraz jego przyjaciół,
-Dialogue: 0,0:13:12.96,0:13:16.96,Edens Zero - Narracja,,0,0,0,,ludzie zostali uwolnieni \Nze slumsów Klejnotu Słońca.
-Dialogue: 0,0:13:17.63,0:13:20.42,Edens Zero - Narracja,,0,0,0,,Pod nowym przywódcą,\Nktóry zastąpił Szkarłatną Kobietę,
-Dialogue: 0,0:13:21.01,0:13:26.47,Edens Zero - Narracja,,0,0,0,,wielu wciąż tam pracowało,\Nale jako wolni ludzie.
-Dialogue: 0,0:13:26.97,0:13:30.68,Edens Zero - Narracja,,0,0,0,,W nadchodzących latach \Nplaneta ta została znana z bycia miejscem,
-Dialogue: 0,0:13:30.68,0:13:34.65,Edens Zero - Narracja,,0,0,0,,gdzie poszukiwacze \Nprzygód szukali skarbów.
-Dialogue: 0,0:13:35.61,0:13:36.57,Edens Zero - Narracja,,0,0,0,,Ups!
-Dialogue: 0,0:13:37.15,0:13:40.44,Edens Zero - Narracja,,0,0,0,,Zdaje mi się, że zdradziłam\Ncoś o przyszłości, czego mówić nie powinnam.
-Dialogue: 0,0:13:41.28,0:13:43.14,Edens Zero - Narracja,,0,0,0,,W takim razie wróćmy do teraźniejszości.
-Dialogue: 0,0:13:43.70,0:13:48.49,Edens Zero - Narracja,,0,0,0,,Po walce ze Szkarłatną Kobietą,\NShiki i jego przyjaciele powrócili do Edens Zero.
-Dialogue: 0,0:13:49.20,0:13:53.04,Edens Zero - Narracja,,0,0,0,,Musieli poinformować Cztery \NGwiazdy o śmierci Walkirii.
-Dialogue: 0,0:14:03.38,0:14:06.30,Edens Zero - Podstawowa,,0,0,0,,Czemu nie wzięliście ze sobą ciała Walkirii?
-Dialogue: 0,0:14:10.56,0:14:11.77,Edens Zero - Podstawowa,,0,0,0,,Mistrzyni...
-Dialogue: 0,0:14:12.77,0:14:16.81,Edens Zero - Podstawowa,,0,0,0,,jest symbolem nadziei dla ludzi z tamtych ziem.
-Dialogue: 0,0:14:20.20,0:14:22.93,Edens Zero - Podstawowa,,0,0,0,,Wróćcie po nią! Tu jest jej dom!
-Dialogue: 0,0:14:23.65,0:14:25.95,Edens Zero - Podstawowa,,0,0,0,,Gdybyście ją wzięli,\Nbyć może zdołałabym ją ocalić!
-Dialogue: 0,0:14:25.95,0:14:28.41,Edens Zero - Podstawowa,,0,0,0,,Istniała szansa, że moje moce ją wyleczą!
-Dialogue: 0,0:14:29.21,0:14:30.36,Edens Zero - Podstawowa,,0,0,0,,A, racja!
-Dialogue: 0,0:14:30.83,0:14:33.87,Edens Zero - Podstawowa,,0,0,0,,Przecież kopie naszych \Nwspomnień, myśli oraz osobowości
-Dialogue: 0,0:14:33.87,0:14:35.88,Edens Zero - Podstawowa,,0,0,0,,są udostępniane do chmury, prawda?
-Dialogue: 0,0:14:36.50,0:14:39.21,Edens Zero - Podstawowa,,0,0,0,,Jeśli odzyskamy te dane, Walkiria wróci!
-Dialogue: 0,0:14:39.21,0:14:41.96,Edens Zero - Podstawowa,,0,0,0,,Ale to nie byłaby już nasza Walkiria.
-Dialogue: 0,0:14:41.96,0:14:44.13,Edens Zero - Podstawowa,,0,0,0,,Przecież miałaby jej wspomnienia i osobowość!
-Dialogue: 0,0:14:44.13,0:14:46.39,Edens Zero - Podstawowa,,0,0,0,,No jak nie, jak tak!
-Dialogue: 0,0:14:46.39,0:14:49.99,Edens Zero - Podstawowa,,0,0,0,,Niestety, ale nie masz racji.
-Dialogue: 0,0:14:51.92,0:14:57.35,Edens Zero - Podstawowa,,0,0,0,,Nie możemy stworzyć neuroprzekaźników\Ntakich jak endorfiny oraz dopamina.
-Dialogue: 0,0:14:59.06,0:15:01.48,Edens Zero - Podstawowa,,0,0,0,,Innymi słowy, nawet gdyby \Nmiała te same wspomnienia,
-Dialogue: 0,0:15:01.48,0:15:05.00,Edens Zero - Podstawowa,,0,0,0,,zapomniałaby o szczęściu,\Nktóre czuła będąc przy Homurze.
-Dialogue: 0,0:15:06.16,0:15:08.59,Edens Zero - Podstawowa,,0,0,0,,Ale to i tak lepsze niż pozwolenie jej zginąć!
-Dialogue: 0,0:15:09.03,0:15:10.49,Edens Zero - Podstawowa,,0,0,0,,Ona już nie żyje.
-Dialogue: 0,0:15:10.49,0:15:12.62,Edens Zero - Podstawowa,,0,0,0,,W takim razie po chuj nam te kopie zapasowe?
-Dialogue: 0,0:15:12.62,0:15:16.90,Edens Zero - Podstawowa,,0,0,0,,By skorygować nieprzewidywalne błędy\Nalbo naprawiać niewielkie uszkodzenia.
-Dialogue: 0,0:15:18.90,0:15:20.96,Edens Zero - Podstawowa,,0,0,0,,Nie są w stenie przezwyciężyć śmierci.
-Dialogue: 0,0:15:22.09,0:15:23.01,Edens Zero - Podstawowa,,0,0,0,,Ej, Shiki!
-Dialogue: 0,0:15:23.84,0:15:26.43,Edens Zero - Podstawowa,,0,0,0,,To ty masz tu ostatnie zdanie!
-Dialogue: 0,0:15:26.43,0:15:28.91,Edens Zero - Podstawowa,,0,0,0,,Powiedz tej bezdusznej babie, że nie ma racji!
-Dialogue: 0,0:15:29.43,0:15:33.39,Edens Zero - Podstawowa,,0,0,0,,W waszej rozmowie nie \Nzrozumiałem mnóstwa rzeczy.
-Dialogue: 0,0:15:33.39,0:15:35.64,Edens Zero - Podstawowa,,0,0,0,,Czym jest ta cała „endomura”?
-Dialogue: 0,0:15:35.64,0:15:36.81,Edens Zero - Podstawowa,,0,0,0,,Hę?
-Dialogue: 0,0:15:36.81,0:15:40.73,Edens Zero - Podstawowa,,0,0,0,,Mistrzu, pomyliłeś  „endorfiny” z „chmurą”.
-Dialogue: 0,0:15:41.61,0:15:44.84,Edens Zero - Podstawowa,,0,0,0,,Niezbyt kumam skomplikowane rzeczy.
-Dialogue: 0,0:15:45.65,0:15:49.34,Edens Zero - Podstawowa,,0,0,0,,Ale dawno temu dziadek mi coś powiedział.
-Dialogue: 0,0:15:50.49,0:15:54.93,Edens Zero - Wspomnienia,,0,0,0,,Roboty też umierają tak jak ludzie.
-Dialogue: 0,0:15:55.45,0:15:59.81,Edens Zero - Wspomnienia,,0,0,0,,Jako że możemy zginąć,\Ndoceniamy życie.
-Dialogue: 0,0:16:00.58,0:16:03.17,Edens Zero - Wspomnienia,,0,0,0,,Aczkolwiek nasza długość życia\N różni się od tej ludzi,
-Dialogue: 0,0:16:03.17,0:16:06.59,Edens Zero - Wspomnienia,,0,0,0,,więc doceniamy je inaczej, niż oni.
-Dialogue: 0,0:16:06.59,0:16:10.24,Edens Zero - Wspomnienia,,0,0,0,,Jednakże mamy to samo życie,
-Dialogue: 0,0:16:10.68,0:16:12.64,Edens Zero - Wspomnienia,,0,0,0,,gdyż wszyscy mamy serca.
-Dialogue: 0,0:16:20.76,0:16:21.90,Edens Zero - Podstawowa,,0,0,0,,Dlatego...
-Dialogue: 0,0:16:22.72,0:16:24.96,Edens Zero - Podstawowa,,0,0,0,,Musimy to po prostu zaakceptować.
-Dialogue: 0,0:16:25.48,0:16:26.94,Edens Zero - Podstawowa,,0,0,0,,Śmierć naszej przyjaciółki
-Dialogue: 0,0:16:27.61,0:16:29.86,Edens Zero - Podstawowa,,0,0,0,,tylko dowodzi, że również miała serce.
-Dialogue: 0,0:16:34.37,0:16:35.66,Edens Zero - Podstawowa,,0,0,0,,Shiki ma rację.
-Dialogue: 0,0:16:36.54,0:16:38.89,Edens Zero - Podstawowa,,0,0,0,,Musimy mieć głowy wysoko uniesione.
-Dialogue: 0,0:16:40.21,0:16:43.54,Edens Zero - Podstawowa,,0,0,0,,Wraz z moją mistrzynią poszukiwaliście Matki.
-Dialogue: 0,0:16:43.54,0:16:45.88,Edens Zero - Podstawowa,,0,0,0,,Skoro musicie zebrać wszystkie \NCztery Gwiazdy, by to osiągnąć...
-Dialogue: 0,0:16:47.55,0:16:50.76,Edens Zero - Podstawowa,,0,0,0,,To ja zostanę Walkirią.
-Dialogue: 0,0:16:57.31,0:16:58.64,Edens Zero - Podstawowa,,0,0,0,,Homura...
-Dialogue: 0,0:16:58.64,0:17:03.00,Edens Zero - Podstawowa,,0,0,0,,Pytanie brzmi, czy człowiek może \Nzostać jedną z Czterech Gwiazd?
-Dialogue: 0,0:17:03.23,0:17:05.73,Edens Zero - Podstawowa,,0,0,0,,Nie ma takiej zasady.
-Dialogue: 0,0:17:07.13,0:17:09.26,Edens Zero - Podstawowa,,0,0,0,,Serio chciałeś zostać Czwartą Gwiazdą?
-Dialogue: 0,0:17:09.78,0:17:12.53,Edens Zero - Podstawowa,,0,0,0,,To bardzo pokrzepiająca oferta, panienko Homuro.
-Dialogue: 0,0:17:13.01,0:17:16.20,Edens Zero - Podstawowa,,0,0,0,,Nie jestem pewna, czy będę w stanie ją zastąpić.
-Dialogue: 0,0:17:16.87,0:17:21.46,Edens Zero - Podstawowa,,0,0,0,,Ale skoro misją Walkirii było\N zabranie tego statku do Matki,
-Dialogue: 0,0:17:21.46,0:17:22.54,Edens Zero - Podstawowa,,0,0,0,,to...
-Dialogue: 0,0:17:22.62,0:17:24.00,Edens Zero - Podstawowa,,0,0,0,,To nie była jej misja.
-Dialogue: 0,0:17:26.30,0:17:28.63,Edens Zero - Podstawowa,,0,0,0,,Zostaliśmy zwolnieni z tej misji 15 lat temu.
-Dialogue: 0,0:17:29.51,0:17:31.68,Edens Zero - Podstawowa,,0,0,0,,Jesteśmy tu z własnej woli.
-Dialogue: 0,0:17:33.80,0:17:35.01,Edens Zero - Podstawowa,,0,0,0,,Ja również.
-Dialogue: 0,0:17:38.27,0:17:39.56,Edens Zero - Podstawowa,,0,0,0,,Poczekaj, Siostro!
-Dialogue: 0,0:17:41.06,0:17:43.52,Edens Zero - Podstawowa,,0,0,0,,Ja się tym zajmę.
-Dialogue: 0,0:17:46.98,0:17:48.69,Edens Zero - Podstawowa,,0,0,0,,Miło cię poznać, Walkirio!
-Dialogue: 0,0:17:49.69,0:17:51.78,Edens Zero - Podstawowa,,0,0,0,,Sama chciałaś nią zostać, co nie?
-Dialogue: 0,0:17:51.78,0:17:55.57,Edens Zero - Podstawowa,,0,0,0,,Ale przejęcie imienia mistrzyni jest stresujące!
-Dialogue: 0,0:17:56.16,0:17:58.49,Edens Zero - Podstawowa,,0,0,0,,W takim razie może wymyślimy inne imię?
-Dialogue: 0,0:17:58.49,0:17:59.58,Edens Zero - Podstawowa,,0,0,0,,Dobry pomysł!
-Dialogue: 0,0:17:59.66,0:18:03.27,Edens Zero - Podstawowa,,0,0,0,,Pozwól, że wymyślimy imię dla Nowej Walkirii!
-Dialogue: 0,0:18:03.96,0:18:06.63,Edens Zero - Podstawowa,,0,0,0,,Wymyślmy coś godnego filmiku!
-Dialogue: 0,0:18:06.71,0:18:11.26,Edens Zero - Podstawowa,,0,0,0,,Może Druga Walkiria albo Walkiria Junior?
-Dialogue: 0,0:18:11.26,0:18:13.13,Edens Zero - Podstawowa,,0,0,0,,Bardzo typowe imiona.
-Dialogue: 0,0:18:13.13,0:18:15.07,Edens Zero - Podstawowa,,0,0,0,,Mam pomysł! „Homurkiria”!
-Dialogue: 0,0:18:15.07,0:18:15.91,Edens Zero - Podstawowa,,0,0,0,,Połączyłeś je!
-Dialogue: 0,0:18:15.97,0:18:18.51,Edens Zero - Podstawowa,,0,0,0,,Hmm... Może „Walkimura”?
-Dialogue: 0,0:18:18.51,0:18:19.85,Edens Zero - Podstawowa,,0,0,0,,Czemu je łączycie?!
-Dialogue: 0,0:18:19.93,0:18:23.89,Edens Zero - Podstawowa,,0,0,0,,Łajba Walkiria! Rybna Homura!
-Dialogue: 0,0:18:23.89,0:18:25.38,Edens Zero - Podstawowa,,0,0,0,,To nie ryba.
-Dialogue: 0,0:18:26.31,0:18:27.19,Edens Zero - Podstawowa,,0,0,0,,Homura.
-Dialogue: 0,0:18:28.86,0:18:30.11,Edens Zero - Podstawowa,,0,0,0,,Walkirii już z nami nie ma.
-Dialogue: 0,0:18:31.60,0:18:34.22,Edens Zero - Podstawowa,,0,0,0,,Dlatego powinnaś być po prostu Homurą, Homura.
-Dialogue: 0,0:18:37.70,0:18:41.16,Edens Zero - Podstawowa,,0,0,0,,No i wszystko jasne! Mosco ją zastąpi!
-Dialogue: 0,0:18:41.16,0:18:42.58,Edens Zero - Podstawowa,,0,0,0,,Głuchyś, czy co?
-Dialogue: 0,0:18:44.25,0:18:46.46,Edens Zero - Podstawowa,,0,0,0,,Co o tym sądzisz, żeby ubrała \Nna siebie takie wdzianko?
-Dialogue: 0,0:18:47.13,0:18:51.76,Edens Zero - Podstawowa,,0,0,0,,{\an8}Wykrywam wzrost adrenaliny\Nu mistrza i pana Weisza.
-Dialogue: 0,0:18:51.76,0:18:53.11,Edens Zero - Podstawowa,,0,0,0,,{\an8}Niech będzie, ubiorę to.
-Dialogue: 0,0:18:53.11,0:18:55.11,Edens Zero - Podstawowa,,0,0,0,,{\an8}Naprawdę Homuro?!
-Dialogue: 0,0:18:53.97,0:18:56.09,Edens Zero - Podstawowa,,0,0,0,,Nie potrzebuje nowego ubrania!
-Dialogue: 0,0:19:02.35,0:19:03.43,Edens Zero - Podstawowa,,0,0,0,,To tylko wabik, ta?
-Dialogue: 0,0:19:04.02,0:19:06.48,Edens Zero - Podstawowa,,0,0,0,,No to nas macie, Edens Zero.
-Dialogue: 0,0:19:07.44,0:19:11.36,Edens Zero - Podstawowa,,0,0,0,,Więc przez ten cały czas\Ngoniliśmy jedynie hologram?
-Dialogue: 0,0:19:11.86,0:19:13.49,Edens Zero - Podstawowa,,0,0,0,,Ciekawe od kiedy.
-Dialogue: 0,0:19:13.99,0:19:15.95,Edens Zero - Podstawowa,,0,0,0,,Zgaduję, że od samego początku tak było.
-Dialogue: 0,0:19:16.91,0:19:21.20,Edens Zero - Podstawowa,,0,0,0,,Tak czy inaczej, przejrzeli nas.
-Dialogue: 0,0:19:22.08,0:19:25.12,Edens Zero - Podstawowa,,0,0,0,,I co teraz? Wygląda na to, że zwiali.
-Dialogue: 0,0:19:27.37,0:19:29.50,Edens Zero - Podstawowa,,0,0,0,,Chyba wiem, dokąd się wybierają.
-Dialogue: 0,0:19:33.92,0:19:36.30,Edens Zero - Podstawowa,,0,0,0,,Udało nam się uciec od tamtego dużego statku.
-Dialogue: 0,0:19:37.43,0:19:41.39,Edens Zero - Podstawowa,,0,0,0,,Ale pewnie już się kapnęli, \Nże to był tylko wabik.
-Dialogue: 0,0:19:43.60,0:19:47.23,Edens Zero - Podstawowa,,0,0,0,,Uwielbiała tu przychodzić\Ni przyglądać się gwiazdom.
-Dialogue: 0,0:19:47.98,0:19:48.81,Edens Zero - Podstawowa,,0,0,0,,Tak.
-Dialogue: 0,0:19:49.40,0:19:53.19,Edens Zero - Podstawowa,,0,0,0,,Zawsze gdy się zraniła,\Nprzychodziła do mnie, bym ją naprawiła.
-Dialogue: 0,0:19:54.07,0:19:54.90,Edens Zero - Podstawowa,,0,0,0,,Tak.
-Dialogue: 0,0:19:56.74,0:19:59.45,Edens Zero - Podstawowa,,0,0,0,,Nie miałam pojęcia, że strata\Nkompana będzie tak bolesna.
-Dialogue: 0,0:20:00.57,0:20:01.45,Edens Zero - Podstawowa,,0,0,0,,Tak.
-Dialogue: 0,0:20:02.66,0:20:04.83,Edens Zero - Podstawowa,,0,0,0,,Czemu jesteś taka spokojna?
-Dialogue: 0,0:20:12.13,0:20:13.92,Edens Zero - Podstawowa,,0,0,0,,Zazdroszczę Pustelnicy.
-Dialogue: 0,0:20:14.84,0:20:17.47,Edens Zero - Podstawowa,,0,0,0,,Potrafi z łatwością ukazywać\Ntyle różnych emocji.
-Dialogue: 0,0:20:18.84,0:20:21.85,Edens Zero - Podstawowa,,0,0,0,,Skoro jesteśmy tu tylko we dwie,\Nto nie widzę problemu
-Dialogue: 0,0:20:23.20,0:20:24.37,Edens Zero - Podstawowa,,0,0,0,,w uronieniu paru łez.
-Dialogue: 0,0:20:41.71,0:20:46.50,Edens Zero - Narracja,,0,0,0,,Od rozpoczęcia przygody Shikiego\Ndo narodzin nowych Czterech Gwiazd...
-Dialogue: 0,0:20:47.33,0:20:49.75,Edens Zero - Narracja,,0,0,0,,Widzieliśmy to wszystko.
-Dialogue: 0,0:20:50.75,0:20:53.59,Edens Zero - Narracja,,0,0,0,,Pozwólcie, że zrobimy sobie na chwilę przerwę.
-Dialogue: 0,0:20:54.17,0:20:58.01,Edens Zero - Narracja,,0,0,0,,Aczkolwiek to dopiero początek\Nprzygód Shikiego oraz jego przyjaciół.
-Dialogue: 0,0:20:59.09,0:21:04.18,Edens Zero - Narracja,,0,0,0,,Czeka na nich bitwa z Drakkenem Joe, należącym\N do Oracion Seis Galactica, pragnącym zdobyć Edens Zero.
-Dialogue: 0,0:21:05.18,0:21:07.02,Edens Zero - Narracja,,0,0,0,,I kim jest kapitan Connor,
-Dialogue: 0,0:21:07.67,0:21:10.35,Edens Zero - Narracja,,0,0,0,,który rzekomo jest kapitanem Edens One?
-Dialogue: 0,0:21:10.35,0:21:14.44,Edens Zero - Narracja,,0,0,0,,Czy naszym bohaterom uda się\Nprzedostać przez Smoczy Wodospad
-Dialogue: 0,0:21:14.44,0:21:17.48,Edens Zero - Narracja,,0,0,0,,i spotkać się z Matką?
-Dialogue: 0,0:21:18.30,0:21:21.49,Edens Zero - Narracja,,0,0,0,,Ta historia skrywa jeszcze wiele niespodzianek.
-Dialogue: 0,0:21:22.41,0:21:23.45,Edens Zero - Narracja,,0,0,0,,A co z wami?
-Dialogue: 0,0:21:24.74,0:21:25.78,Edens Zero - Narracja,,0,0,0,,Ja już ją widziałam.
-Dialogue: 0,0:21:26.33,0:21:30.12,Edens Zero - Narracja,,0,0,0,,Wkrótce ponownie się zobaczymy.
-Dialogue: 0,0:21:30.12,0:21:32.37,Edens Zero - Narracja,,0,0,0,,Już nie mogę się doczekać.
-Dialogue: 0,0:21:32.37,0:21:34.88,Edens Zero - Narracja,,0,0,0,,A teraz powróćmy do \NShikiego i jego przyjaciół,
-Dialogue: 0,0:21:34.88,0:21:37.00,Edens Zero - Narracja,,0,0,0,,na których czekają nowe przygody.
-Dialogue: 0,0:21:40.17,0:21:45.03,Edens Zero - Podstawowa,,0,0,0,,Dziadku, mam teraz mnóstwo fajnych znajomych!
-Dialogue: 0,0:21:46.51,0:21:47.81,Edens Zero - Podstawowa,,0,0,0,,Rebeccę.
-Dialogue: 0,0:21:47.81,0:21:49.27,Edens Zero - Podstawowa,,0,0,0,,Happy'ego.
-Dialogue: 0,0:21:49.27,0:21:50.18,Edens Zero - Podstawowa,,0,0,0,,Weisza.
-Dialogue: 0,0:21:50.18,0:21:51.29,Edens Zero - Podstawowa,,0,0,0,,Pino.
-Dialogue: 0,0:21:51.29,0:21:52.19,Edens Zero - Podstawowa,,0,0,0,,Homurę.
-Dialogue: 0,0:21:52.19,0:21:53.29,Edens Zero - Podstawowa,,0,0,0,,Wiedźmę.
-Dialogue: 0,0:21:53.31,0:21:54.23,Edens Zero - Podstawowa,,0,0,0,,Siostrę.
-Dialogue: 0,0:21:54.23,0:21:55.36,Edens Zero - Podstawowa,,0,0,0,,Pustelnicę.
-Dialogue: 0,0:21:55.36,0:21:55.97,Edens Zero - Podstawowa,,0,0,0,,Moscoia.
-Dialogue: 0,0:21:55.97,0:21:57.30,Edens Zero - Podstawowa,,0,0,0,,Starszego pana.
-Dialogue: 0,0:21:58.23,0:21:59.19,Edens Zero - Podstawowa,,0,0,0,,Oraz Walkirię.
-Dialogue: 0,0:22:00.63,0:22:01.86,Edens Zero - Podstawowa,,0,0,0,,Fajnie, co nie?
-Dialogue: 0,0:22:02.49,0:22:04.53,Edens Zero - Podstawowa,,0,0,0,,W ten sposób to niedługo \Nzaprzyjaźnię się z 100 osobami!
-Dialogue: 0,0:22:05.24,0:22:06.16,Edens Zero - Podstawowa,,0,0,0,,Dlatego ruszajmy
-Dialogue: 0,0:22:07.12,0:22:09.16,Edens Zero - Podstawowa,,0,0,0,,do miejsca, do którego nie \Nmógł dolecieć nawet dziadek!
-Dialogue: 0,0:22:10.54,0:22:12.58,Edens Zero - Podstawowa,,0,0,0,,Nadchodzimy, Matko!
-Dialogue: 0,0:22:12.58,0:22:14.73,Edens Zero - Podstawowa,,0,0,0,,Edens Zero, cała naprzód!
-Dialogue: 0,0:22:21.80,0:22:24.01,Edens Zero - Podstawowa,,0,0,0,,Chłopiec ten rozpoczął swą przygodę...
-Dialogue: 0,0:22:24.89,0:22:27.60,Edens Zero - Podstawowa,,0,0,0,,Co sprowadzi na naszą galaktykę?
-Dialogue: 0,0:22:29.06,0:22:32.23,Edens Zero - Podstawowa,,0,0,0,,Stanie się bohaterem legend?
-Dialogue: 0,0:22:33.02,0:22:35.94,Edens Zero - Podstawowa,,0,0,0,,A może zacznie siać\N spustoszenie jako Król Demonów?
-Dialogue: 0,0:22:36.98,0:22:40.07,Edens Zero - Podstawowa,,0,0,0,,Niech rozpocznie się ta podróż.
-Dialogue: 0,0:22:40.98,0:22:43.49,Edens Zero - Podstawowa,,0,0,0,,Ciekawe, dokąd poniosą go nogi.
-Dialogue: 2,0:01:45.75,0:01:49.39,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,\c&HFF441E&)\t(3340,3640,1,\c&HFFFFFF&)}Grawitacja mnie nie ogranicza
-Dialogue: 2,0:01:49.39,0:01:52.28,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(2590,2890,1,\c&HFFFFFF&)}Mogę rozwinąć swe skrzydła i odlecieć w nieznane
-Dialogue: 2,0:01:52.28,0:01:54.45,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(1870,2170,1,\c&HFFFFFF&)}Płonące słońce
-Dialogue: 2,0:01:53.99,0:01:56.97,Edens Zero - OP,,0,0,160,,{\fad(100,100)\fs50\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(2680,2980,1,\c&HFFFFFF&)}(Kusi mnie)
-Dialogue: 4,0:01:55.99,0:02:01.63,Edens Zero - OP,,0,0,75,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(5340,5640,1,\c&HFFFFFF&)}Swym olśniewającym blaskiem
-Dialogue: 2,0:02:01.63,0:02:05.39,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3460,3760,1,\c&HFFFFFF&)}To dzięki niemu nie muszę zważać
-Dialogue: 2,0:02:05.39,0:02:15.61,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(9920,10220,1,\c&HFFFFFF&)}Na nieodwracalną przeszłość, jak i niedaleką przyszłość
-Dialogue: 2,0:02:15.61,0:02:23.96,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(8050,8350,1,\c&HFFFFFF&)}Jednakże nigdy nie zapomnę o wszystkim, co ważne
-Dialogue: 2,0:02:23.96,0:02:30.42,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(6160,6460,1,\c&HFFFFFF&)}I skupiam się na tym, co jest tu i teraz
-Dialogue: 2,0:02:30.42,0:02:34.09,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3370,3670,1,\c&HFFFFFF&)}Nie zważaj na ciszę, która otacza cię
-Dialogue: 2,0:02:34.09,0:02:37.96,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3570,3870,1,\c&HFFFFFF&)}I oddaj się nieznanej otchłani kosmosu
-Dialogue: 2,0:02:37.96,0:02:42.18,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3920,4220,1,\c&HFFFFFF&)}Nikt nie jest w stanie mnie teraz powstrzymać
-Dialogue: 2,0:02:42.18,0:02:45.56,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3080,3380,1,\c&HFFFFFF&)}Bo czuję się jakby ktoś rzucił na mnie magiczne zaklęcie
-Dialogue: 2,0:02:45.56,0:02:48.95,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3090,3390,1,\c&HFFFFFF&)}Popatrz do góry
-Dialogue: 2,0:02:48.95,0:02:53.19,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3940,4240,1,\c&HFFFFFF&)}Na przepiękne nocne niebo
-Dialogue: 2,0:02:53.19,0:02:56.69,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3200,3500,1,\c&HFFFFFF&)}Gdzie lśnią miliony gwiazd
-Dialogue: 2,0:02:56.69,0:03:00.95,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3960,4260,1,\c&HFFFFFF&)}A dostrzeżesz cienie, które pozostaną tam
-Dialogue: 2,0:03:00.95,0:03:05.48,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(4230,4530,1,\c&HFFFFFF&)}Po wsze czasy
-Dialogue: 1,0:01:45.75,0:01:49.39,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Grawitacja mnie nie ogranicza
-Dialogue: 1,0:01:49.39,0:01:52.28,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Mogę rozwinąć swe skrzydła i odlecieć w nieznane
-Dialogue: 1,0:01:52.28,0:01:54.45,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Płonące słońce
-Dialogue: 1,0:01:53.99,0:01:56.97,Edens Zero - OPBORD,,0,0,160,,{\fad(100,100)\fs50\blur0.3}(Kusi mnie)
-Dialogue: 3,0:01:55.99,0:02:01.63,Edens Zero - OPBORD,,0,0,75,,{\fad(100,100)\blur0.3}Swym olśniewającym blaskiem
-Dialogue: 1,0:02:01.63,0:02:05.39,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}To dzięki niemu nie muszę zważać
-Dialogue: 1,0:02:05.39,0:02:15.61,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Na nieodwracalną przeszłość, jak i niedaleką przyszłość
-Dialogue: 1,0:02:15.61,0:02:23.96,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Jednakże nigdy nie zapomnę o wszystkim, co ważne
-Dialogue: 1,0:02:23.96,0:02:30.42,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}I skupiam się na tym, co jest tu i teraz
-Dialogue: 1,0:02:30.42,0:02:34.09,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Nie zważaj na ciszę, która otacza cię
-Dialogue: 1,0:02:34.09,0:02:37.96,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}I oddaj się nieznanej otchłani kosmosu
-Dialogue: 1,0:02:37.96,0:02:42.18,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Nikt nie jest w stanie mnie teraz powstrzymać
-Dialogue: 1,0:02:42.18,0:02:45.56,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Bo czuję się jakby ktoś rzucił na mnie magiczne zaklęcie
-Dialogue: 1,0:02:45.56,0:02:48.95,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Popatrz do góry
-Dialogue: 1,0:02:48.95,0:02:53.19,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Na przepiękne nocne niebo
-Dialogue: 1,0:02:53.19,0:02:56.69,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Gdzie lśnią miliony gwiazd
-Dialogue: 1,0:02:56.69,0:03:00.95,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}A dostrzeżesz cienie, które pozostaną tam
-Dialogue: 1,0:03:00.95,0:03:05.48,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Po wsze czasy
-Dialogue: 0,0:01:45.75,0:01:49.39,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Grawitacja mnie nie ogranicza
-Dialogue: 0,0:01:49.39,0:01:52.28,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Mogę rozwinąć swe skrzydła i odlecieć w nieznane
-Dialogue: 0,0:01:52.28,0:01:54.45,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Płonące słońce
-Dialogue: 0,0:01:53.99,0:01:56.97,Edens Zero - OPBORD2,,0,0,160,,{\fad(100,100)\fs50\blur0.3}(Kusi mnie)
-Dialogue: 0,0:01:55.99,0:02:01.63,Edens Zero - OPBORD2,,0,0,75,,{\fad(100,100)\blur0.3}Swym olśniewającym blaskiem
-Dialogue: 0,0:02:01.63,0:02:05.39,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}To dzięki niemu nie muszę zważać
-Dialogue: 0,0:02:05.39,0:02:15.61,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Na nieodwracalną przeszłość, jak i niedaleką przyszłość
-Dialogue: 0,0:02:15.61,0:02:23.96,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Jednakże nigdy nie zapomnę o wszystkim, co ważne
-Dialogue: 0,0:02:23.96,0:02:30.42,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}I skupiam się na tym, co jest tu i teraz
-Dialogue: 0,0:02:30.42,0:02:34.09,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Nie zważaj na ciszę, która otacza cię
-Dialogue: 0,0:02:34.09,0:02:37.96,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}I oddaj się nieznanej otchłani kosmosu
-Dialogue: 0,0:02:37.96,0:02:42.18,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Nikt nie jest w stanie mnie teraz powstrzymać
-Dialogue: 0,0:02:42.18,0:02:45.56,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Bo czuję się jakby ktoś rzucił na mnie magiczne zaklęcie
-Dialogue: 0,0:02:45.56,0:02:48.95,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Popatrz do góry
-Dialogue: 0,0:02:48.95,0:02:53.19,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Na przepiękne nocne niebo
-Dialogue: 0,0:02:53.19,0:02:56.69,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Gdzie lśnią miliony gwiazd
-Dialogue: 0,0:02:56.69,0:03:00.95,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}A dostrzeżesz cienie, które pozostaną tam
-Dialogue: 0,0:03:00.95,0:03:05.48,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Po wsze czasy
-Dialogue: 10,0:01:52.55,0:01:56.24,Edens Zero - OP,,0,0,0,,{\an4\fs50\blur0.3\pos(48.65,739.01)}Tłumaczenie:
-Dialogue: 9,0:01:52.55,0:01:56.24,Edens Zero - OPBORD,,0,0,0,,{\an4\fs50\blur0.3\pos(48.65,739.01)}Tłumaczenie:
-Dialogue: 8,0:01:52.55,0:01:56.24,Edens Zero - OPBORD2,,0,0,0,,{\an4\fs50\blur0.3\pos(48.65,739.01)}Tłumaczenie:
-Dialogue: 10,0:01:52.55,0:01:56.24,Edens Zero - OP,,0,0,0,,{\an4\fs50\blur0.3\pos(321.32,739.01)}FrixyFox
-Dialogue: 9,0:01:52.55,0:01:56.24,Edens Zero - OPBORD,,0,0,0,,{\an4\fs50\blur0.3\pos(321.32,739.01)}FrixyFox
-Dialogue: 8,0:01:52.55,0:01:56.24,Edens Zero - OPBORD2,,0,0,0,,{\an4\fs50\blur0.3\pos(321.32,739.01)}FrixyFox
-Dialogue: 10,0:01:56.67,0:02:00.45,Edens Zero - OP,,0,0,0,,{\fad(0,230)\an4\fs50\pos(1145.32,167.67)\blur0.3}Korekta: YuuJuu
-Dialogue: 9,0:01:56.67,0:02:00.45,Edens Zero - OPBORD,,0,0,0,,{\fad(0,230)\an4\fs50\pos(1145.32,167.67)\blur0.3}Korekta: YuuJuu
-Dialogue: 8,0:01:56.67,0:02:00.45,Edens Zero - OPBORD2,,0,0,0,,{\fad(0,230)\an4\fs50\pos(1145.32,167.67)\blur0.3}Korekta: YuuJuu
-Dialogue: 10,0:02:01.85,0:02:05.67,Edens Zero - OP,,0,0,0,,{\an4\fs50\blur0.3\pos(1141.98,736.34)}Typesetting:
-Dialogue: 9,0:02:01.85,0:02:05.67,Edens Zero - OPBORD,,0,0,0,,{\an4\fs50\blur0.3\pos(1141.98,736.34)}Typesetting:
-Dialogue: 8,0:02:01.85,0:02:05.67,Edens Zero - OPBORD2,,0,0,0,,{\an4\fs50\blur0.3\pos(1141.98,736.34)}Typesetting:
-Dialogue: 10,0:02:01.85,0:02:05.67,Edens Zero - OP,,0,0,0,,{\an4\fs50\blur0.3\pos(1589.983,736.34)}FrixyFox
-Dialogue: 9,0:02:01.85,0:02:05.67,Edens Zero - OPBORD,,0,0,0,,{\an4\fs50\blur0.3\pos(1589.983,736.34)}FrixyFox
-Dialogue: 8,0:02:01.85,0:02:05.67,Edens Zero - OPBORD2,,0,0,0,,{\an4\fs50\blur0.3\pos(1589.983,736.34)}FrixyFox
-Dialogue: 0,0:03:06.37,0:03:10.75,Edens Zero - Tytuł,,0,0,0,,{\fad(470,470)\pos(1602,923.99)}Ktoś do kochania
-Dialogue: 0,0:23:20.94,0:23:23.94,Edens Zero - Podstawowa,,0,0,0,,
+Dialogue: 0,0:00:00.50,0:00:02.40,Edens Zero - Podstawowa,,0,0,0,,Jesteśmy coraz bliżej Homury!
+Dialogue: 0,0:00:03.07,0:00:05.09,Edens Zero - Podstawowa,,0,0,0,,Przysięgam, że cię do niej zabiorę.
+Dialogue: 0,0:00:05.09,0:00:08.11,Edens Zero - Podstawowa,,0,0,0,,Teraz i ja mam Eter Gear!
+Dialogue: 0,0:00:15.43,0:00:17.08,Edens Zero - Podstawowa,,0,0,0,,Takie ścierwo jak ty,
+Dialogue: 0,0:00:17.64,0:00:19.94,Edens Zero - Podstawowa,,0,0,0,,zasługuje na osąd z miecza mojej mistrzyni.
+Dialogue: 0,0:00:22.40,0:00:23.57,Edens Zero - Podstawowa,,0,0,0,,Mistrzyni...
+Dialogue: 0,0:00:24.98,0:00:28.45,Edens Zero - Podstawowa,,0,0,0,,Znowu mnie uratowałaś.
+Dialogue: 0,0:00:32.99,0:00:35.20,Edens Zero - Podstawowa,,0,0,0,,Mój Szkarłatny Rycerz...
+Dialogue: 0,0:00:35.20,0:00:37.66,Edens Zero - Podstawowa,,0,0,0,,przyparty do muru przez jakiegoś śmiertelnika?
+Dialogue: 0,0:00:39.87,0:00:41.65,Edens Zero - Podstawowa,,0,0,0,,Nadlatuje tu statek Drakkena Joe!
+Dialogue: 0,0:00:42.17,0:00:45.90,Edens Zero - Podstawowa,,0,0,0,,Szlag! Nie mam czasu na walkę z tym bachorem!
+Dialogue: 0,0:00:46.27,0:00:50.34,Edens Zero - Podstawowa,,0,0,0,,Nie mam wyboru, muszę ukarać Drakkena\Nza próbę kradzieży Szkarłatnego Oka!
+Dialogue: 0,0:00:50.93,0:00:52.85,Edens Zero - Podstawowa,,0,0,0,,Pełna moc!
+Dialogue: 0,0:00:53.43,0:00:55.79,Edens Zero - Podstawowa,,0,0,0,,Ukaż mi swoją prawdziwą potęgę,
+Dialogue: 0,0:00:57.04,0:00:58.50,Edens Zero - Podstawowa,,0,0,0,,Szkarłatny Rycerzu!
+Dialogue: 0,0:01:13.70,0:01:15.39,Edens Zero - Podstawowa,,0,0,0,,Gdzie ty w ogóle celujesz?!
+Dialogue: 0,0:01:16.33,0:01:19.79,Edens Zero - Podstawowa,,0,0,0,,Po prostu kupuję sobie czas,\Ndopóki pociski nie namierzą ciebie.
+Dialogue: 0,0:01:20.66,0:01:21.85,Edens Zero - Podstawowa,,0,0,0,,Żegnaj chłopcze!
+Dialogue: 0,0:01:22.54,0:01:23.83,Edens Zero - Podstawowa,,0,0,0,,Queen Nova!
+Dialogue: 0,0:01:26.09,0:01:27.05,Edens Zero - Podstawowa,,0,0,0,,Ognia!
+Dialogue: 0,0:03:16.61,0:03:18.03,Edens Zero - Podstawowa,,0,0,0,,To na nic!
+Dialogue: 0,0:03:18.61,0:03:21.32,Edens Zero - Podstawowa,,0,0,0,,Queen Nova nigdy nie chybia!
+Dialogue: 0,0:03:25.20,0:03:27.54,Edens Zero - Podstawowa,,0,0,0,,W takim razie zaciągnę cię w kozi róg
+Dialogue: 0,0:03:27.54,0:03:29.83,Edens Zero - Podstawowa,,0,0,0,,i uniknę ich w ostatniej chwili!
+Dialogue: 0,0:03:31.46,0:03:33.52,Edens Zero - Podstawowa,,0,0,0,,To powinno je zatrzymać...
+Dialogue: 0,0:03:40.01,0:03:42.01,Edens Zero - Podstawowa,,0,0,0,,Bardzo mi przykro,
+Dialogue: 0,0:03:42.01,0:03:44.51,Edens Zero - Podstawowa,,0,0,0,,ale te pociski nie przestaną,\Ndopóki nie trafią swojego celu!
+Dialogue: 0,0:03:45.10,0:03:46.26,Edens Zero - Podstawowa,,0,0,0,,Łapię.
+Dialogue: 0,0:03:49.77,0:03:51.49,Edens Zero - Podstawowa,,0,0,0,,W takim razie co powiesz na to?
+Dialogue: 0,0:03:51.49,0:03:52.19,Edens Zero - Podstawowa,,0,0,0,,Co?!
+Dialogue: 0,0:03:52.21,0:03:55.88,Edens Zero - Podstawowa,,0,0,0,,Jeśli znowu chcesz je uniknąć,\Nto nic ci to nie da!
+Dialogue: 0,0:03:56.40,0:04:01.28,Edens Zero - Podstawowa,,0,0,0,,Zbroja Szkarłatnego Rycerza nie może zostać \Nuszkodzona przez jej własną broń!
+Dialogue: 0,0:04:01.34,0:04:03.61,Edens Zero - Podstawowa,,0,0,0,,Ale mogę ją uszkodzić pięściami.
+Dialogue: 0,0:04:03.61,0:04:04.74,Edens Zero - Podstawowa,,0,0,0,,Co?
+Dialogue: 0,0:04:06.45,0:04:07.74,Edens Zero - Podstawowa,,0,0,0,,Nie będę ich unikał.
+Dialogue: 0,0:04:09.79,0:04:11.60,Edens Zero - Podstawowa,,0,0,0,,Po prostu dadzą mi potrzebnego kopa!
+Dialogue: 0,0:04:11.62,0:04:13.62,Edens Zero - Podstawowa,,0,0,0,,Dajesz się trafić pociskom?!
+Dialogue: 0,0:04:14.23,0:04:16.52,Edens Zero - Podstawowa,,0,0,0,,Nie... ty je odpychasz przy pomocy grawitacji!
+Dialogue: 0,0:04:23.27,0:04:27.28,Edens Zero - Podstawowa,,0,0,0,,Zmienia energię kinetyczną pocisków w grawitację?!
+Dialogue: 0,0:04:27.81,0:04:30.27,Edens Zero - Podstawowa,,0,0,0,,Zostaniesz zmiażdżona przez grawitację!
+Dialogue: 0,0:04:30.27,0:04:32.06,Edens Zero - Podstawowa,,0,0,0,,Niemożliwe!
+Dialogue: 0,0:04:32.06,0:04:34.25,Edens Zero - Podstawowa,,0,0,0,,Jakim cudem potrafi skupiać\Ncałą tę moc w jednym punkcie?!
+Dialogue: 0,0:04:38.19,0:04:40.03,Edens Zero - Podstawowa,,0,0,0,,Atak Magimech...
+Dialogue: 0,0:04:44.53,0:04:47.01,Edens Zero - Podstawowa,,0,0,0,,Grawitacyjne Uderzenie!
+Dialogue: 0,0:05:03.55,0:05:05.38,Edens Zero - Podstawowa,,0,0,0,,Niemożliwe...
+Dialogue: 0,0:05:06.34,0:05:10.26,Edens Zero - Podstawowa,,0,0,0,,Jak to możliwe, że człowiek\Nzniszczył mojego Szkarłatnego Rycerza?
+Dialogue: 0,0:05:15.56,0:05:18.00,Edens Zero - Podstawowa,,0,0,0,,Czy ty w ogóle...
+Dialogue: 0,0:05:18.61,0:05:19.73,Edens Zero - Podstawowa,,0,0,0,,jesteś człowiekiem?
+Dialogue: 0,0:05:24.30,0:05:25.65,Edens Zero - Podstawowa,,0,0,0,,Przestańcie!
+Dialogue: 0,0:05:26.28,0:05:28.41,Edens Zero - Podstawowa,,0,0,0,,Patrzcie, to kaci...
+Dialogue: 0,0:05:30.31,0:05:31.41,Edens Zero - Podstawowa,,0,0,0,,Wyłączyli się?
+Dialogue: 0,0:05:31.91,0:05:34.35,Edens Zero - Podstawowa,,0,0,0,,Czy my ich pokonaliśmy?
+Dialogue: 0,0:05:35.62,0:05:37.81,Edens Zero - Podstawowa,,0,0,0,,Może i chińskie bajki ocalą wszechświat...
+Dialogue: 0,0:05:39.71,0:05:40.59,Edens Zero - Podstawowa,,0,0,0,,ale...
+Dialogue: 0,0:05:41.30,0:05:43.21,Edens Zero - Podstawowa,,0,0,0,,czy ja będę w stanie ocalić choć jedną osobę?
+Dialogue: 0,0:05:47.55,0:05:49.97,Edens Zero - Podstawowa,,0,0,0,,Czemu to się stało?
+Dialogue: 0,0:05:50.93,0:05:52.51,Edens Zero - Podstawowa,,0,0,0,,Nino je dla nas wyłączył.
+Dialogue: 0,0:05:53.56,0:05:56.33,Edens Zero - Podstawowa,,0,0,0,,Tak na marginesie, kim był tamten stary brodacz?
+Dialogue: 0,0:05:56.33,0:05:58.49,Edens Zero - Podstawowa,,0,0,0,,To znany B-Cuber.
+Dialogue: 0,0:05:58.49,0:06:01.21,Edens Zero - Podstawowa,,0,0,0,,No i chyba nie był aż taki stary.
+Dialogue: 0,0:06:01.73,0:06:03.94,Edens Zero - Podstawowa,,0,0,0,,Bardzo was wszystkich przepraszam.
+Dialogue: 0,0:06:04.64,0:06:07.84,Edens Zero - Podstawowa,,0,0,0,,Gdybym walczyła z wami wcześniej,
+Dialogue: 0,0:06:07.84,0:06:11.03,Edens Zero - Podstawowa,,0,0,0,,być może szkody byłyby mniejsze.
+Dialogue: 0,0:06:12.58,0:06:15.00,Edens Zero - Podstawowa,,0,0,0,,Nie obwiniaj się o to, Homuro.
+Dialogue: 0,0:06:15.00,0:06:15.70,Edens Zero - Podstawowa,,0,0,0,,Ale...
+Dialogue: 0,0:06:15.70,0:06:16.35,Edens Zero - Podstawowa,,0,0,0,,No nie wierzę!
+Dialogue: 0,0:06:16.35,0:06:17.46,Edens Zero - Podstawowa,,0,0,0,,Niemożliwe!
+Dialogue: 0,0:06:18.96,0:06:20.00,Edens Zero - Podstawowa,,0,0,0,,Siemka!
+Dialogue: 0,0:06:20.00,0:06:21.15,Edens Zero - Podstawowa,,0,0,0,,Shiki!
+Dialogue: 0,0:06:21.15,0:06:23.23,Edens Zero - Podstawowa,,900,0,0,,Mistrzu!
+Dialogue: 0,0:06:21.15,0:06:23.23,Edens Zero - Podstawowa,,0,900,0,,Co się stało z twoim ubraniem?!
+Dialogue: 0,0:06:24.30,0:06:26.36,Edens Zero - Podstawowa,,0,0,0,,Właśnie tego chciała Walkiria, prawda?
+Dialogue: 0,0:06:29.55,0:06:31.89,Edens Zero - Podstawowa,,0,0,0,,Byś zobaczyła się z tą kobietą.
+Dialogue: 0,0:06:31.89,0:06:33.51,Edens Zero - Podstawowa,,0,0,0,,To przecież Szkarłatna Kobieta!
+Dialogue: 0,0:06:33.51,0:06:34.63,Edens Zero - Podstawowa,,0,0,0,,Co ona tu robi?
+Dialogue: 0,0:06:34.63,0:06:35.87,Edens Zero - Podstawowa,,0,0,0,,Co tu jest grane?
+Dialogue: 0,0:06:38.06,0:06:39.02,Edens Zero - Podstawowa,,0,0,0,,Homura...
+Dialogue: 0,0:06:40.06,0:06:41.11,Edens Zero - Podstawowa,,0,0,0,,Mama?
+Dialogue: 0,0:06:42.02,0:06:44.40,Edens Zero - Podstawowa,,0,0,0,,To ten chłopak ją tu przyprowadził?
+Dialogue: 0,0:06:44.98,0:06:46.84,Edens Zero - Podstawowa,,0,0,0,,Kim on w ogóle jest?
+Dialogue: 0,0:06:46.84,0:06:48.45,Edens Zero - Podstawowa,,0,0,0,,Świetna robota, chłopcze!
+Dialogue: 0,0:06:48.45,0:06:50.95,Edens Zero - Podstawowa,,0,0,0,,Teraz dostanie to, na co zasłużyła!
+Dialogue: 0,0:06:50.95,0:06:52.62,Edens Zero - Podstawowa,,0,0,0,,Czas zemścić się za Walkirię!
+Dialogue: 0,0:06:52.62,0:06:55.99,Edens Zero - Podstawowa,,0,0,0,,Nie, zemścimy się za \Nwszystko, co nam zrobiła!
+Dialogue: 0,0:06:56.35,0:06:57.58,Edens Zero - Podstawowa,,0,0,0,,Idziesz z nami!
+Dialogue: 0,0:06:57.58,0:06:59.31,Edens Zero - Podstawowa,,0,0,0,,Żyłaś w dobrobycie,\Nkiedy my ciężko harowaliśmy!
+Dialogue: 0,0:06:59.31,0:07:00.75,Edens Zero - Podstawowa,,0,0,0,,{\an8}Łapy precz!
+Dialogue: 0,0:06:59.31,0:07:00.75,Edens Zero - Podstawowa,,0,0,0,,Zapłacisz nam za to!
+Dialogue: 0,0:07:00.75,0:07:01.92,Edens Zero - Podstawowa,,0,0,0,,Poczekajcie.
+Dialogue: 0,0:07:03.75,0:07:07.71,Edens Zero - Podstawowa,,0,0,0,,Uważam, że to Homura powinna\Nzdecydować, co z nią zrobić.
+Dialogue: 0,0:07:08.17,0:07:08.92,Edens Zero - Podstawowa,,0,0,0,,Że co?!
+Dialogue: 0,0:07:08.99,0:07:10.38,Edens Zero - Podstawowa,,0,0,0,,Czemu niby?
+Dialogue: 0,0:07:12.47,0:07:16.01,Edens Zero - Podstawowa,,0,0,0,,To on tu przyprowadził\NSzkarłatną Kobietę.
+Dialogue: 0,0:07:16.88,0:07:20.42,Edens Zero - Podstawowa,,0,0,0,,Niech on ma w tej kwestii\Nostatnie zdanie.
+Dialogue: 0,0:07:20.42,0:07:21.44,Edens Zero - Podstawowa,,0,0,0,,Paul...
+Dialogue: 0,0:07:21.52,0:07:25.69,Edens Zero - Podstawowa,,0,0,0,,Zresztą, Homura jest \Nnajważniejszą uczennicą Walkirii
+Dialogue: 0,0:07:25.69,0:07:27.61,Edens Zero - Podstawowa,,0,0,0,,oraz córką Szkarłatnej Kobiety.
+Dialogue: 0,0:07:29.28,0:07:31.41,Edens Zero - Podstawowa,,0,0,0,,To ona powinna decydować,\Nco z nią zrobić.
+Dialogue: 0,0:07:32.45,0:07:35.33,Edens Zero - Podstawowa,,0,0,0,,Ale przecież my też cierpieliśmy.
+Dialogue: 0,0:07:35.33,0:07:37.58,Edens Zero - Podstawowa,,0,0,0,,Nie, on ma rację.
+Dialogue: 0,0:07:37.58,0:07:38.97,Edens Zero - Podstawowa,,0,0,0,,Posłuchajmy, co ma do powiedzenia.
+Dialogue: 0,0:07:38.97,0:07:39.79,Edens Zero - Podstawowa,,0,0,0,,Staruszku!
+Dialogue: 0,0:07:39.79,0:07:43.21,Edens Zero - Podstawowa,,0,0,0,,Skoro dajemy ci ten wybór,\Nmamy nadzieję, że postąpisz odpowiednio.
+Dialogue: 0,0:07:43.79,0:07:46.00,Edens Zero - Podstawowa,,0,0,0,,Tylko nie okazuj jej współczucia.
+Dialogue: 0,0:07:46.91,0:07:49.34,Edens Zero - Podstawowa,,0,0,0,,Uszanujemy twój wybór.
+Dialogue: 0,0:07:50.17,0:07:52.45,Edens Zero - Podstawowa,,0,0,0,,Pasuje wam to, chłopaki?
+Dialogue: 0,0:07:52.68,0:07:54.14,Edens Zero - Podstawowa,,0,0,0,,No dobrze...
+Dialogue: 0,0:08:01.35,0:08:02.39,Edens Zero - Podstawowa,,0,0,0,,Homura...
+Dialogue: 0,0:08:04.40,0:08:07.15,Edens Zero - Podstawowa,,0,0,0,,Wyglądasz tak samo jak ja za młodu.
+Dialogue: 0,0:08:07.67,0:08:09.32,Edens Zero - Podstawowa,,0,0,0,,Aleś wyrosła.
+Dialogue: 0,0:08:10.28,0:08:13.16,Edens Zero - Podstawowa,,0,0,0,,Mogłabyś mnie rozwiązać, córeczko?
+Dialogue: 0,0:08:13.16,0:08:15.16,Edens Zero - Podstawowa,,0,0,0,,Chciałabym cię przytulić.
+Dialogue: 0,0:08:16.33,0:08:19.16,Edens Zero - Podstawowa,,0,0,0,,No powiedz coś, Homuro.
+Dialogue: 0,0:08:19.77,0:08:23.27,Edens Zero - Podstawowa,,0,0,0,,Wiem, że popełniłam sporo błędów.
+Dialogue: 0,0:08:23.81,0:08:28.23,Edens Zero - Podstawowa,,0,0,0,,Ale wiedz, że nigdy o tobie nie zapomniałam.
+Dialogue: 0,0:08:36.18,0:08:38.49,Edens Zero - Podstawowa,,0,0,0,,A cóż to?
+Dialogue: 0,0:08:39.45,0:08:41.37,Edens Zero - Wspomnienia,,0,0,0,,To jest prezent od mamy.
+Dialogue: 0,0:08:41.79,0:08:45.77,Edens Zero - Wspomnienia,,0,0,0,,Noszę go przy sobie przez cały ten czas, \Nżeby była w stanie mnie znaleźć.
+Dialogue: 0,0:08:46.50,0:08:48.07,Edens Zero - Podstawowa,,0,0,0,,Nie pamiętasz?
+Dialogue: 0,0:08:48.07,0:08:51.40,Edens Zero - Podstawowa,,0,0,0,,Hę? Cóż, ja...
+Dialogue: 0,0:08:51.40,0:08:54.51,Edens Zero - Podstawowa,,0,0,0,,To jedyna rzecz, która nas łączy.
+Dialogue: 0,0:08:55.74,0:08:59.08,Edens Zero - Podstawowa,,0,0,0,,Ale widzę, że nawet ta \Nwięź została zerwana.
+Dialogue: 0,0:08:59.08,0:09:01.81,Edens Zero - Podstawowa,,0,0,0,,Co ty wyprawiasz, Homuro?
+Dialogue: 0,0:09:02.52,0:09:04.08,Edens Zero - Podstawowa,,0,0,0,,Uspokój się!
+Dialogue: 0,0:09:04.08,0:09:05.77,Edens Zero - Podstawowa,,0,0,0,,Zapomniałaś, że jestem twoją matką?
+Dialogue: 0,0:09:06.29,0:09:08.59,Edens Zero - Podstawowa,,0,0,0,,Nie podejmuj pochopnych decyzji!
+Dialogue: 0,0:09:08.59,0:09:10.55,Edens Zero - Podstawowa,,0,0,0,,Pomóż mi!
+Dialogue: 0,0:09:10.55,0:09:12.76,Edens Zero - Podstawowa,,0,0,0,,Błagam, nie chcę jeszcze umierać!
+Dialogue: 0,0:09:13.24,0:09:15.80,Edens Zero - Podstawowa,,0,0,0,,Jestem pewna, że ci,\Nktórzy zginęli z twojej ręki,
+Dialogue: 0,0:09:15.80,0:09:18.70,Edens Zero - Podstawowa,,0,0,0,,pewnie błagali cię tak samo\N jak teraz ty mnie.
+Dialogue: 0,0:09:21.07,0:09:23.56,Edens Zero - Podstawowa,,0,0,0,,Nie!
+Dialogue: 0,0:09:31.13,0:09:32.40,Edens Zero - Podstawowa,,0,0,0,,Homuro…
+Dialogue: 0,0:09:33.65,0:09:35.91,Edens Zero - Podstawowa,,0,0,0,,Wybaczyłaś mi?
+Dialogue: 0,0:09:37.13,0:09:39.68,Edens Zero - Podstawowa,,0,0,0,,Ale z ciebie dobre dziecko!
+Dialogue: 0,0:09:39.68,0:09:41.66,Edens Zero - Podstawowa,,0,0,0,,To nie dlatego, że ci wybaczyłam.
+Dialogue: 0,0:09:43.12,0:09:45.46,Edens Zero - Podstawowa,,0,0,0,,Nie znaczy to też, że ci nie wybaczyłam.
+Dialogue: 0,0:09:47.17,0:09:49.64,Edens Zero - Podstawowa,,0,0,0,,Nic dla mnie nie znaczysz.
+Dialogue: 0,0:09:51.34,0:09:55.30,Edens Zero - Podstawowa,,0,0,0,,Chcę ci jedynie podziękować,\Nże wydałaś mnie na ten świat.
+Dialogue: 0,0:09:55.72,0:09:56.84,Edens Zero - Podstawowa,,0,0,0,,Ale...
+Dialogue: 0,0:09:57.55,0:10:01.66,Edens Zero - Podstawowa,,0,0,0,,nic więcej do ciebie nie czuję.
+Dialogue: 0,0:10:02.43,0:10:07.35,Edens Zero - Podstawowa,,0,0,0,,Moja mistrzyni sądziła, że potrzebuję \Nmatki, więc cię poszukiwała.
+Dialogue: 0,0:10:08.15,0:10:09.10,Edens Zero - Podstawowa,,0,0,0,,Jednakże...
+Dialogue: 0,0:10:10.27,0:10:14.17,Edens Zero - Podstawowa,,0,0,0,,nie byłaś tą matką, której było mi trzeba.
+Dialogue: 0,0:10:15.61,0:10:19.59,Edens Zero - Podstawowa,,0,0,0,,Potrzebowałam kogoś, kogo mogłam kochać.
+Dialogue: 0,0:10:20.25,0:10:22.66,Edens Zero - Podstawowa,,0,0,0,,Może i jesteś moją prawdziwą matką,
+Dialogue: 0,0:10:22.66,0:10:24.79,Edens Zero - Podstawowa,,0,0,0,,ale cię nie kocham,\Nani nie potrzebuję.
+Dialogue: 0,0:10:25.84,0:10:29.54,Edens Zero - Podstawowa,,0,0,0,,Mimo że nie łączyły mnie z nią więzy krwi...\NMimo że była jedynie maszyną...
+Dialogue: 0,0:10:31.17,0:10:34.99,Edens Zero - Podstawowa,,0,0,0,,To ją kochałam całym swoim sercem\Ni to właśnie jej potrzebowałam.
+Dialogue: 0,0:10:36.42,0:10:38.72,Edens Zero - Podstawowa,,0,0,0,,To właśnie Walkiria była dla mnie tą...
+Dialogue: 0,0:10:39.32,0:10:42.62,Edens Zero - Podstawowa,,0,0,0,,którą kochałam i potrzebowałam.
+Dialogue: 0,0:10:44.62,0:10:45.56,Edens Zero - Podstawowa,,0,0,0,,I właśnie dlatego...
+Dialogue: 0,0:10:46.27,0:10:50.02,Edens Zero - Podstawowa,,0,0,0,,nie czuję do ciebie ani gniewu, \Nani złości, ani sympatii.
+Dialogue: 0,0:10:50.81,0:10:55.03,Edens Zero - Podstawowa,,0,0,0,,I dlatego chciałabym, żebyś \Nnatychmiast zeszła mi z moich oczu.
+Dialogue: 0,0:10:55.82,0:10:57.03,Edens Zero - Podstawowa,,0,0,0,,Oraz...
+Dialogue: 0,0:10:58.28,0:11:06.16,Edens Zero - Podstawowa,,0,0,0,,całym swoim sercem proszę cię, \Nżebyś znikła z mojego życia.
+Dialogue: 0,0:11:30.10,0:11:32.48,Edens Zero - Podstawowa,,0,0,0,,Ale z niej naiwniak!
+Dialogue: 0,0:11:33.56,0:11:37.01,Edens Zero - Podstawowa,,0,0,0,,Myślała, że to jej głupie \Nprzemówienie mnie ruszy?
+Dialogue: 0,0:11:37.03,0:11:38.49,Edens Zero - Podstawowa,,0,0,0,,Hej, ho!
+Dialogue: 0,0:11:50.37,0:11:52.12,Edens Zero - Podstawowa,,0,0,0,,Siemka, stara kurwo!
+Dialogue: 0,0:11:52.12,0:11:53.90,Edens Zero - Podstawowa,,0,0,0,,Dobrze cię znowu widzieć.
+Dialogue: 0,0:11:53.90,0:11:56.25,Edens Zero - Podstawowa,,0,0,0,,Ten głos...
+Dialogue: 0,0:12:05.72,0:12:06.97,Edens Zero - Podstawowa,,0,0,0,,Brać ją.
+Dialogue: 0,0:12:07.68,0:12:10.64,Edens Zero - Podstawowa,,0,0,0,,Ej, jest seksowniejsza, niż mówiłeś!
+Dialogue: 0,0:12:10.64,0:12:11.41,Edens Zero - Podstawowa,,0,0,0,,Ło panie!
+Dialogue: 0,0:12:11.41,0:12:13.10,Edens Zero - Podstawowa,,0,0,0,,Puszczajcie mnie! Przestańcie!
+Dialogue: 0,0:12:13.19,0:12:14.73,Edens Zero - Podstawowa,,0,0,0,,Nie wiecie, kim jes...
+Dialogue: 0,0:12:16.31,0:12:18.19,Edens Zero - Podstawowa,,0,0,0,,Jesteś popierdoloną, starą kurwą.
+Dialogue: 0,0:12:18.78,0:12:21.40,Edens Zero - Podstawowa,,0,0,0,,A od teraz i naszym zwierzątkiem.
+Dialogue: 0,0:12:22.36,0:12:25.43,Edens Zero - Podstawowa,,0,0,0,,Karma zawsze wraca.
+Dialogue: 0,0:12:25.43,0:12:28.72,Edens Zero - Podstawowa,,0,0,0,,Aleś ty mądry, panie Cedricu!
+Dialogue: 0,0:12:28.95,0:12:29.83,Edens Zero - Podstawowa,,0,0,0,,Przestańcie...
+Dialogue: 0,0:12:29.83,0:12:31.39,Edens Zero - Podstawowa,,0,0,0,,„Przestańcie”
+Dialogue: 0,0:12:33.12,0:12:37.75,Edens Zero - Podstawowa,,0,0,0,,Nie!
+Dialogue: 0,0:12:47.39,0:12:51.35,Edens Zero - Podstawowa,,0,0,0,,Skoro ten pluszak ma symbolizować\Nmoją więź z matką,
+Dialogue: 0,0:12:53.01,0:12:55.27,Edens Zero - Podstawowa,,0,0,0,,to chciałabym, żebyś to ty go miała.
+Dialogue: 0,0:12:59.07,0:13:02.19,Edens Zero - Podstawowa,,0,0,0,,Bo jesteś moją mistrzynią, moją przyjaciółką
+Dialogue: 0,0:13:03.03,0:13:04.15,Edens Zero - Podstawowa,,0,0,0,,oraz moją matką.
+Dialogue: 0,0:13:06.41,0:13:08.33,Edens Zero - Podstawowa,,0,0,0,,Dziękuję za wszystko, co dla mnie zrobiłaś,
+Dialogue: 0,0:13:10.16,0:13:11.20,Edens Zero - Podstawowa,,0,0,0,,mamo.
+Dialogue: 0,0:13:14.77,0:13:16.88,Edens Zero - Narracja,,0,0,0,,Dzięki dobrym czynom \NShikiego oraz jego przyjaciół,
+Dialogue: 0,0:13:16.96,0:13:20.96,Edens Zero - Narracja,,0,0,0,,ludzie zostali uwolnieni \Nze slumsów Klejnotu Słońca.
+Dialogue: 0,0:13:21.63,0:13:24.42,Edens Zero - Narracja,,0,0,0,,Pod nowym przywódcą,\Nktóry zastąpił Szkarłatną Kobietę,
+Dialogue: 0,0:13:25.01,0:13:30.47,Edens Zero - Narracja,,0,0,0,,wielu wciąż tam pracowało,\Nale jako wolni ludzie.
+Dialogue: 0,0:13:30.97,0:13:34.68,Edens Zero - Narracja,,0,0,0,,W nadchodzących latach \Nplaneta ta została znana z bycia miejscem,
+Dialogue: 0,0:13:34.68,0:13:38.65,Edens Zero - Narracja,,0,0,0,,gdzie poszukiwacze \Nprzygód szukali skarbów.
+Dialogue: 0,0:13:39.61,0:13:40.57,Edens Zero - Narracja,,0,0,0,,Ups!
+Dialogue: 0,0:13:41.15,0:13:44.44,Edens Zero - Narracja,,0,0,0,,Zdaje mi się, że zdradziłam\Ncoś o przyszłości, czego mówić nie powinnam.
+Dialogue: 0,0:13:45.28,0:13:47.14,Edens Zero - Narracja,,0,0,0,,W takim razie wróćmy do teraźniejszości.
+Dialogue: 0,0:13:47.70,0:13:52.49,Edens Zero - Narracja,,0,0,0,,Po walce ze Szkarłatną Kobietą,\NShiki i jego przyjaciele powrócili do Edens Zero.
+Dialogue: 0,0:13:53.20,0:13:57.04,Edens Zero - Narracja,,0,0,0,,Musieli poinformować Cztery \NGwiazdy o śmierci Walkirii.
+Dialogue: 0,0:14:07.38,0:14:10.30,Edens Zero - Podstawowa,,0,0,0,,Czemu nie wzięliście ze sobą ciała Walkirii?
+Dialogue: 0,0:14:14.56,0:14:15.77,Edens Zero - Podstawowa,,0,0,0,,Mistrzyni...
+Dialogue: 0,0:14:16.77,0:14:20.81,Edens Zero - Podstawowa,,0,0,0,,jest symbolem nadziei dla ludzi z tamtych ziem.
+Dialogue: 0,0:14:24.20,0:14:26.93,Edens Zero - Podstawowa,,0,0,0,,Wróćcie po nią! Tu jest jej dom!
+Dialogue: 0,0:14:27.65,0:14:29.95,Edens Zero - Podstawowa,,0,0,0,,Gdybyście ją wzięli,\Nbyć może zdołałabym ją ocalić!
+Dialogue: 0,0:14:29.95,0:14:32.41,Edens Zero - Podstawowa,,0,0,0,,Istniała szansa, że moje moce ją wyleczą!
+Dialogue: 0,0:14:33.21,0:14:34.36,Edens Zero - Podstawowa,,0,0,0,,A, racja!
+Dialogue: 0,0:14:34.83,0:14:37.87,Edens Zero - Podstawowa,,0,0,0,,Przecież kopie naszych \Nwspomnień, myśli oraz osobowości
+Dialogue: 0,0:14:37.87,0:14:39.88,Edens Zero - Podstawowa,,0,0,0,,są udostępniane do chmury, prawda?
+Dialogue: 0,0:14:40.50,0:14:43.21,Edens Zero - Podstawowa,,0,0,0,,Jeśli odzyskamy te dane, Walkiria wróci!
+Dialogue: 0,0:14:43.21,0:14:45.96,Edens Zero - Podstawowa,,0,0,0,,Ale to nie byłaby już nasza Walkiria.
+Dialogue: 0,0:14:45.96,0:14:48.13,Edens Zero - Podstawowa,,0,0,0,,Przecież miałaby jej wspomnienia i osobowość!
+Dialogue: 0,0:14:48.13,0:14:50.39,Edens Zero - Podstawowa,,0,0,0,,No jak nie, jak tak!
+Dialogue: 0,0:14:50.39,0:14:53.99,Edens Zero - Podstawowa,,0,0,0,,Niestety, ale nie masz racji.
+Dialogue: 0,0:14:55.92,0:15:01.35,Edens Zero - Podstawowa,,0,0,0,,Nie możemy stworzyć neuroprzekaźników\Ntakich jak endorfiny oraz dopamina.
+Dialogue: 0,0:15:03.06,0:15:05.48,Edens Zero - Podstawowa,,0,0,0,,Innymi słowy, nawet gdyby \Nmiała te same wspomnienia,
+Dialogue: 0,0:15:05.48,0:15:09.00,Edens Zero - Podstawowa,,0,0,0,,zapomniałaby o szczęściu,\Nktóre czuła będąc przy Homurze.
+Dialogue: 0,0:15:10.16,0:15:12.59,Edens Zero - Podstawowa,,0,0,0,,Ale to i tak lepsze niż pozwolenie jej zginąć!
+Dialogue: 0,0:15:13.03,0:15:14.49,Edens Zero - Podstawowa,,0,0,0,,Ona już nie żyje.
+Dialogue: 0,0:15:14.49,0:15:16.62,Edens Zero - Podstawowa,,0,0,0,,W takim razie po chuj nam te kopie zapasowe?
+Dialogue: 0,0:15:16.62,0:15:20.90,Edens Zero - Podstawowa,,0,0,0,,By skorygować nieprzewidywalne błędy\Nalbo naprawiać niewielkie uszkodzenia.
+Dialogue: 0,0:15:22.90,0:15:24.96,Edens Zero - Podstawowa,,0,0,0,,Nie są w stenie przezwyciężyć śmierci.
+Dialogue: 0,0:15:26.09,0:15:27.01,Edens Zero - Podstawowa,,0,0,0,,Ej, Shiki!
+Dialogue: 0,0:15:27.84,0:15:30.43,Edens Zero - Podstawowa,,0,0,0,,To ty masz tu ostatnie zdanie!
+Dialogue: 0,0:15:30.43,0:15:32.91,Edens Zero - Podstawowa,,0,0,0,,Powiedz tej bezdusznej babie, że nie ma racji!
+Dialogue: 0,0:15:33.43,0:15:37.39,Edens Zero - Podstawowa,,0,0,0,,W waszej rozmowie nie \Nzrozumiałem mnóstwa rzeczy.
+Dialogue: 0,0:15:37.39,0:15:39.64,Edens Zero - Podstawowa,,0,0,0,,Czym jest ta cała „endomura”?
+Dialogue: 0,0:15:39.64,0:15:40.81,Edens Zero - Podstawowa,,0,0,0,,Hę?
+Dialogue: 0,0:15:40.81,0:15:44.73,Edens Zero - Podstawowa,,0,0,0,,Mistrzu, pomyliłeś  „endorfiny” z „chmurą”.
+Dialogue: 0,0:15:45.61,0:15:48.84,Edens Zero - Podstawowa,,0,0,0,,Niezbyt kumam skomplikowane rzeczy.
+Dialogue: 0,0:15:49.65,0:15:53.34,Edens Zero - Podstawowa,,0,0,0,,Ale dawno temu dziadek mi coś powiedział.
+Dialogue: 0,0:15:54.49,0:15:58.93,Edens Zero - Wspomnienia,,0,0,0,,Roboty też umierają tak jak ludzie.
+Dialogue: 0,0:15:59.45,0:16:03.81,Edens Zero - Wspomnienia,,0,0,0,,Jako że możemy zginąć,\Ndoceniamy życie.
+Dialogue: 0,0:16:04.58,0:16:07.17,Edens Zero - Wspomnienia,,0,0,0,,Aczkolwiek nasza długość życia\N różni się od tej ludzi,
+Dialogue: 0,0:16:07.17,0:16:10.59,Edens Zero - Wspomnienia,,0,0,0,,więc doceniamy je inaczej, niż oni.
+Dialogue: 0,0:16:10.59,0:16:14.24,Edens Zero - Wspomnienia,,0,0,0,,Jednakże mamy to samo życie,
+Dialogue: 0,0:16:14.68,0:16:16.64,Edens Zero - Wspomnienia,,0,0,0,,gdyż wszyscy mamy serca.
+Dialogue: 0,0:16:24.76,0:16:25.90,Edens Zero - Podstawowa,,0,0,0,,Dlatego...
+Dialogue: 0,0:16:26.72,0:16:28.96,Edens Zero - Podstawowa,,0,0,0,,Musimy to po prostu zaakceptować.
+Dialogue: 0,0:16:29.48,0:16:30.94,Edens Zero - Podstawowa,,0,0,0,,Śmierć naszej przyjaciółki
+Dialogue: 0,0:16:31.61,0:16:33.86,Edens Zero - Podstawowa,,0,0,0,,tylko dowodzi, że również miała serce.
+Dialogue: 0,0:16:38.37,0:16:39.66,Edens Zero - Podstawowa,,0,0,0,,Shiki ma rację.
+Dialogue: 0,0:16:40.54,0:16:42.89,Edens Zero - Podstawowa,,0,0,0,,Musimy mieć głowy wysoko uniesione.
+Dialogue: 0,0:16:44.21,0:16:47.54,Edens Zero - Podstawowa,,0,0,0,,Wraz z moją mistrzynią poszukiwaliście Matki.
+Dialogue: 0,0:16:47.54,0:16:49.88,Edens Zero - Podstawowa,,0,0,0,,Skoro musicie zebrać wszystkie \NCztery Gwiazdy, by to osiągnąć...
+Dialogue: 0,0:16:51.55,0:16:54.76,Edens Zero - Podstawowa,,0,0,0,,To ja zostanę Walkirią.
+Dialogue: 0,0:17:01.31,0:17:02.64,Edens Zero - Podstawowa,,0,0,0,,Homura...
+Dialogue: 0,0:17:02.64,0:17:07.00,Edens Zero - Podstawowa,,0,0,0,,Pytanie brzmi, czy człowiek może \Nzostać jedną z Czterech Gwiazd?
+Dialogue: 0,0:17:07.23,0:17:09.73,Edens Zero - Podstawowa,,0,0,0,,Nie ma takiej zasady.
+Dialogue: 0,0:17:11.13,0:17:13.26,Edens Zero - Podstawowa,,0,0,0,,Serio chciałeś zostać Czwartą Gwiazdą?
+Dialogue: 0,0:17:13.78,0:17:16.53,Edens Zero - Podstawowa,,0,0,0,,To bardzo pokrzepiająca oferta, panienko Homuro.
+Dialogue: 0,0:17:17.01,0:17:20.20,Edens Zero - Podstawowa,,0,0,0,,Nie jestem pewna, czy będę w stanie ją zastąpić.
+Dialogue: 0,0:17:20.87,0:17:25.46,Edens Zero - Podstawowa,,0,0,0,,Ale skoro misją Walkirii było\N zabranie tego statku do Matki,
+Dialogue: 0,0:17:25.46,0:17:26.54,Edens Zero - Podstawowa,,0,0,0,,to...
+Dialogue: 0,0:17:26.62,0:17:28.00,Edens Zero - Podstawowa,,0,0,0,,To nie była jej misja.
+Dialogue: 0,0:17:30.30,0:17:32.63,Edens Zero - Podstawowa,,0,0,0,,Zostaliśmy zwolnieni z tej misji 15 lat temu.
+Dialogue: 0,0:17:33.51,0:17:35.68,Edens Zero - Podstawowa,,0,0,0,,Jesteśmy tu z własnej woli.
+Dialogue: 0,0:17:37.80,0:17:39.01,Edens Zero - Podstawowa,,0,0,0,,Ja również.
+Dialogue: 0,0:17:42.27,0:17:43.56,Edens Zero - Podstawowa,,0,0,0,,Poczekaj, Siostro!
+Dialogue: 0,0:17:45.06,0:17:47.52,Edens Zero - Podstawowa,,0,0,0,,Ja się tym zajmę.
+Dialogue: 0,0:17:50.98,0:17:52.69,Edens Zero - Podstawowa,,0,0,0,,Miło cię poznać, Walkirio!
+Dialogue: 0,0:17:53.69,0:17:55.78,Edens Zero - Podstawowa,,0,0,0,,Sama chciałaś nią zostać, co nie?
+Dialogue: 0,0:17:55.78,0:17:59.57,Edens Zero - Podstawowa,,0,0,0,,Ale przejęcie imienia mistrzyni jest stresujące!
+Dialogue: 0,0:18:00.16,0:18:02.49,Edens Zero - Podstawowa,,0,0,0,,W takim razie może wymyślimy inne imię?
+Dialogue: 0,0:18:02.49,0:18:03.58,Edens Zero - Podstawowa,,0,0,0,,Dobry pomysł!
+Dialogue: 0,0:18:03.66,0:18:07.27,Edens Zero - Podstawowa,,0,0,0,,Pozwól, że wymyślimy imię dla Nowej Walkirii!
+Dialogue: 0,0:18:07.96,0:18:10.63,Edens Zero - Podstawowa,,0,0,0,,Wymyślmy coś godnego filmiku!
+Dialogue: 0,0:18:10.71,0:18:15.26,Edens Zero - Podstawowa,,0,0,0,,Może Druga Walkiria albo Walkiria Junior?
+Dialogue: 0,0:18:15.26,0:18:17.13,Edens Zero - Podstawowa,,0,0,0,,Bardzo typowe imiona.
+Dialogue: 0,0:18:17.13,0:18:19.07,Edens Zero - Podstawowa,,0,0,0,,Mam pomysł! „Homurkiria”!
+Dialogue: 0,0:18:19.07,0:18:19.91,Edens Zero - Podstawowa,,0,0,0,,Połączyłeś je!
+Dialogue: 0,0:18:19.97,0:18:22.51,Edens Zero - Podstawowa,,0,0,0,,Hmm... Może „Walkimura”?
+Dialogue: 0,0:18:22.51,0:18:23.85,Edens Zero - Podstawowa,,0,0,0,,Czemu je łączycie?!
+Dialogue: 0,0:18:23.93,0:18:27.89,Edens Zero - Podstawowa,,0,0,0,,Łajba Walkiria! Rybna Homura!
+Dialogue: 0,0:18:27.89,0:18:29.38,Edens Zero - Podstawowa,,0,0,0,,To nie ryba.
+Dialogue: 0,0:18:30.31,0:18:31.19,Edens Zero - Podstawowa,,0,0,0,,Homura.
+Dialogue: 0,0:18:32.86,0:18:34.11,Edens Zero - Podstawowa,,0,0,0,,Walkirii już z nami nie ma.
+Dialogue: 0,0:18:35.60,0:18:38.22,Edens Zero - Podstawowa,,0,0,0,,Dlatego powinnaś być po prostu Homurą, Homura.
+Dialogue: 0,0:18:41.70,0:18:45.16,Edens Zero - Podstawowa,,0,0,0,,No i wszystko jasne! Mosco ją zastąpi!
+Dialogue: 0,0:18:45.16,0:18:46.58,Edens Zero - Podstawowa,,0,0,0,,Głuchyś, czy co?
+Dialogue: 0,0:18:48.25,0:18:50.46,Edens Zero - Podstawowa,,0,0,0,,Co o tym sądzisz, żeby ubrała \Nna siebie takie wdzianko?
+Dialogue: 0,0:18:51.13,0:18:55.76,Edens Zero - Podstawowa,,0,0,0,,{\an8}Wykrywam wzrost adrenaliny\Nu mistrza i pana Weisza.
+Dialogue: 0,0:18:55.76,0:18:57.11,Edens Zero - Podstawowa,,0,0,0,,{\an8}Niech będzie, ubiorę to.
+Dialogue: 0,0:18:57.11,0:18:59.11,Edens Zero - Podstawowa,,0,0,0,,{\an8}Naprawdę Homuro?!
+Dialogue: 0,0:18:57.97,0:19:00.09,Edens Zero - Podstawowa,,0,0,0,,Nie potrzebuje nowego ubrania!
+Dialogue: 0,0:19:06.35,0:19:07.43,Edens Zero - Podstawowa,,0,0,0,,To tylko wabik, ta?
+Dialogue: 0,0:19:08.02,0:19:10.48,Edens Zero - Podstawowa,,0,0,0,,No to nas macie, Edens Zero.
+Dialogue: 0,0:19:11.44,0:19:15.36,Edens Zero - Podstawowa,,0,0,0,,Więc przez ten cały czas\Ngoniliśmy jedynie hologram?
+Dialogue: 0,0:19:15.86,0:19:17.49,Edens Zero - Podstawowa,,0,0,0,,Ciekawe od kiedy.
+Dialogue: 0,0:19:17.99,0:19:19.95,Edens Zero - Podstawowa,,0,0,0,,Zgaduję, że od samego początku tak było.
+Dialogue: 0,0:19:20.91,0:19:25.20,Edens Zero - Podstawowa,,0,0,0,,Tak czy inaczej, przejrzeli nas.
+Dialogue: 0,0:19:26.08,0:19:29.12,Edens Zero - Podstawowa,,0,0,0,,I co teraz? Wygląda na to, że zwiali.
+Dialogue: 0,0:19:31.37,0:19:33.50,Edens Zero - Podstawowa,,0,0,0,,Chyba wiem, dokąd się wybierają.
+Dialogue: 0,0:19:37.92,0:19:40.30,Edens Zero - Podstawowa,,0,0,0,,Udało nam się uciec od tamtego dużego statku.
+Dialogue: 0,0:19:41.43,0:19:45.39,Edens Zero - Podstawowa,,0,0,0,,Ale pewnie już się kapnęli, \Nże to był tylko wabik.
+Dialogue: 0,0:19:47.60,0:19:51.23,Edens Zero - Podstawowa,,0,0,0,,Uwielbiała tu przychodzić\Ni przyglądać się gwiazdom.
+Dialogue: 0,0:19:51.98,0:19:52.81,Edens Zero - Podstawowa,,0,0,0,,Tak.
+Dialogue: 0,0:19:53.40,0:19:57.19,Edens Zero - Podstawowa,,0,0,0,,Zawsze gdy się zraniła,\Nprzychodziła do mnie, bym ją naprawiła.
+Dialogue: 0,0:19:58.07,0:19:58.90,Edens Zero - Podstawowa,,0,0,0,,Tak.
+Dialogue: 0,0:20:00.74,0:20:03.45,Edens Zero - Podstawowa,,0,0,0,,Nie miałam pojęcia, że strata\Nkompana będzie tak bolesna.
+Dialogue: 0,0:20:04.57,0:20:05.45,Edens Zero - Podstawowa,,0,0,0,,Tak.
+Dialogue: 0,0:20:06.66,0:20:08.83,Edens Zero - Podstawowa,,0,0,0,,Czemu jesteś taka spokojna?
+Dialogue: 0,0:20:16.13,0:20:17.92,Edens Zero - Podstawowa,,0,0,0,,Zazdroszczę Pustelnicy.
+Dialogue: 0,0:20:18.84,0:20:21.47,Edens Zero - Podstawowa,,0,0,0,,Potrafi z łatwością ukazywać\Ntyle różnych emocji.
+Dialogue: 0,0:20:22.84,0:20:25.85,Edens Zero - Podstawowa,,0,0,0,,Skoro jesteśmy tu tylko we dwie,\Nto nie widzę problemu
+Dialogue: 0,0:20:27.20,0:20:28.37,Edens Zero - Podstawowa,,0,0,0,,w uronieniu paru łez.
+Dialogue: 0,0:20:45.71,0:20:50.50,Edens Zero - Narracja,,0,0,0,,Od rozpoczęcia przygody Shikiego\Ndo narodzin nowych Czterech Gwiazd...
+Dialogue: 0,0:20:51.33,0:20:53.75,Edens Zero - Narracja,,0,0,0,,Widzieliśmy to wszystko.
+Dialogue: 0,0:20:54.75,0:20:57.59,Edens Zero - Narracja,,0,0,0,,Pozwólcie, że zrobimy sobie na chwilę przerwę.
+Dialogue: 0,0:20:58.17,0:21:02.01,Edens Zero - Narracja,,0,0,0,,Aczkolwiek to dopiero początek\Nprzygód Shikiego oraz jego przyjaciół.
+Dialogue: 0,0:21:03.09,0:21:08.18,Edens Zero - Narracja,,0,0,0,,Czeka na nich bitwa z Drakkenem Joe, należącym\N do Oracion Seis Galactica, pragnącym zdobyć Edens Zero.
+Dialogue: 0,0:21:09.18,0:21:11.02,Edens Zero - Narracja,,0,0,0,,I kim jest kapitan Connor,
+Dialogue: 0,0:21:11.67,0:21:14.35,Edens Zero - Narracja,,0,0,0,,który rzekomo jest kapitanem Edens One?
+Dialogue: 0,0:21:14.35,0:21:18.44,Edens Zero - Narracja,,0,0,0,,Czy naszym bohaterom uda się\Nprzedostać przez Smoczy Wodospad
+Dialogue: 0,0:21:18.44,0:21:21.48,Edens Zero - Narracja,,0,0,0,,i spotkać się z Matką?
+Dialogue: 0,0:21:22.30,0:21:25.49,Edens Zero - Narracja,,0,0,0,,Ta historia skrywa jeszcze wiele niespodzianek.
+Dialogue: 0,0:21:26.41,0:21:27.45,Edens Zero - Narracja,,0,0,0,,A co z wami?
+Dialogue: 0,0:21:28.74,0:21:29.78,Edens Zero - Narracja,,0,0,0,,Ja już ją widziałam.
+Dialogue: 0,0:21:30.33,0:21:34.12,Edens Zero - Narracja,,0,0,0,,Wkrótce ponownie się zobaczymy.
+Dialogue: 0,0:21:34.12,0:21:36.37,Edens Zero - Narracja,,0,0,0,,Już nie mogę się doczekać.
+Dialogue: 0,0:21:36.37,0:21:38.88,Edens Zero - Narracja,,0,0,0,,A teraz powróćmy do \NShikiego i jego przyjaciół,
+Dialogue: 0,0:21:38.88,0:21:41.00,Edens Zero - Narracja,,0,0,0,,na których czekają nowe przygody.
+Dialogue: 0,0:21:44.17,0:21:49.03,Edens Zero - Podstawowa,,0,0,0,,Dziadku, mam teraz mnóstwo fajnych znajomych!
+Dialogue: 0,0:21:50.51,0:21:51.81,Edens Zero - Podstawowa,,0,0,0,,Rebeccę.
+Dialogue: 0,0:21:51.81,0:21:53.27,Edens Zero - Podstawowa,,0,0,0,,Happy'ego.
+Dialogue: 0,0:21:53.27,0:21:54.18,Edens Zero - Podstawowa,,0,0,0,,Weisza.
+Dialogue: 0,0:21:54.18,0:21:55.29,Edens Zero - Podstawowa,,0,0,0,,Pino.
+Dialogue: 0,0:21:55.29,0:21:56.19,Edens Zero - Podstawowa,,0,0,0,,Homurę.
+Dialogue: 0,0:21:56.19,0:21:57.29,Edens Zero - Podstawowa,,0,0,0,,Wiedźmę.
+Dialogue: 0,0:21:57.31,0:21:58.23,Edens Zero - Podstawowa,,0,0,0,,Siostrę.
+Dialogue: 0,0:21:58.23,0:21:59.36,Edens Zero - Podstawowa,,0,0,0,,Pustelnicę.
+Dialogue: 0,0:21:59.36,0:21:59.97,Edens Zero - Podstawowa,,0,0,0,,Moscoia.
+Dialogue: 0,0:21:59.97,0:22:01.30,Edens Zero - Podstawowa,,0,0,0,,Starszego pana.
+Dialogue: 0,0:22:02.23,0:22:03.19,Edens Zero - Podstawowa,,0,0,0,,Oraz Walkirię.
+Dialogue: 0,0:22:04.63,0:22:05.86,Edens Zero - Podstawowa,,0,0,0,,Fajnie, co nie?
+Dialogue: 0,0:22:06.49,0:22:08.53,Edens Zero - Podstawowa,,0,0,0,,W ten sposób to niedługo \Nzaprzyjaźnię się z 100 osobami!
+Dialogue: 0,0:22:09.24,0:22:10.16,Edens Zero - Podstawowa,,0,0,0,,Dlatego ruszajmy
+Dialogue: 0,0:22:11.12,0:22:13.16,Edens Zero - Podstawowa,,0,0,0,,do miejsca, do którego nie \Nmógł dolecieć nawet dziadek!
+Dialogue: 0,0:22:14.54,0:22:16.58,Edens Zero - Podstawowa,,0,0,0,,Nadchodzimy, Matko!
+Dialogue: 0,0:22:16.58,0:22:18.73,Edens Zero - Podstawowa,,0,0,0,,Edens Zero, cała naprzód!
+Dialogue: 0,0:22:25.80,0:22:28.01,Edens Zero - Podstawowa,,0,0,0,,Chłopiec ten rozpoczął swą przygodę...
+Dialogue: 0,0:22:28.89,0:22:31.60,Edens Zero - Podstawowa,,0,0,0,,Co sprowadzi na naszą galaktykę?
+Dialogue: 0,0:22:33.06,0:22:36.23,Edens Zero - Podstawowa,,0,0,0,,Stanie się bohaterem legend?
+Dialogue: 0,0:22:37.02,0:22:39.94,Edens Zero - Podstawowa,,0,0,0,,A może zacznie siać\N spustoszenie jako Król Demonów?
+Dialogue: 0,0:22:40.98,0:22:44.07,Edens Zero - Podstawowa,,0,0,0,,Niech rozpocznie się ta podróż.
+Dialogue: 0,0:22:44.98,0:22:47.49,Edens Zero - Podstawowa,,0,0,0,,Ciekawe, dokąd poniosą go nogi.
+Dialogue: 2,0:01:44.75,0:01:48.39,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,\c&HFF441E&)\t(3340,3640,1,\c&HFFFFFF&)}Grawitacja mnie nie ogranicza
+Dialogue: 2,0:01:48.39,0:01:51.28,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(2590,2890,1,\c&HFFFFFF&)}Mogę rozwinąć swe skrzydła i odlecieć w nieznane
+Dialogue: 2,0:01:51.28,0:01:53.45,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(1870,2170,1,\c&HFFFFFF&)}Płonące słońce
+Dialogue: 2,0:02:04.39,0:02:14.61,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(9920,10220,1,\c&HFFFFFF&)}Na nieodwracalną przeszłość, jak i niedaleką przyszłość
+Dialogue: 2,0:02:14.61,0:02:22.96,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(8050,8350,1,\c&HFFFFFF&)}Jednakże nigdy nie zapomnę o wszystkim, co ważne
+Dialogue: 2,0:02:22.96,0:02:29.42,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(6160,6460,1,\c&HFFFFFF&)}I skupiam się na tym, co jest tu i teraz
+Dialogue: 2,0:02:29.42,0:02:33.09,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3370,3670,1,\c&HFFFFFF&)}Nie zważaj na ciszę, która otacza cię
+Dialogue: 2,0:02:33.09,0:02:36.96,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3570,3870,1,\c&HFFFFFF&)}I oddaj się nieznanej otchłani kosmosu
+Dialogue: 2,0:02:36.96,0:02:41.18,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3920,4220,1,\c&HFFFFFF&)}Nikt nie jest w stanie mnie teraz powstrzymać
+Dialogue: 2,0:02:41.18,0:02:44.56,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3080,3380,1,\c&HFFFFFF&)}Bo czuję się jakby ktoś rzucił na mnie magiczne zaklęcie
+Dialogue: 2,0:02:44.56,0:02:47.95,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3090,3390,1,\c&HFFFFFF&)}Popatrz do góry
+Dialogue: 2,0:02:47.95,0:02:52.19,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3940,4240,1,\c&HFFFFFF&)}Na przepiękne nocne niebo
+Dialogue: 2,0:02:52.19,0:02:55.69,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3200,3500,1,\c&HFFFFFF&)}Gdzie lśnią miliony gwiazd
+Dialogue: 2,0:02:55.69,0:02:59.95,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(3960,4260,1,\c&HFFFFFF&)}A dostrzeżesz cienie, które pozostaną tam
+Dialogue: 2,0:02:59.95,0:03:04.48,Edens Zero - OP,,0,0,0,,{\fad(100,100)\c&HFFFFFF&\blur0.3\t(0,300,1,\c&HFF441E&)\t(4230,4530,1,\c&HFFFFFF&)}Po wsze czasy
+Dialogue: 1,0:01:44.75,0:01:48.39,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Grawitacja mnie nie ogranicza
+Dialogue: 1,0:01:48.39,0:01:51.28,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Mogę rozwinąć swe skrzydła i odlecieć w nieznane
+Dialogue: 1,0:01:51.28,0:01:53.45,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Płonące słońce
+Dialogue: 1,0:02:04.39,0:02:14.61,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Na nieodwracalną przeszłość, jak i niedaleką przyszłość
+Dialogue: 1,0:02:14.61,0:02:22.96,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Jednakże nigdy nie zapomnę o wszystkim, co ważne
+Dialogue: 1,0:02:22.96,0:02:29.42,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}I skupiam się na tym, co jest tu i teraz
+Dialogue: 1,0:02:29.42,0:02:33.09,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Nie zważaj na ciszę, która otacza cię
+Dialogue: 1,0:02:33.09,0:02:36.96,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}I oddaj się nieznanej otchłani kosmosu
+Dialogue: 1,0:02:36.96,0:02:41.18,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Nikt nie jest w stanie mnie teraz powstrzymać
+Dialogue: 1,0:02:41.18,0:02:44.56,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Bo czuję się jakby ktoś rzucił na mnie magiczne zaklęcie
+Dialogue: 1,0:02:44.56,0:02:47.95,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Popatrz do góry
+Dialogue: 1,0:02:47.95,0:02:52.19,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Na przepiękne nocne niebo
+Dialogue: 1,0:02:52.19,0:02:55.69,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Gdzie lśnią miliony gwiazd
+Dialogue: 1,0:02:55.69,0:02:59.95,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}A dostrzeżesz cienie, które pozostaną tam
+Dialogue: 1,0:02:59.95,0:03:04.48,Edens Zero - OPBORD,,0,0,0,,{\fad(100,100)\blur0.3}Po wsze czasy
+Dialogue: 0,0:01:44.75,0:01:48.39,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Grawitacja mnie nie ogranicza
+Dialogue: 0,0:01:48.39,0:01:51.28,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Mogę rozwinąć swe skrzydła i odlecieć w nieznane
+Dialogue: 0,0:01:51.28,0:01:53.45,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Płonące słońce
+Dialogue: 0,0:02:04.39,0:02:14.61,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Na nieodwracalną przeszłość, jak i niedaleką przyszłość
+Dialogue: 0,0:02:14.61,0:02:22.96,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Jednakże nigdy nie zapomnę o wszystkim, co ważne
+Dialogue: 0,0:02:22.96,0:02:29.42,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}I skupiam się na tym, co jest tu i teraz
+Dialogue: 0,0:02:29.42,0:02:33.09,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Nie zważaj na ciszę, która otacza cię
+Dialogue: 0,0:02:33.09,0:02:36.96,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}I oddaj się nieznanej otchłani kosmosu
+Dialogue: 0,0:02:36.96,0:02:41.18,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Nikt nie jest w stanie mnie teraz powstrzymać
+Dialogue: 0,0:02:41.18,0:02:44.56,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Bo czuję się jakby ktoś rzucił na mnie magiczne zaklęcie
+Dialogue: 0,0:02:44.56,0:02:47.95,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Popatrz do góry
+Dialogue: 0,0:02:47.95,0:02:52.19,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Na przepiękne nocne niebo
+Dialogue: 0,0:02:52.19,0:02:55.69,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Gdzie lśnią miliony gwiazd
+Dialogue: 0,0:02:55.69,0:02:59.95,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}A dostrzeżesz cienie, które pozostaną tam
+Dialogue: 0,0:02:59.95,0:03:04.48,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Po wsze czasy
+Dialogue: 10,0:01:51.55,0:02:04.67,Edens Zero - OP,,0,0,0,,{\an5\fs42\blur0.3\pos(960,740)}Upload tylko dla shinden.pl. Oglądaj u źródła.
+Dialogue: 9,0:01:51.55,0:02:04.67,Edens Zero - OPBORD,,0,0,0,,{\an5\fs42\blur0.3\pos(960,740)}Upload tylko dla shinden.pl. Oglądaj u źródła.
+Dialogue: 8,0:01:51.55,0:02:04.67,Edens Zero - OPBORD2,,0,0,0,,{\an5\fs42\blur0.3\pos(960,740)}Upload tylko dla shinden.pl. Oglądaj u źródła.
+Dialogue: 0,0:03:10.37,0:03:14.75,Edens Zero - Tytuł,,0,0,0,,{\fad(470,470)\pos(1602,923.99)}Ktoś do kochania
+Dialogue: 0,0:23:24.94,0:23:27.94,Edens Zero - Podstawowa,,0,0,0,,
