@@ -385,18 +385,12 @@ Dialogue: 0,0:03:45.97,0:03:50.50,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\bl
 Dialogue: 10,0:02:37.57,0:02:41.26,Edens Zero - OP,,0,0,0,,{\an4\fs50\blur0.3\pos(48.65,739.01)}UPLOAD DLA:
 Dialogue: 9,0:02:37.57,0:02:41.26,Edens Zero - OPBORD,,0,0,0,,{\an4\fs50\blur0.3\pos(48.65,739.01)}UPLOAD DLA:
 Dialogue: 8,0:02:37.57,0:02:41.26,Edens Zero - OPBORD2,,0,0,0,,{\an4\fs50\blur0.3\pos(48.65,739.01)}UPLOAD DLA:
-Dialogue: 10,0:02:37.57,0:02:41.26,Edens Zero - OP,,0,0,0,,{\an4\fs50\blur0.3\pos(321.32,739.01)}shinden.pl
-Dialogue: 9,0:02:37.57,0:02:41.26,Edens Zero - OPBORD,,0,0,0,,{\an4\fs50\blur0.3\pos(321.32,739.01)}shinden.pl
-Dialogue: 8,0:02:37.57,0:02:41.26,Edens Zero - OPBORD2,,0,0,0,,{\an4\fs50\blur0.3\pos(321.32,739.01)}shinden.pl
+Dialogue: 10,0:02:37.57,0:02:41.26,Edens Zero - OP,,0,0,0,,{\an4\fs50\blur0.3\pos(321.32,739.01)} shinden.pl
+Dialogue: 9,0:02:37.57,0:02:41.26,Edens Zero - OPBORD,,0,0,0,,{\an4\fs50\blur0.3\pos(321.32,739.01)} shinden.pl
+Dialogue: 8,0:02:37.57,0:02:41.26,Edens Zero - OPBORD2,,0,0,0,,{\an4\fs50\blur0.3\pos(321.32,739.01)} shinden.pl
 Dialogue: 10,0:02:41.69,0:02:45.47,Edens Zero - OP,,0,0,0,,{\fad(0,230)\an4\fs50\pos(1145.32,167.67)\blur0.3}Oglądaj u źródła
 Dialogue: 9,0:02:41.69,0:02:45.47,Edens Zero - OPBORD,,0,0,0,,{\fad(0,230)\an4\fs50\pos(1145.32,167.67)\blur0.3}Oglądaj u źródła
 Dialogue: 8,0:02:41.69,0:02:45.47,Edens Zero - OPBORD2,,0,0,0,,{\fad(0,230)\an4\fs50\pos(1145.32,167.67)\blur0.3}Oglądaj u źródła
-Dialogue: 10,0:02:46.85,0:02:50.69,Edens Zero - OP,,0,0,0,,{\an4\fs50\blur0.3\pos(1144.65,704.34)}Typesetting\N& Quality Check:
-Dialogue: 9,0:02:46.85,0:02:50.69,Edens Zero - OPBORD,,0,0,0,,{\an4\fs50\blur0.3\pos(1144.65,704.34)}Typesetting\N& Quality Check:
-Dialogue: 8,0:02:46.85,0:02:50.69,Edens Zero - OPBORD2,,0,0,0,,{\an4\fs50\blur0.3\pos(1144.65,704.34)}Typesetting\N& Quality Check:
-Dialogue: 10,0:02:46.85,0:02:50.69,Edens Zero - OP,,0,0,0,,{\an4\fs50\blur0.3\pos(1589.983,731.006)}FrixyFox
-Dialogue: 9,0:02:46.85,0:02:50.69,Edens Zero - OPBORD,,0,0,0,,{\an4\fs50\blur0.3\pos(1589.983,731.006)}FrixyFox
-Dialogue: 8,0:02:46.85,0:02:50.69,Edens Zero - OPBORD2,,0,0,0,,{\an4\fs50\blur0.3\pos(1589.983,731.006)}FrixyFox
 Dialogue: 0,0:24:44.04,0:24:51.05,Edens Zero - Tytuł,,0,0,0,,{\blur0.3}
 Dialogue: 0,0:23:13.30,0:23:16.30,Edens Zero - Podstawowa,,0,0,0,,
 Comment: 0,0:00:00.00,0:00:00.00,Edens Zero - Podstawowa,,0,0,0,,{typesetting}
