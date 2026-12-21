@@ -411,15 +411,9 @@ Dialogue: 0,0:01:38.98,0:01:43.22,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\bl
 Dialogue: 0,0:01:43.22,0:01:46.72,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Gdzie lśnią miliony gwiazd
 Dialogue: 0,0:01:46.72,0:01:50.98,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}A dostrzeżesz cienie, które pozostaną tam
 Dialogue: 0,0:01:50.98,0:01:55.51,Edens Zero - OPBORD2,,0,0,0,,{\fad(100,100)\blur0.3}Po wsze czasy
-Dialogue: 10,0:00:42.58,0:00:46.27,Edens Zero - OP,,0,0,0,,{\an4\fs50\blur0.3\pos(48.65,739.01)}Upload tylko dla
-Dialogue: 9,0:00:42.58,0:00:46.27,Edens Zero - OPBORD,,0,0,0,,{\an4\fs50\blur0.3\pos(48.65,739.01)}Upload tylko dla
-Dialogue: 8,0:00:42.58,0:00:46.27,Edens Zero - OPBORD2,,0,0,0,,{\an4\fs50\blur0.3\pos(48.65,739.01)}Upload tylko dla
-Dialogue: 10,0:00:42.58,0:00:46.27,Edens Zero - OP,,0,0,0,,{\an4\fs50\blur0.3\pos(321.32,739.01)}shinden.pl
-Dialogue: 9,0:00:42.58,0:00:46.27,Edens Zero - OPBORD,,0,0,0,,{\an4\fs50\blur0.3\pos(321.32,739.01)}shinden.pl
-Dialogue: 8,0:00:42.58,0:00:46.27,Edens Zero - OPBORD2,,0,0,0,,{\an4\fs50\blur0.3\pos(321.32,739.01)}shinden.pl
-Dialogue: 10,0:00:51.86,0:00:55.68,Edens Zero - OP,,0,0,0,,{\an4\fs50\blur0.3\pos(1144.65,704.34)}Oglądaj u źródła
-Dialogue: 9,0:00:51.86,0:00:55.68,Edens Zero - OPBORD,,0,0,0,,{\an4\fs50\blur0.3\pos(1144.65,704.34)}Oglądaj u źródła
-Dialogue: 8,0:00:51.86,0:00:55.68,Edens Zero - OPBORD2,,0,0,0,,{\an4\fs50\blur0.3\pos(1144.65,704.34)}Oglądaj u źródła
+Dialogue: 10,0:00:42.58,0:00:46.27,Edens Zero - OP,,0,0,0,,{\an4\fs50\blur0.3\pos(48.65,739.01)}Upload tylko dla shinden.pl\NOglądaj u źródła.
+Dialogue: 9,0:00:42.58,0:00:46.27,Edens Zero - OPBORD,,0,0,0,,{\an4\fs50\blur0.3\pos(48.65,739.01)}Upload tylko dla shinden.pl\NOglądaj u źródła.
+Dialogue: 8,0:00:42.58,0:00:46.27,Edens Zero - OPBORD2,,0,0,0,,{\an4\fs50\blur0.3\pos(48.65,739.01)}Upload tylko dla shinden.pl\NOglądaj u źródła.
 Dialogue: 1,0:21:49.17,0:22:09.17,Edens Zero - ED,,0,0,0,,{\fad(500,500)\bord4\fs80\an3\fnSegoe Print\c&HFFFFFF&\3c&H000000&\blur0.3}Upload tylko dla shinden.pl\NOglądaj u źródła.
 Dialogue: 0,0:22:49.05,0:22:56.06,Edens Zero - Tytuł,,0,0,0,,{\blur0.3}
 Dialogue: 0,0:21:18.31,0:21:21.31,Edens Zero - Podstawowa,,0,0,0,,
