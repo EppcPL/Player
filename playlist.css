@@ -118,15 +118,17 @@
 #skip {right:clamp(15px,3cqw,36px)}
 #resume {left:clamp(15px,3cqw,36px)}
 #wrap.idle #skip {bottom:22px}
+/* Episode list takes priority over overlapping floating controls. */
+#wrap:has(#episodePanel.open) #skip {visibility:hidden;opacity:0;pointer-events:none}
 #prev .shot {border:1px solid rgba(255,255,255,.30);border-radius:10px;box-shadow:0 12px 30px #000a}
 .menu {
-  right:clamp(10px,2.4cqw,32px);bottom:108px;max-height:calc(100% - 122px);
+  right:clamp(10px,2.4cqw,32px);bottom:124px;max-height:calc(100% - 138px);
   border-radius:17px;background:linear-gradient(160deg,rgba(28,26,39,.96),rgba(12,11,20,.96));
   border-color:var(--edge);box-shadow:0 24px 60px #0009,inset 0 1px 0 var(--shine);
 }
 #episodePanel {
-  right:clamp(10px,2.4cqw,32px);bottom:108px;
-  width:min(440px,calc(100% - 20px));max-height:calc(100% - 124px);
+  right:clamp(10px,2.4cqw,32px);bottom:124px;
+  width:min(440px,calc(100% - 20px));max-height:calc(100% - 140px);
   border-radius:19px;border:1px solid var(--edge);
   background:linear-gradient(150deg,rgba(29,26,41,.97),rgba(12,11,20,.97));
   box-shadow:0 22px 65px -10px #000c,inset 0 1px 0 var(--shine);
