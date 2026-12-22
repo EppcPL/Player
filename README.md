@@ -32,7 +32,7 @@ Linki .m3u8 (takie jak do VLC) też działają. Chrome, Edge i Safari grają je 
 ## Bajery
 - Podgląd klatki po najechaniu na pasek przewijania
 - Poświata ambient (kolory obrazu w czarnych pasach), do wyłączenia w ⚙
-- Pomijanie openingu i endingu, ręcznie albo automatycznie
+- Pomijanie openingu i endingu, ręcznie albo automatycznie. Jeśli ustawiono zakres endingu, domyślnie pojawia się mała plansza z 5 s odliczaniem; „Oglądaj ending” anuluje pominięcie w tym odcinku. Automatyczne pomijanie openingu i endingu można niezależnie wyłączyć w ustawieniach.
 - Wznawianie od miejsca, w którym ktoś skończył
 - Odliczanie do następnego odcinka
 - Przytrzymanie obrazu przyspiesza do 2×
@@ -62,7 +62,7 @@ Jeśli wideo jest w HEVC/10-bit albo audio w DTS, trzeba przekodować: `-c:v lib
 - Otwórz generator bez parametrów, zarejestruj konto e-mail/hasło lub zaloguj się.
 - Uzupełnij odcinek, dodawaj kolejne przez **+ Dodaj odcinek**; zmieniaj ich kolejność strzałkami. Wszystkie dotychczasowe pola dotyczą wybranego odcinka. Miniaturka to adres obrazu/postera. Limit: 200 odcinków.
 - Kliknij **Zapisz player i utwórz stałe linki**. Link **`?series=ID`** i kod iframe pozostają identyczne po zmianach. Link **`?edit=ID`** otwiera edytor, lecz zapis wymaga zalogowania na konto twórcy. Nie przechowuj poufnych adresów ani tokenów w publicznej playliście.
-- W odtwarzaczu przycisk **Odcinki** otwiera panel listy z tytułami i miniaturkami. Po zakończeniu bieżącego odcinka uruchamia się istniejące odliczanie (8 s), po którym odtwarza się kolejny odcinek z playlisty. Można je anulować; na ostatnim odcinku nie ma automatycznego przekierowania.
+- W odtwarzaczu przycisk **Odcinki** otwiera panel listy z tytułami i miniaturkami. Po zakończeniu bieżącego odcinka uruchamia się istniejące odliczanie (8 s), po którym odtwarza się kolejny odcinek z playlisty. Można je anulować; na ostatnim odcinku nie ma automatycznego przekierowania. Gdy ending kończy się razem z odcinkiem, plansza endingu przechodzi do następnego odcinka po 5 s; gdy po oznaczonym endingu znajduje się jeszcze scena, pomija wyłącznie oznaczony zakres. Zakończenie naturalne nadal uruchamia 8-sekundowe odliczanie.
 - Zmiana odcinka przeładowuje player, zachowując możliwość osadzenia w iframe. Autostart jest wyciszony zgodnie z ograniczeniami przeglądarek; tryb natywnego pełnego ekranu/PiP może wymagać ponownego włączenia. Oglądany odcinek ma własny identyfikator, więc zmiana kolejności nie zmienia jego identyfikatora. Odśwież stronę, aby wczytać najnowszą wersję po edycji.
 - Stare linki `?v=…` i tradycyjny generator nadal działają bez Firebase. W ustawieniach starego playera można wybrać **Utwórz edytowalną kopię odcinka**. Stary link zawierający dane w URL nie może sam stać się dynamiczny; należy udostępnić nowy link `?series=ID`.
 
@@ -85,3 +85,12 @@ python -m http.server 8765
 node tests/browser-smoke.cjs
 ```
 Plik sample.webm jest wyłącznie lokalnym materiałem testowym. Test sprawdza generator, zapis i edycję, zmianę kolejności, odmowę edycji innego użytkownika w UI, menu odcinków, stare linki oraz automatyczne przełączanie po zakończeniu wideo.
+
+
+Test pomijania endingu i kompaktowego paska (lokalne wideo testowe, Firebase zastąpiony mockiem):
+```bash
+ffmpeg -f lavfi -i color=c=purple:s=320x180:r=24 -t 30 -c:v libvpx-vp9 -pix_fmt yuv420p -y ending-sample.webm
+# Uruchom serwer i zainstaluj Playwright jak wyżej.
+node tests/ending-smoke.cjs
+```
+Sprawdza automatyczne przejście do następnego odcinka, zatrzymanie odliczania przy pauzie, anulowanie, zachowanie scen po endingu, wyłączenie automatycznego pomijania i kompaktowy układ na komputerze oraz telefonie.

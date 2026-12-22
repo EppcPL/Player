@@ -50,12 +50,12 @@
   --shine: rgba(255,255,255,.065);
 }
 #top {
-  padding: clamp(12px,2.4cqw,26px) clamp(14px,3cqw,36px) 65px;
+  padding: clamp(10px,1.8cqw,20px) clamp(12px,2cqw,25px) 30px;
   background: linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.30) 63%,transparent);
 }
 #title {
   position:relative; padding-left:13px;
-  font:700 clamp(14px,2.2cqw,25px)/1.22 var(--ui);
+  font:700 clamp(14px,2cqw,22px)/1.22 var(--ui);
   letter-spacing:-.025em; max-width:80%; text-align:left;
 }
 #title:not(:empty)::before {
@@ -73,39 +73,41 @@
 #big:hover {box-shadow:0 0 0 13px rgba(255,255,255,.07),0 0 70px -12px var(--a1),0 14px 32px #0008}
 #big svg {width:clamp(27px,4.5cqw,38px);height:clamp(27px,4.5cqw,38px)}
 #ctrl {
-  left:clamp(10px,2.4cqw,32px);right:clamp(10px,2.4cqw,32px);bottom:clamp(10px,2.4cqw,28px);
-  padding:9px 13px 10px;border-radius:20px;
-  background:linear-gradient(150deg,rgba(30,28,43,.86),rgba(12,11,20,.90));
-  border:1px solid var(--edge);
-  box-shadow:0 18px 48px -16px #000e,inset 0 1px 0 var(--shine);
-  backdrop-filter:blur(26px) saturate(1.35);
-  -webkit-backdrop-filter:blur(26px) saturate(1.35);
+  left:clamp(7px,1.4cqw,20px);right:clamp(7px,1.4cqw,20px);bottom:6px;
+  padding:0 2px 2px;border-radius:0;background:transparent;
+  border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;isolation:isolate;
 }
-#ctrl .row {gap:4px}
-#ctrl .b {border-radius:11px;flex-shrink:0;color:#e8e5ee}
-#ctrl .b:hover {background:rgba(255,255,255,.095);color:white}
-#ctrl .b.on {background:color-mix(in srgb,var(--a1) 13%,transparent);color:#fff}
+#ctrl::before {
+  content:"";position:absolute;inset:-12px -20px -7px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.28) 40%,rgba(0,0,0,.68) 100%);
+}
+#ctrl .row {gap:3px}
+#ctrl .b {width:34px;height:34px;border-radius:8px;flex-shrink:0;color:#fff;filter:drop-shadow(0 1px 3px #0009)}
+#ctrl .b svg {width:20px;height:20px}
+#ctrl .b:hover {background:rgba(255,255,255,.15);color:white}
+#ctrl .b.on {background:color-mix(in srgb,var(--a1) 14%,transparent);color:#fff}
+#ctrl .b.on::after {bottom:2px;height:2px}
 #ctrl .b:active {transform:scale(.94)}
 #ctrl #bPlay {
-  width:43px;height:43px;margin-right:3px;border-radius:13px;color:#fff;
-  background:linear-gradient(140deg,var(--a2),var(--a1));box-shadow:0 5px 16px -6px var(--a2);
+  width:36px;height:34px;margin-right:2px;border-radius:8px;color:#fff;
+  background:linear-gradient(125deg,var(--a2),var(--a1));box-shadow:0 3px 12px -5px var(--a2);
 }
 #ctrl #bPlay:hover {filter:brightness(1.15)}
-#ctrl #bPlay svg {width:24px;height:24px}
-#seek {height:23px;margin:0 5px 2px}
-#seek .track {height:5px;background:rgba(255,255,255,.16)}
-#seek:hover .track,#seek.drag .track,#seek:focus-visible .track {height:7px}
-#seek .prog {box-shadow:0 0 14px -2px var(--a1)}
-#seek .knob {width:13px;height:13px}
+#ctrl #bPlay svg {width:22px;height:22px}
+#seek {height:13px;margin:0 2px 2px}
+#seek .track {height:3px;background:rgba(255,255,255,.26)}
+#seek:hover .track,#seek.drag .track,#seek:focus-visible .track {height:5px}
+#seek .prog {box-shadow:0 0 9px -2px var(--a1)}
+#seek .knob {width:11px;height:11px}
 #seek:focus-visible .knob {scale:1}
-#time {color:#b4afc2;letter-spacing:.01em;font-size:12px}
+#time {color:#e1dfe8;letter-spacing:.01em;font-size:12px;padding:0 6px;text-shadow:0 1px 4px #000}
 #time b {color:#fff}
 #ctrl #bEpisodes {
-  width:auto;display:flex;align-items:center;justify-content:center;gap:7px;
-  padding:0 13px;border:1px solid rgba(255,255,255,.10);margin:0 2px;
-  font-size:12px;font-weight:700;white-space:nowrap;
+  width:auto;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:0 10px;border:1px solid rgba(255,255,255,.15);margin:0 2px;
+  font-size:11px;font-weight:650;white-space:nowrap;
 }
-#ctrl #bEpisodes svg {width:21px;height:21px}
+#ctrl #bEpisodes svg {width:19px;height:19px}
 #ctrl #bEpisodes.on::after {display:none}
 #ctrl #bEpisodes.on {border-color:color-mix(in srgb,var(--a1) 43%,transparent)}
 #episodeQuick {
@@ -114,7 +116,7 @@
   box-shadow:0 10px 24px #0006;
 }
 #episodeQuick:hover {background:var(--surface-hi)}
-#skip,#resume {bottom:118px}
+#skip,#resume {bottom:70px}
 #skip {right:clamp(15px,3cqw,36px)}
 #resume {left:clamp(15px,3cqw,36px)}
 #wrap.idle #skip {bottom:22px}
@@ -122,13 +124,13 @@
 #wrap:has(#episodePanel.open) #skip {visibility:hidden;opacity:0;pointer-events:none}
 #prev .shot {border:1px solid rgba(255,255,255,.30);border-radius:10px;box-shadow:0 12px 30px #000a}
 .menu {
-  right:clamp(10px,2.4cqw,32px);bottom:124px;max-height:calc(100% - 138px);
+  right:clamp(10px,2.4cqw,32px);bottom:70px;max-height:calc(100% - 84px);
   border-radius:17px;background:linear-gradient(160deg,rgba(28,26,39,.96),rgba(12,11,20,.96));
   border-color:var(--edge);box-shadow:0 24px 60px #0009,inset 0 1px 0 var(--shine);
 }
 #episodePanel {
-  right:clamp(10px,2.4cqw,32px);bottom:124px;
-  width:min(440px,calc(100% - 20px));max-height:calc(100% - 140px);
+  right:clamp(10px,2.4cqw,32px);bottom:70px;
+  width:min(440px,calc(100% - 20px));max-height:calc(100% - 86px);
   border-radius:19px;border:1px solid var(--edge);
   background:linear-gradient(150deg,rgba(29,26,41,.97),rgba(12,11,20,.97));
   box-shadow:0 22px 65px -10px #000c,inset 0 1px 0 var(--shine);
@@ -174,33 +176,33 @@
 #next .cancel {font-size:12px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.08);text-align:center;padding:8px 12px}
 #next .cancel:hover {background:rgba(255,255,255,.14)}
 @container (max-width:680px) {
-  #ctrl {padding:5px 8px 7px;border-radius:15px;left:8px;right:8px;bottom:8px}
+  #ctrl {padding:0 2px 2px;left:6px;right:6px;bottom:5px}
   #ctrl .row {gap:2px}
-  #ctrl .b {width:34px;height:34px;border-radius:9px}
-  #ctrl #bPlay {width:35px;height:35px;border-radius:10px}
+  #ctrl .b {width:33px;height:32px;border-radius:8px}
+  #ctrl #bPlay {width:34px;height:32px;border-radius:8px}
   #ctrl #bEpisodes {width:34px;padding:0;justify-content:center;border-color:transparent;margin:0}
   #ctrl #bEpisodes span {display:none}
   #ctrl #bEpisodes svg {width:20px;height:20px}
-  #seek {height:20px;margin-bottom:0}
+  #seek {height:13px;margin-bottom:1px}
   #time {font-size:11px;padding:0 4px}
-  #episodePanel,.menu {bottom:78px;right:8px;max-height:calc(100% - 90px)}
+  #episodePanel,.menu {bottom:60px;right:8px;max-height:calc(100% - 70px)}
   #episodePanel {width:min(390px,calc(100% - 16px))}
   #episodePanel header {padding:12px 13px}
   #episodePanel header b {font-size:16px}
   .episodeRow {min-height:60px;padding:7px;gap:9px}
   .epThumb {width:82px;flex-basis:82px}
   .epMeta strong {font-size:12px}
-  #skip,#resume {bottom:83px}
+  #skip,#resume {bottom:60px}
   #skip {right:10px}
   #resume {left:10px}
   #episodeQuick {right:8px;bottom:8px}
   #wrap:not(.started) #episodePanel,#wrap:has(#err.on) #episodePanel {bottom:58px;max-height:calc(100% - 68px)}
 }
 @container(max-width:400px) {
-  #ctrl {padding:4px 5px 5px}
+  #ctrl {padding:0 1px 1px}
   #ctrl .row {gap:1px}
-  #ctrl .b,#ctrl #bEpisodes {width:30px;height:33px}
-  #ctrl #bPlay {width:32px;height:33px}
+  #ctrl .b,#ctrl #bEpisodes {width:30px;height:32px}
+  #ctrl #bPlay {width:32px;height:32px}
   #ctrl .b svg {width:18px;height:18px}
   #volgrp:hover #vol,#vol:focus-within {position:absolute;bottom:66px;left:7px;width:100px;height:30px;padding:4px;background:var(--surface);border:1px solid var(--edge);border-radius:10px}
   #time {font-size:10px;padding:0 3px}
@@ -215,6 +217,29 @@
 }
 @media (prefers-reduced-motion:reduce){#big,#episodePanel,.episodeRow,#ctrl{transition:none!important}}
 
+/* The credits prompt is a small non-modal decision card, never a full-screen overlay. */
+#endingPrompt {
+  --remaining:1;position:absolute;z-index:10;right:clamp(8px,1.6cqw,20px);bottom:70px;
+  width:min(320px,calc(100% - 16px));overflow:hidden;padding:12px;display:grid;gap:10px;
+  background:rgba(15,14,22,.86);border:1px solid rgba(255,255,255,.18);border-radius:13px;
+  backdrop-filter:blur(16px);box-shadow:0 12px 40px #0008;
+}
+#wrap.idle #endingPrompt {bottom:12px}
+#wrap:has(#menu.open,#episodePanel.open,#keys.on) #endingPrompt {visibility:hidden}
+.ending-head {display:flex;align-items:center;gap:10px;min-width:0}
+.ending-icon {display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:9px;background:color-mix(in srgb,var(--a1) 14%,transparent);color:#fff}
+.ending-icon svg {width:20px;height:20px}
+.ending-copy {min-width:0;flex:1}
+.ending-copy p {margin:0 0 3px;color:#b9b3c5;font-size:11px;font-variant-numeric:tabular-nums}
+.ending-copy strong {font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ending-actions {display:flex;gap:7px}
+.ending-actions button {flex:1;min-width:0;font:650 11px/1.2 var(--ui);padding:10px 6px;border-radius:7px;border:1px solid #ffffff24;background:#ffffff0b}
+#endingGo {background:linear-gradient(115deg,var(--a2),var(--a1));color:white;border-color:transparent}
+.ending-actions button:hover {filter:brightness(1.2)}
+.ending-progress {height:2px;position:absolute;bottom:0;left:0;right:0;background:#ffffff16}
+.ending-progress i {display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(var(--remaining));background:linear-gradient(90deg,var(--a2),var(--a1));transition:transform .12s linear}
+@container(max-width:680px) {#endingPrompt {bottom:60px;padding:9px;gap:8px;width:min(290px,calc(100% - 16px))}}
+@container(max-height:230px) {#endingPrompt {gap:5px;padding:7px}.ending-icon {display:none}.ending-actions button {padding:7px 5px}}
 /* =========================================================
    EDITOR STUDIO — responsive two-column editing workspace
    ========================================================= */

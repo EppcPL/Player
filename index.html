@@ -344,12 +344,19 @@
     <div class="sec">
       <button class="tog" id="tAmb" role="switch" aria-checked="true"><span>Poświata ambient</span><i></i></button>
       <button class="tog" id="tLift" role="switch" aria-checked="true"><span>Napisy nad paskiem</span><i></i></button>
-      <button class="tog" id="tSkip" role="switch" aria-checked="false"><span>Automatycznie pomijaj OP/ED</span><i></i></button>
+      <button class="tog" id="tSkip" role="switch" aria-checked="false"><span>Automatycznie pomijaj opening</span><i></i></button>
+      <button class="tog" id="tEnding" role="switch" aria-checked="true" hidden><span>Automatycznie pomijaj ending</span><i></i></button>
       <button class="linkbtn" id="loadLocal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Wczytaj własne napisy</button>
       <button class="linkbtn" id="importLegacy" hidden>Utwórz edytowalną kopię odcinka</button>
       <button class="linkbtn" id="showKeys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M7 14h10M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01"/></svg>Skróty klawiszowe</button>
     </div>
   </div>
+
+  <aside id="endingPrompt" hidden aria-label="Automatyczne pomijanie endingu">
+    <div class="ending-head"><span class="ending-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 7-10 7zM19 5v14"/></svg></span><div class="ending-copy"><p id="endingCount">Za 5 s</p><strong id="endingTitle">Pomiń ending</strong></div></div>
+    <div class="ending-actions"><button id="endingWatch">Oglądaj ending</button><button id="endingGo">Pomiń teraz</button></div>
+    <div class="ending-progress" aria-hidden="true"><i></i></div>
+  </aside>
 
   <div id="next"><div class="card">
     <div id="nextThumb" hidden><img alt=""></div>
@@ -666,7 +673,8 @@ else {
     const { frameH, barBottom } = frameBox();
     let auto = 0;
     if (liftOn && !editing && wrap.classList.contains('ui') && wrap.classList.contains('started')) {
-      const need = $('#ctrl').offsetHeight + 14 + 6 - barBottom;   // ile wyspa wchodzi na obraz
+      const ctrl = $('#ctrl');
+      const need = ctrl.offsetHeight + (parseFloat(ctrl.ownerDocument.defaultView.getComputedStyle(ctrl).bottom) || 0) + 6 - barBottom; // realna wysokość kontrolek nad obrazem
       if (need > 0) auto = need / frameH;
     }
     // wyspa i własne przesunięcie się nie sumują: bierzemy większe z nich
@@ -968,21 +976,70 @@ else {
   seek.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { skip(-5); e.preventDefault(); e.stopPropagation(); } if (e.key === 'ArrowRight') { skip(5); e.preventDefault(); e.stopPropagation(); } });
 
   // ---- pomijanie OP/ED ----
-  let autoSkip = store.get('autoskip') === '1', skipRange = null, skipped = new Set();
+  let autoSkip = store.get('autoskip') === '1', autoEnding = store.get('autoending') !== '0';
+  let skipRange = null, skipped = new Set(), watchEnding = false, endingClock = null, endingElapsed = 0, endingLast = 0;
+  const endingPrompt = $('#endingPrompt'), endingDelay = 5;
   $('#tSkip').setAttribute('aria-checked', autoSkip);
-  $('#tSkip').style.display = OP || ED ? '' : 'none';
-  $('#tSkip').onclick = () => { autoSkip = !autoSkip; $('#tSkip').setAttribute('aria-checked', autoSkip); store.set('autoskip', autoSkip ? '1' : '0'); };
+  $('#tSkip').hidden = !OP;
+  $('#tSkip').onclick = () => { autoSkip = !autoSkip; $('#tSkip').setAttribute('aria-checked', autoSkip); store.set('autoskip', autoSkip ? '1' : '0'); checkSkip(); };
+  $('#tEnding').hidden = !ED;
+  $('#tEnding').setAttribute('aria-checked', autoEnding);
+  $('#tEnding').onclick = () => { autoEnding = !autoEnding; $('#tEnding').setAttribute('aria-checked', autoEnding); store.set('autoending', autoEnding ? '1' : '0'); if (!autoEnding) stopEnding(); checkSkip(); };
+  const inEnding = () => !!ED && v.currentTime >= ED[0] && v.currentTime < ED[1] && !v.ended;
+  // Jeśli po endingu znajduje się jeszcze scena, nie przechodzimy od razu dalej.
+  const endingNext = () => !!NEXT && Number.isFinite(v.duration) && ED[1] >= v.duration - 1;
+  function stopEnding() {
+    if (endingClock !== null) clearInterval(endingClock);
+    endingClock = null; endingElapsed = 0; endingPrompt.hidden = true;
+  }
+  function finishEnding() {
+    if (!inEnding()) { stopEnding(); return; }
+    stopEnding(); watchEnding = true; // nie uruchamiaj ponownie po skoku
+    if (endingNext()) { store.set(posKey, ''); location.href = NEXT; }
+    else { v.currentTime = Number.isFinite(v.duration) ? Math.min(ED[1], v.duration) : ED[1]; toast('Pominięto ending'); }
+  }
+  function showEnding() {
+    if (endingClock !== null || !autoEnding || watchEnding || !inEnding() || v.paused || v.seeking) return;
+    endingElapsed = 0; endingLast = v.currentTime; endingPrompt.hidden = false;
+    const goNext = endingNext();
+    $('#endingTitle').textContent = goNext ? (playlist ? playlistModel.episodeName(playlist.episodes[nextIndex],nextIndex) : 'Następny odcinek') : 'Pomiń ending';
+    $('#endingGo').textContent = goNext ? 'Następny odcinek' : 'Pomiń teraz';
+    const render = () => {
+      $('#endingCount').textContent = 'Za ' + Math.max(1, Math.ceil(endingDelay - endingElapsed)) + ' s';
+      endingPrompt.style.setProperty('--remaining', Math.max(0, 1 - endingElapsed / endingDelay));
+    };
+    render(); endingClock = setInterval(() => {
+      if (!autoEnding || watchEnding || !inEnding()) { stopEnding(); return; }
+      const t = v.currentTime, delta = t - endingLast; endingLast = t;
+      const obstructed = wrap.querySelector('#menu.open, #episodePanel.open, #keys.on');
+      // Liczymy rzeczywiste sekundy odtwarzania; pauza, buforowanie, przewijanie i otwarte panele nie skracają czasu na decyzję.
+      if (!v.paused && !v.seeking && v.readyState >= 2 && !obstructed && !ROOT.hidden && delta > 0) endingElapsed += Math.min(delta / Math.max(.25,v.playbackRate), .3);
+      if (endingElapsed >= endingDelay) finishEnding(); else render();
+    }, 100);
+  }
+  $('#endingWatch').onclick = () => { watchEnding = true; stopEnding(); checkSkip(); };
+  $('#endingGo').onclick = finishEnding;
+  v.addEventListener('seeking', stopEnding);
+  v.addEventListener('seeked', checkSkip);
+  v.addEventListener('play', checkSkip);
+  v.addEventListener('error', stopEnding);
   function checkSkip() {
     const t = v.currentTime; let r = null, name = '';
-    if (OP && t >= OP[0] && t < OP[1] - 1) { r = OP; name = 'opening'; } else if (ED && t >= ED[0] && t < ED[1] - 1) { r = ED; name = 'ending'; }
-    if (r && autoSkip && !skipped.has(name) && !v.paused) { skipped.add(name); v.currentTime = r[1]; toast('Pominięto ' + name); r = null; }
+    if (OP && t >= OP[0] && t < OP[1] - 1) { r = OP; name = 'opening'; }
+    else if (ED && inEnding()) { r = ED; name = 'ending'; }
+    if (r && name === 'opening' && autoSkip && !skipped.has(name) && !v.paused) { skipped.add(name); v.currentTime = r[1]; toast('Pominięto ' + name); r = null; }
+    if (name === 'ending' && autoEnding && !watchEnding) showEnding();
+    else if (!inEnding()) stopEnding();
     skipRange = r;   // klawisz S działa przez cały opening/ending
-    // Opening: 1/8 długości (min. 2,5 s); ending: 1/4 (min. 5 s). Potem przycisk wraca przy kontrolkach.
-    const win = r ? (name === 'opening' ? Math.max(2.5, (r[1] - r[0]) / 8) : Math.max(5, (r[1] - r[0]) / 4)) : 0, early = r && t < r[0] + win;
-    $('#skip').classList.toggle('on', !!r && (early || wrap.classList.contains('ui')));
+    const win = r ? (name === 'opening' ? Math.max(2.5, (r[1] - r[0]) / 8) : Math.max(5, (r[1] - r[0]) / 4)) : 0;
+    const early = r && t < r[0] + win;
+    const endingAuto = name === 'ending' && autoEnding && !watchEnding;
+    $('#skip').classList.toggle('on', !!r && !endingAuto && ((early && !(name === 'ending' && watchEnding)) || wrap.classList.contains('ui')));
     if (r) { $('#skipT').textContent = 'Pomiń ' + name; $('#skip').style.setProperty('--left', (early ? 1 - (t - r[0]) / win : 0) * 100 + '%'); }
   }
-  const doSkip = () => { if (skipRange) { v.currentTime = skipRange[1]; $('#skip').classList.remove('on'); } };
+  const doSkip = () => {
+    if (skipRange) { if (skipRange === ED) { watchEnding = true; stopEnding(); } v.currentTime = skipRange[1]; $('#skip').classList.remove('on'); }
+  };
   $('#skip').onclick = doSkip;
 
   // ---- wznawianie ----
@@ -1001,7 +1058,7 @@ else {
   // ---- następny odcinek ----
   let nextTimer = null;
   function onEnded() {
-    store.set(posKey, '');
+    stopEnding(); store.set(posKey, '');
     if (!NEXT) return;
     setEpisodesOpen(false); clearInterval(nextTimer);
     $('#nextH').textContent = playlist ? playlistModel.episodeName(playlist.episodes[nextIndex],nextIndex) : 'Następny odcinek'; $('#next').classList.add('on');
@@ -1140,7 +1197,7 @@ else {
   // ---- klawiatura ----
   function onKey(e) {
     if (e.key === 'Escape' && $('#episodePanel').classList.contains('open')) { setEpisodesOpen(false); e.preventDefault(); return; }
-    if (e.target.closest?.('#episodePanel, #episodeQuick, #bEpisodes') || e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest?.('#episodePanel, #episodeQuick, #bEpisodes, #endingPrompt') || e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
     if ($('#keys').classList.contains('on')) { $('#keys').classList.remove('on'); e.preventDefault(); return; }
     if (!locked && e.shiftKey && e.key.startsWith('Arrow')) {   // Shift + strzałki = przesuwanie napisów o 1%
       if (e.key === 'ArrowUp') subShift = clampY(subShift + .01); else if (e.key === 'ArrowDown') subShift = clampY(subShift - .01);
