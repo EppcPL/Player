@@ -36,6 +36,19 @@ function output(link, editLink) {
   $('#gEditRow').hidden=!editLink; $('#gEditLink').value=editLink||'';
   $('#gOut').scrollIntoView({behavior:'smooth',block:'start'});
 }
+function playlistOutput(seriesId, episodes, editLink, startId='') {
+  const select=$('#gStart');
+  select.replaceChildren(new Option('Pierwszy odcinek',''));
+  episodes.forEach((ep,i)=>select.add(new Option((i+1)+'. '+episodeName(ep,i),ep.id)));
+  select.value=startId;
+  select.hidden=false;
+  const update=()=>{
+    const link=playerLink('series',seriesId,select.value||null);
+    $('#gLink').value=link; $('#gCode').value=embedCode(link); $('#gPrev').src=link;
+  };
+  select.onchange=update;
+  output(playerLink('series',seriesId,select.value||null),editLink);
+}
 async function copyField(id, button) {
   try {
     await navigator.clipboard.writeText($('#'+id).value);
@@ -101,8 +114,8 @@ export function initEditor(query, backendPromise = import('./firebase-client.mjs
       allowed=true; episodes=result.episodes; selected=0; $('#plTitle').value=result.title;
       loadForm(episodes[0].params);
       status('Wczytano player. Zapis zachowa dotychczasowy link.');
-      const link=playerLink('series',seriesId), editLink=playerLink('edit',seriesId);
-      $('#gLink').value=link; $('#gCode').value=embedCode(link); $('#gEditLink').value=editLink; $('#gEditRow').hidden=false; $('#gOut').hidden=false; $('#gPrev').src=link;
+      const editLink=playerLink('edit',seriesId);
+      playlistOutput(seriesId,episodes,editLink);
     } catch(e) { status(e.message||'Nie udało się wczytać playera.',true); }
     finally { loadingEdit=false; render(); }
   }
@@ -123,7 +136,7 @@ export function initEditor(query, backendPromise = import('./firebase-client.mjs
       seriesId=await backend.saveSeries(seriesId,data); episodes=data.episodes; dirty=false;
       const editLink=playerLink('edit',seriesId);
       history.replaceState(null,'',editLink);
-      output(playerLink('series',seriesId),editLink);
+      playlistOutput(seriesId,episodes,editLink);
       status('Zapisano. Link do oglądania jest stały.');
     } catch(e) { status('Nie zapisano: '+(e.message||e),true); }
     finally {busy=false;render();}
@@ -148,6 +161,7 @@ export function initEditor(query, backendPromise = import('./firebase-client.mjs
   $('#gCopyEdit').onclick=e=>copyField('gEditLink',e.currentTarget);
   $('#gOpenEdit').onclick=()=>location.assign($('#gEditLink').value);
   // Preserve the original URL-based generator without a Firebase account.
+  $('#gStart').hidden=true;
   $('#gGo').onclick=()=>{try{
     const p=normalizeParams(formParams(),undefined,{strict:true}), url=new URL(location.href);
     url.search=p.toString(); url.hash='';
