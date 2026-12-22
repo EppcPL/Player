@@ -1,4 +1,4 @@
-import { MAX_EPISODES, validId, normalizeParams, readSeries, playerLink, episodeName, embedCode } from './playlist-model.mjs';
+import { MAX_EPISODES, MAX_PLAYLISTS, validId, normalizeParams, readSeries, playerLink, episodeName, embedCode } from './playlist-model.mjs';
 const $ = s => document.querySelector(s);
 const fieldMap = {v:'gV',t:'gT',e:'gE',op:'gOp',ed:'gEd',next:'gN',p:'gP',o:'gO'};
 const fields = [...Object.values(fieldMap),'gS','gF','gC','gAuto','gNoTitle'];
@@ -36,18 +36,15 @@ function output(link, editLink) {
   $('#gEditRow').hidden=!editLink; $('#gEditLink').value=editLink||'';
   $('#gOut').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function playlistOutput(seriesId, episodes, editLink, startId='') {
-  const select=$('#gStart');
-  select.replaceChildren(new Option('Pierwszy odcinek',''));
-  episodes.forEach((ep,i)=>select.add(new Option((i+1)+'. '+episodeName(ep,i),ep.id)));
-  select.value=startId;
-  select.hidden=false;
-  const update=()=>{
-    const link=playerLink('series',seriesId,select.value||null);
-    $('#gLink').value=link; $('#gCode').value=embedCode(link); $('#gPrev').src=link;
-  };
+function playlistOutput(seriesId, playlists, activeId, editLink, startId='') {
+  const select=$('#gStart'), pick=$('#gPlaylistStart');
+  pick.replaceChildren(...playlists.map(pl=>new Option(pl.title||'Playlista',pl.id))); pick.value=activeId; pick.hidden=false;
+  const updateEpisodes=()=>{const pl=playlists.find(x=>x.id===pick.value)||playlists[0];select.replaceChildren(new Option('Pierwszy odcinek',''));pl.episodes.forEach((ep,i)=>select.add(new Option((i+1)+'. '+episodeName(ep,i),ep.id)));select.value=startId;};
+  updateEpisodes(); select.hidden=false;
+  const update=()=>{const link=playerLink('series',seriesId,select.value||null,false,location.href,pick.value);$('#gLink').value=link;$('#gCode').value=embedCode(link);$('#gPrev').src=link;};
+  pick.onchange=()=>{startId='';updateEpisodes();update();};
   select.onchange=update;
-  output(playerLink('series',seriesId,select.value||null),editLink);
+  output(playerLink('series',seriesId,select.value||null,false,location.href,pick.value),editLink);
 }
 async function copyField(id, button) {
   try {
@@ -57,13 +54,15 @@ async function copyField(id, button) {
 }
 export function initEditor(query, backendPromise = import('./firebase-client.mjs')) {
   const editId=query.get('edit');
-  let backend, user, seriesId=editId, episodes=[], selected=0, allowed=!editId, busy=false, loadingEdit=!!editId, authReady=false, dirty=false;
+  let backend, user, seriesId=editId, playlists=[], active=0, episodes=[], selected=0, allowed=!editId, busy=false, loadingEdit=!!editId, authReady=false, dirty=false;
   const status=(msg,err=false)=>{ for(const selector of ['#plStatus','#plSaveStatus']) { $(selector).textContent=msg; $(selector).classList.toggle('error',err); } };
   const id=()=>crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
   const newEpisode=()=>({id:id(),params:''});
-  episodes=[newEpisode()];
+  playlists=[{id:id(),title:'Playlista 1',episodes:[newEpisode()]}]; episodes=playlists[0].episodes;
   if(query.get('import')==='1') { loadForm(query); dirty=true; }
-  function stash() { if (allowed && episodes[selected]) episodes[selected].params=formParams().toString(); }
+  function stash() { if (allowed && episodes[selected]) episodes[selected].params=formParams().toString(); playlists[active].title=$('#plTitle').value; }
+  function syncPlaylists(){ const s=$('#plSelect'); if(!s)return; s.replaceChildren(...playlists.map((p,i)=>new Option(p.title||'Playlista '+(i+1),String(i))));s.value=String(active); }
+  function switchPlaylist(i){stash();active=i;episodes=playlists[i].episodes;selected=0;$('#plTitle').value=playlists[i].title;loadForm(episodes[0].params);syncPlaylists();render(); }
   function choose(i) { stash(); selected=i; loadForm(episodes[i].params); render(); }
   function move(i,delta) {
     stash();
@@ -93,6 +92,8 @@ export function initEditor(query, backendPromise = import('./firebase-client.mjs
       $('#plList').append(row);
     });
     $('#plAdd').disabled=!allowed||busy||episodes.length>=MAX_EPISODES;
+    $('#plAddList').disabled=!allowed||busy||playlists.length>=MAX_PLAYLISTS;
+    $('#plSelect').disabled=!allowed||busy;
     $('#plSave').disabled=!backend||!user||!allowed||busy||loadingEdit;
     $('#plSave').textContent=seriesId?'Zapisz zmiany':'Zapisz player i utwórz stałe linki';
     $('#plAccount').hidden=!user; $('#plLoginForm').hidden=!!user;
@@ -111,14 +112,16 @@ export function initEditor(query, backendPromise = import('./firebase-client.mjs
       const current=user.uid, result=readSeries(await backend.fetchSeries(editId));
       if(user?.uid!==current)return;
       if(result.ownerUid!==current) throw new Error('Ten player należy do innego konta. Nie masz uprawnień do edycji.');
-      allowed=true; episodes=result.episodes; selected=0; $('#plTitle').value=result.title;
+      allowed=true; playlists=result.playlists; active=0; episodes=playlists[0].episodes; selected=0; $('#plTitle').value=playlists[0].title;syncPlaylists();
       loadForm(episodes[0].params);
       status('Wczytano player. Zapis zachowa dotychczasowy link.');
       const editLink=playerLink('edit',seriesId);
-      playlistOutput(seriesId,episodes,editLink);
+      playlistOutput(seriesId,playlists,playlists[active].id,editLink);
     } catch(e) { status(e.message||'Nie udało się wczytać playera.',true); }
     finally { loadingEdit=false; render(); }
   }
+  $('#plSelect').onchange=()=>switchPlaylist(+$('#plSelect').value);
+  $('#plAddList').onclick=()=>{stash();if(playlists.length>=MAX_PLAYLISTS)return;const pl={id:id(),title:'Playlista '+(playlists.length+1),episodes:[newEpisode()]};playlists.push(pl);active=playlists.length-1;episodes=pl.episodes;selected=0;$('#plTitle').value=pl.title;loadForm('');dirty=true;syncPlaylists();render();};
   $('#plAdd').onclick=()=>{ stash(); episodes.push(newEpisode()); selected=episodes.length-1; loadForm(''); dirty=true; render(); $('#gV').focus(); };
   fields.forEach(id=>$('#'+id).addEventListener('input',()=>{ if(allowed){stash();dirty=true;render();} }));
   $('#plTitle').oninput=()=>{if(allowed)dirty=true;};
@@ -126,17 +129,12 @@ export function initEditor(query, backendPromise = import('./firebase-client.mjs
     if(!allowed||!user||busy||!backend)return;
     stash();
     try {
-      const title=$('#plTitle').value.trim()||new URLSearchParams(episodes[0].params).get('t')||'Player';
-      if(title.length>200) throw new Error('Nazwa playlisty może mieć maksymalnie 200 znaków.');
-      const data={ownerUid:user.uid,title,episodes:episodes.map((ep,i)=>{
-        try{return {id:ep.id,params:normalizeParams(ep.params,undefined,{strict:true}).toString()};}
-        catch(e){throw new Error('Odcinek '+(i+1)+': '+e.message);}
-      })};
+      const data={ownerUid:user.uid,playlists:playlists.map((pl,pi)=>{const title=pl.title.trim()||'Playlista '+(pi+1);if(title.length>200)throw new Error('Nazwa playlisty może mieć maksymalnie 200 znaków.');return{id:pl.id,title,episodes:pl.episodes.map((ep,i)=>{try{return{id:ep.id,params:normalizeParams(ep.params,undefined,{strict:true}).toString()};}catch(e){throw new Error('Playlista '+(pi+1)+', odcinek '+(i+1)+': '+e.message);}})};})};
       busy=true; render(); status('Zapisywanie…');
-      seriesId=await backend.saveSeries(seriesId,data); episodes=data.episodes; dirty=false;
+      seriesId=await backend.saveSeries(seriesId,data); playlists=data.playlists;episodes=playlists[active].episodes; dirty=false;
       const editLink=playerLink('edit',seriesId);
       history.replaceState(null,'',editLink);
-      playlistOutput(seriesId,episodes,editLink);
+      playlistOutput(seriesId,playlists,playlists[active].id,editLink);
       status('Zapisano. Link do oglądania jest stały.');
     } catch(e) { status('Nie zapisano: '+(e.message||e),true); }
     finally {busy=false;render();}
