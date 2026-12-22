@@ -21,7 +21,7 @@ export const fetchSeries = async id => (await get(ref(db,'series/'+id))).val();
 export async function saveSeries(id, value) {
   if (!auth.currentUser || auth.currentUser.uid !== value.ownerUid) throw new Error('Brak uprawnień do zapisu.');
   if (id) {
-    await update(ref(db,'series/'+id), {title:value.title,episodes:value.episodes,updatedAt:Date.now()});
+    await update(ref(db,'series/'+id), {playlists:value.playlists,updatedAt:Date.now()});
     return id;
   }
   const node = push(ref(db,'series'));
