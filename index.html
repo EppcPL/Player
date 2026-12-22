@@ -285,6 +285,7 @@
   #gen .prev { margin-top: 18px; aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; background: #000; border: 1px solid var(--line); }
   #gen .prev iframe { width: 100%; height: 100%; border: 0; display: block; }
 </style>
+<link rel="stylesheet" href="./playlist.css">
 </head>
 <body>
 
@@ -319,11 +320,18 @@
       <div class="sp"></div>
       <button class="b" id="bSubs" aria-label="Napisy (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M7 13h4M13 13h4M7 16h7"/></svg></button>
       <button class="b wide" id="bPip" aria-label="Obraz w obrazie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><rect x="12" y="11" width="7" height="6" rx="1.5" fill="currentColor" stroke="none"/></svg></button>
+      <button class="b" id="bEpisodes" aria-label="Odcinki" aria-expanded="false" aria-controls="episodePanel" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M7 21h10M10 8l5 2.5L10 13z" fill="currentColor"/></svg></button>
       <button class="b" id="bSet" aria-label="Ustawienia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
       <button class="b" id="bFs" aria-label="Pełny ekran (F)"></button>
     </div>
   </div>
 
+  <button id="episodeQuick" aria-expanded="false" aria-controls="episodePanel" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M7 21h10M10 8l5 2.5L10 13z" fill="currentColor"/></svg> Odcinki</button>
+  <aside id="episodePanel" aria-label="Lista odcinków" aria-hidden="true" inert>
+    <header><div><b id="episodeTitle">Odcinki</b><small id="episodeCount"></small></div><button id="episodeClose" aria-label="Zamknij listę odcinków">×</button></header>
+    <div id="episodeList"></div>
+  </aside>
+  <div id="seriesLoading" hidden>Wczytywanie playlisty…</div>
   <div class="menu" id="menu" role="dialog" aria-label="Ustawienia">
     <div class="sec" id="secQ" style="display:none"><h4>Jakość</h4><div class="seg" id="quals"></div></div>
     <div class="sec"><h4>Prędkość</h4><div class="seg" id="speeds"></div></div>
@@ -338,6 +346,7 @@
       <button class="tog" id="tLift" role="switch" aria-checked="true"><span>Napisy nad paskiem</span><i></i></button>
       <button class="tog" id="tSkip" role="switch" aria-checked="false"><span>Automatycznie pomijaj OP/ED</span><i></i></button>
       <button class="linkbtn" id="loadLocal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Wczytaj własne napisy</button>
+      <button class="linkbtn" id="importLegacy" hidden>Utwórz edytowalną kopię odcinka</button>
       <button class="linkbtn" id="showKeys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M7 14h10M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01"/></svg>Skróty klawiszowe</button>
     </div>
   </div>
@@ -378,7 +387,24 @@
 
 <div id="gen"><main>
   <h1>Osadź odcinek z napisami</h1>
-  <p class="lead">Wklej link do wideo i napisów .ass. Dostaniesz kod &lt;iframe&gt;, który wklejasz na dowolną stronę.</p>
+  <p class="lead">Utwórz odtwarzacz, dodaj odcinki i zapisz playlistę. Możesz też nadal wygenerować tradycyjny link bez konta.</p>
+  <section class="card" id="plAuth">
+    <h2>Konto właściciela</h2>
+    <p>Oglądanie nie wymaga logowania. Tylko właściciel może zapisywać zmiany.</p>
+    <form id="plLoginForm">
+      <div class="two"><div><label for="plEmail">E-mail</label><input id="plEmail" type="email" autocomplete="email" required></div><div><label for="plPassword">Hasło</label><input id="plPassword" type="password" autocomplete="current-password"></div></div>
+      <div class="btns" id="plAuthActions"><button class="btn" type="submit">Zaloguj</button><button class="btn ghost" type="button" id="plRegister">Utwórz konto</button><button class="btn ghost" type="button" id="plReset">Resetuj hasło</button></div>
+    </form>
+    <div class="plAccount" id="plAccount" hidden><span id="plAccountLabel"></span><button class="btn ghost" id="plLogout">Wyloguj</button></div>
+    <p id="plStatus" role="status" aria-live="polite">Ładowanie Firebase…</p>
+  </section>
+  <section class="card">
+    <h2>Playlista</h2>
+    <label for="plTitle">Nazwa playlisty</label><input id="plTitle" type="text" maxlength="200" placeholder="Nazwa serii">
+    <div id="plList"></div>
+    <div class="btns"><button class="btn ghost" id="plAdd">+ Dodaj odcinek</button></div>
+    <div id="plCurrent"></div>
+  </section>
 
   <section class="card">
     <h2>Pliki</h2>
@@ -399,7 +425,7 @@
       <div><label for="gE">Podtytuł</label><input type="text" id="gE" placeholder="Odcinek 1 — tytuł odcinka"></div>
       <div><label for="gOp">Opening</label><input type="text" id="gOp" placeholder="1:30-3:00"></div>
       <div><label for="gEd">Ending</label><input type="text" id="gEd" placeholder="21:40-23:10"></div>
-      <div><label for="gN">Następny odcinek <span>— link do playera</span></label><input type="text" id="gN" placeholder="https://…/player/?v=…"></div>
+      <div><label for="gN">Następny odcinek <span>— tylko w tradycyjnym generatorze</span></label><input type="text" id="gN" placeholder="https://…/player/?v=…"></div>
       <div><label for="gP">Miniaturka</label><input type="text" id="gP" placeholder="miniaturki/ep01.jpg"></div>
     </div>
   </section>
@@ -410,7 +436,8 @@
       <div><label for="gC">Kolory akcentu <span>— hex, jeden lub dwa</span></label><input type="text" id="gC" placeholder="ff4f8b, 8b5cff"></div>
       <div><label for="gO">Przesunięcie napisów <span>— s, minus = wcześniej</span></label><input type="text" id="gO" placeholder="0"></div>
     </div>
-    <div class="btns"><button class="btn" id="gGo">Generuj kod</button></div>
+    <div class="plChecks"><label><input type="checkbox" id="gAuto"> Autostart</label><label><input type="checkbox" id="gNoTitle"> Ukryj tytuł</label></div>
+    <div class="btns"><button class="btn" id="plSave" disabled>Zapisz player i utwórz stałe linki</button><button class="btn ghost" id="gGo">Generuj tradycyjny link</button></div><p id="plSaveStatus" role="status" aria-live="polite"></p>
   </section>
 
   <section class="card out" id="gOut" hidden>
@@ -420,6 +447,7 @@
     <label for="gLink">Bezpośredni link</label>
     <input type="text" id="gLink" readonly>
     <div class="btns"><button class="btn" id="gCopy">Kopiuj kod</button><button class="btn ghost" id="gCopyL">Kopiuj link</button></div>
+    <div id="gEditRow" hidden><label for="gEditLink">Link do edycji (tylko właściciel)</label><input type="text" id="gEditLink" readonly><div class="btns"><button class="btn ghost" id="gCopyEdit">Kopiuj link edycji</button><button class="btn ghost" id="gOpenEdit">Otwórz edytor</button></div></div>
     <div class="prev"><iframe id="gPrev" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
   </section>
 </main></div>
@@ -427,7 +455,7 @@
 <script type="module">
 let ROOT = document;  // przy okienku PiP elementy playera siedzą w innym dokumencie
 const $ = s => ROOT.querySelector(s) || document.querySelector(s);
-const q = new URLSearchParams(location.search);
+let q = new URLSearchParams(location.search);
 const BASE = new URL('.', location.href);
 
 /* linki github.com/.../blob/... i Dropbox -> bezpośrednie; ścieżki względne -> pełne */
@@ -441,7 +469,7 @@ function fixUrl(u) {
   }
   return new URL(u, BASE).href;
 }
-const nameOf = u => decodeURIComponent(u.split('?')[0].split('/').pop() || 'napisy');
+const nameOf = u => { const name = u.split('?')[0].split('/').pop() || 'napisy'; try { return decodeURIComponent(name); } catch { return name; } };
 const parseT = s => { if (!s) return NaN; const p = String(s).trim().replace(',', '.').split(':').map(Number);
   return p.reduce((a, x) => a * 60 + x, 0); };
 const parseRange = s => { if (!s) return null; const [a, b] = s.split('-').map(parseT); return isFinite(a) && isFinite(b) && b > a ? [a, b] : null; };
@@ -450,39 +478,45 @@ function setAccent(c) {
   if (hex[0]) document.documentElement.style.setProperty('--a1', '#' + hex[0]);
   if (hex[1]) document.documentElement.style.setProperty('--a2', '#' + hex[1]);
 }
-setAccent(q.get('c') + ',' + (q.get('c2') || ''));
+const route = new URLSearchParams(location.search);
+let playlist = null, playlistIndex = 0, seriesError = null, playlistModel;
+if (route.has('series')) {
+  $('#seriesLoading').hidden = false;
+  try {
+    playlistModel = await import('./playlist-model.mjs');
+    if (!playlistModel.validId(route.get('series'))) throw new Error('Nieprawidłowy link do playera.');
+    const { fetchSeries } = await import('./firebase-client.mjs');
+    playlist = playlistModel.readSeries(await fetchSeries(route.get('series')), BASE);
+    const requested = route.get('episode');
+    if (requested) {
+      playlistIndex = playlist.episodes.findIndex(ep => ep.id === requested);
+      if (playlistIndex < 0) playlistIndex = 0; // removed episode: open the current first episode
+    }
+    q = new URLSearchParams(playlist.episodes[playlistIndex].params);
+    if (!q.get('t')) q.set('t', playlist.title);
+    if (route.get('autoplay') === '1') q.set('autoplay','1');
+  } catch (e) { seriesError = e.message || 'Nie udało się wczytać playlisty.'; }
+  finally { $('#seriesLoading').hidden = true; }
+}
+setAccent((q.get('c') || '') + ',' + (q.get('c2') || ''));
 
 /* ======================= GENERATOR ======================= */
-if (!q.get('v')) {
+if (seriesError) {
+  $('#errT').textContent = 'Nie udało się wczytać playera';
+  $('#errM').textContent = seriesError;
+  $('#err').classList.add('on');
+}
+else if (!playlist && (!q.get('v') || route.has('edit') || route.get('import') === '1')) {
   document.body.classList.add('gen');
-  document.title = 'Osadź odcinek z napisami';
-  const lines = el => $(el).value.split('\n').map(s => s.trim()).filter(Boolean);
-  $('#gC').addEventListener('input', e => setAccent(e.target.value));
-  $('#gGo').onclick = () => {
-    const v = $('#gV').value.trim();
-    if (!v) { $('#gV').focus(); return; }
-    const p = new URLSearchParams();
-    p.set('v', v);
-    const sub = lines('#gS'), labels = [];
-    for (const l of sub) { const i = l.indexOf(' | ');
-      if (i > 0) { p.append('s', l.slice(i + 3).trim()); labels.push(l.slice(0, i).trim()); } else { p.append('s', l); labels.push(''); } }
-    if (labels.some(Boolean)) labels.forEach(x => p.append('sl', x));
-    for (const f of lines('#gF')) p.append('f', f);
-    for (const [k, id] of [['t', '#gT'], ['e', '#gE'], ['op', '#gOp'], ['ed', '#gEd'], ['next', '#gN'], ['p', '#gP'], ['o', '#gO']]) {
-      const val = $(id).value.trim(); if (val && val !== '0') p.set(k, val.replace(/\s/g, k === 'op' || k === 'ed' ? '' : ' '));
-    }
-    const cs = $('#gC').value.split(/[,\s]+/).map(x => x.replace(/[^0-9a-f]/gi, '')).filter(Boolean);
-    if (cs[0]) p.set('c', cs[0]); if (cs[1]) p.set('c2', cs[1]);
-    const link = location.origin + location.pathname + '?' + p.toString();
-    $('#gLink').value = link;
-    $('#gCode').value = `<iframe src="${link.replace(/&/g, '&amp;')}" width="800" height="450" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="max-width:100%;aspect-ratio:16/9;height:auto;border-radius:12px"></iframe>`;
-    $('#gPrev').src = link;
-    $('#gOut').hidden = false;
-    $('#gOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-  const copy = (el, btn) => { navigator.clipboard?.writeText($(el).value); const b = $(btn), t = b.textContent; b.textContent = 'Skopiowano'; setTimeout(() => b.textContent = t, 1400); };
-  $('#gCopy').onclick = () => copy('#gCode', '#gCopy');
-  $('#gCopyL').onclick = () => copy('#gLink', '#gCopyL');
+  document.title = route.has('edit') ? 'Edytuj player' : 'Osadź odcinek z napisami';
+  if (route.has('edit')) $('#gen h1').textContent = 'Edytuj player';
+  $('#gC').addEventListener('input', e => {
+    document.documentElement.style.removeProperty('--a1');
+    document.documentElement.style.removeProperty('--a2');
+    setAccent(e.target.value);
+  });
+  const { initEditor } = await import('./playlist-editor.mjs');
+  initEditor(route);
 }
 
 /* ======================= PLAYER ======================= */
@@ -507,7 +541,54 @@ else {
   const fonts = q.getAll('f').map(fixUrl);
   let subDelay = parseFloat((q.get('o') || '0').replace(',', '.')) || 0;
   const OP = parseRange(q.get('op')), ED = parseRange(q.get('ed'));
-  const NEXT = q.get('next') ? fixUrl(q.get('next')) : null;
+  const nextIndex = playlist ? playlistModel.nextEpisodeIndex(playlistIndex, playlist.episodes) : -1;
+  const episodeUrl = (i, autoplay = true) => playlistModel.playerLink('series',route.get('series'),playlist.episodes[i].id,autoplay);
+  const NEXT = playlist ? (nextIndex >= 0 ? episodeUrl(nextIndex) : null) : q.get('next') ? fixUrl(q.get('next')) : null;
+  let setEpisodesOpen = () => {};
+  if (!playlist) {
+    $('#importLegacy').hidden = false;
+    $('#importLegacy').onclick = () => {
+      const url = new URL(location.href); url.searchParams.set('import','1');
+      // Keep playback open; the imported copy gets a new secure ID when saved.
+      window.open(url.href,'_blank','noopener');
+    };
+  } else {
+    const panel = $('#episodePanel'), list = $('#episodeList');
+    $('#bEpisodes').hidden = false; $('#episodeQuick').hidden = false;
+    $('#episodeTitle').textContent = playlist.title || 'Odcinki';
+    $('#episodeCount').textContent = (playlistIndex+1) + ' / ' + playlist.episodes.length + ' odcinków';
+    setEpisodesOpen = open => {
+      panel.classList.toggle('open',open); panel.inert=!open;
+      panel.setAttribute('aria-hidden',String(!open));
+      for(const button of [$('#bEpisodes'),$('#episodeQuick')]) button.setAttribute('aria-expanded',String(open));
+      $('#bEpisodes').classList.toggle('on',open);
+      if(open) {
+        $('#menu').classList.remove('open'); $('#bSet').classList.remove('on');
+        $('#wrap').classList.remove('idle');
+        list.querySelector('.current')?.scrollIntoView({block:'nearest'});
+      }
+    };
+    for(const button of [$('#bEpisodes'),$('#episodeQuick')]) button.onclick=()=>setEpisodesOpen(!panel.classList.contains('open'));
+    $('#episodeClose').onclick=()=>setEpisodesOpen(false);
+    playlist.episodes.forEach((ep,i)=>{
+      const p=new URLSearchParams(ep.params), row=document.createElement('button');
+      row.className='episodeRow'+(i===playlistIndex?' current':'');
+      if(i===playlistIndex) row.setAttribute('aria-current','true');
+      const thumb=document.createElement('span'); thumb.className='epThumb'; thumb.textContent=String(i+1);
+      const poster=playlistModel.safeUrl(p.get('p'),BASE);
+      if(poster) {
+        const image=document.createElement('img'); image.alt=''; image.loading='lazy';
+        image.onload=()=>thumb.replaceChildren(image); image.src=fixUrl(poster);
+      }
+      const meta=document.createElement('span'); meta.className='epMeta';
+      const detail=document.createElement('small'); detail.textContent=i===playlistIndex?'Oglądasz · Odcinek '+(i+1):'Odcinek '+(i+1);
+      const name=document.createElement('strong'); name.textContent=playlistModel.episodeName(ep,i);
+      meta.append(detail,name);row.append(thumb,meta);
+      row.onclick=()=>{if(i===playlistIndex)setEpisodesOpen(false);else location.assign(episodeUrl(i));};
+      list.append(row);
+    });
+    wrap.addEventListener('pointerdown',e=>{if(!panel.contains(e.target)&&!$('#bEpisodes').contains(e.target)&&!$('#episodeQuick').contains(e.target))setEpisodesOpen(false);});
+  }
   if (q.get('t') && q.get('notitle') !== '1') {
     $('#title').textContent = q.get('t');
     if (q.get('e')) { const s = document.createElement('small'); s.textContent = q.get('e'); $('#title').append(s); }
@@ -908,7 +989,8 @@ else {
   function onEnded() {
     store.set(posKey, '');
     if (!NEXT) return;
-    $('#nextH').textContent = 'Następny odcinek'; $('#next').classList.add('on');
+    setEpisodesOpen(false); clearInterval(nextTimer);
+    $('#nextH').textContent = playlist ? playlistModel.episodeName(playlist.episodes[nextIndex],nextIndex) : 'Następny odcinek'; $('#next').classList.add('on');
     let left = 8; const arc = $('#nextArc'), C = 326.7;
     const tick = () => { $('#nextP').textContent = `Start za ${left} s`; arc.style.transition = 'stroke-dashoffset 1s linear'; arc.style.strokeDashoffset = C * (left - 1) / 8; };
     arc.style.transition = 'none'; arc.style.strokeDashoffset = C; requestAnimationFrame(tick);
@@ -986,7 +1068,7 @@ else {
   // ---- menu ----
   const menu = $('#menu');
   const openMenu = o => { menu.classList.toggle('open', o); $('#bSet').classList.toggle('on', o); };
-  $('#bSet').onclick = e => { e.stopPropagation(); openMenu(!menu.classList.contains('open')); };
+  $('#bSet').onclick = e => { e.stopPropagation(); setEpisodesOpen(false); openMenu(!menu.classList.contains('open')); };
   function closeMenuOutside(e) { if (!menu.contains(e.target) && !$('#bSet').contains(e.target)) openMenu(false); }
   document.addEventListener('pointerdown', closeMenuOutside);
   const speeds = [0.5, 0.75, 1, 1.25, 1.5, 2];
@@ -1033,7 +1115,7 @@ else {
   let idleT;
   function wake() {
     setUi(true); clearTimeout(idleT);
-    idleT = setTimeout(() => { if (!v.paused && !menu.classList.contains('open') && !seek.classList.contains('drag')) setUi(false); }, 2800);
+    idleT = setTimeout(() => { if (!v.paused && !menu.classList.contains('open') && !$('#episodePanel').classList.contains('open') && !seek.classList.contains('drag')) setUi(false); }, 2800);
   }
   wrap.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') wake(); });
   $('#ctrl').addEventListener('pointerdown', wake);
@@ -1043,7 +1125,8 @@ else {
 
   // ---- klawiatura ----
   function onKey(e) {
-    if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Escape' && $('#episodePanel').classList.contains('open')) { setEpisodesOpen(false); e.preventDefault(); return; }
+    if (e.target.closest?.('#episodePanel, #episodeQuick, #bEpisodes') || e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
     if ($('#keys').classList.contains('on')) { $('#keys').classList.remove('on'); e.preventDefault(); return; }
     if (!locked && e.shiftKey && e.key.startsWith('Arrow')) {   // Shift + strzałki = przesuwanie napisów o 1%
       if (e.key === 'ArrowUp') subShift = clampY(subShift + .01); else if (e.key === 'ArrowDown') subShift = clampY(subShift - .01);
@@ -1080,3 +1163,4 @@ else {
 </script>
 </body>
 </html>
+

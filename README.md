@@ -55,3 +55,33 @@ ffmpeg -i ep01.mkv -map 0:s:0 ep01.ass
 ffmpeg -dump_attachment:t "" -i ep01.mkv
 ```
 Jeśli wideo jest w HEVC/10-bit albo audio w DTS, trzeba przekodować: `-c:v libx264 -crf 20 -preset slow -pix_fmt yuv420p -c:a aac -b:a 160k`.
+
+
+## Playlisty i stałe linki (Firebase)
+
+- Otwórz generator bez parametrów, zarejestruj konto e-mail/hasło lub zaloguj się.
+- Uzupełnij odcinek, dodawaj kolejne przez **+ Dodaj odcinek**; zmieniaj ich kolejność strzałkami. Wszystkie dotychczasowe pola dotyczą wybranego odcinka. Miniaturka to adres obrazu/postera. Limit: 200 odcinków.
+- Kliknij **Zapisz player i utwórz stałe linki**. Link **`?series=ID`** i kod iframe pozostają identyczne po zmianach. Link **`?edit=ID`** otwiera edytor, lecz zapis wymaga zalogowania na konto twórcy. Nie przechowuj poufnych adresów ani tokenów w publicznej playliście.
+- W odtwarzaczu przycisk **Odcinki** otwiera panel listy z tytułami i miniaturkami. Po zakończeniu bieżącego odcinka uruchamia się istniejące odliczanie (8 s), po którym odtwarza się kolejny odcinek z playlisty. Można je anulować; na ostatnim odcinku nie ma automatycznego przekierowania.
+- Zmiana odcinka przeładowuje player, zachowując możliwość osadzenia w iframe. Autostart jest wyciszony zgodnie z ograniczeniami przeglądarek; tryb natywnego pełnego ekranu/PiP może wymagać ponownego włączenia. Oglądany odcinek ma własny identyfikator, więc zmiana kolejności nie zmienia jego identyfikatora. Odśwież stronę, aby wczytać najnowszą wersję po edycji.
+- Stare linki `?v=…` i tradycyjny generator nadal działają bez Firebase. W ustawieniach starego playera można wybrać **Utwórz edytowalną kopię odcinka**. Stary link zawierający dane w URL nie może sam stać się dynamiczny; należy udostępnić nowy link `?series=ID`.
+
+### Backend
+
+Aplikacja webowa korzysta z Firebase Authentication (Email/Password) i Realtime Database projektu `player-9746d` (europe-west1). Konfiguracja w `firebase-client.mjs` to publiczna konfiguracja klienta, nie klucz konta serwisowego. Nie ma backendu Node ani konieczności budowania aplikacji. Reguły w `database.rules.json` pozwalają odczytać konkretną playlistę bez logowania, ale nie całą bazę. Tylko zalogowany właściciel może zapisywać; nie można przejąć rekordu przez zmianę UID ani usunąć całego playera. Reguły zostały opublikowane w projekcie. Edycja fabrycznego linku nie jest zabezpieczeniem samym w sobie — autoryzacja odbywa się w bazie.
+
+### Testy
+
+`node --test tests/playlist-model.test.mjs` sprawdza model danych, zgodność parametrów, odrzucanie niebezpiecznych URL, kolejność i stałe linki. Reguły można bez zapisywania testowych danych sprawdzić w **Realtime Database → Rules → Rules playground** (odczyt bez logowania, zapis bez logowania, zapis z poprawnym/niepoprawnym UID).
+
+
+Test przeglądarkowy (izoluje Firebase przez mock, nie tworzy kont ani danych produkcyjnych):
+```bash
+npm install --no-save playwright
+npx playwright install chromium
+ffmpeg -f lavfi -i color=c=purple:s=320x180:r=24 -t 2 -c:v libvpx-vp9 -pix_fmt yuv420p -y sample.webm
+python -m http.server 8765
+# W drugim terminalu:
+node tests/browser-smoke.cjs
+```
+Plik sample.webm jest wyłącznie lokalnym materiałem testowym. Test sprawdza generator, zapis i edycję, zmianę kolejności, odmowę edycji innego użytkownika w UI, menu odcinków, stare linki oraz automatyczne przełączanie po zakończeniu wideo.

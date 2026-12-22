@@ -1,0 +1,41 @@
+/* Playlist UI inherits the original glass/gradient palette. */
+#gen [hidden],#wrap [hidden]{display:none!important}
+#gen .pl-help{color:var(--muted);font-size:13px;margin:6px 0 12px}
+#gen input[type=email],#gen input[type=password]{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--fg);font:inherit}
+#gen button:disabled{opacity:.42;cursor:not-allowed}
+#gen #plStatus,#gen #plSaveStatus{min-height:1.5em;color:var(--muted);margin:12px 0 0;overflow-wrap:anywhere}
+#gen #plStatus.error,#gen #plSaveStatus.error{color:#ff9eb2}
+#gen .plAccount{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#gen .plEditRow{display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:11px;padding:5px 7px;margin:6px 0;background:rgba(0,0,0,.18)}
+#gen .plEditRow.selected{border-color:var(--a1);background:color-mix(in srgb,var(--a1) 8%,transparent)}
+#gen .plEditName{flex:1;min-width:0;text-align:left;padding:8px;overflow-wrap:anywhere}
+#gen .plMini{width:32px;height:32px;flex:0 0 32px;border-radius:8px;background:rgba(255,255,255,.07);font-size:18px}
+#gen .plMini:hover:not(:disabled){background:rgba(255,255,255,.15)}
+#gen #plCurrent{margin:18px 0 8px;color:var(--muted);font-weight:600}
+#gen .plChecks{display:flex;flex-wrap:wrap;gap:12px 22px}
+#gen .plChecks label{display:flex;align-items:center;gap:7px}
+#gen .plChecks input{accent-color:var(--a1)}
+#episodeQuick{position:absolute;right:14px;bottom:14px;z-index:12;display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--glass);backdrop-filter:blur(20px);font-weight:700}
+#wrap.started:not(:has(#err.on)) #episodeQuick{display:none}
+#episodeQuick svg{width:20px;height:20px}
+#episodePanel{position:absolute;right:14px;bottom:89px;z-index:12;width:min(410px,calc(100% - 28px));max-height:calc(100% - 106px);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:rgba(20,17,32,.94);backdrop-filter:blur(20px);box-shadow:0 20px 60px #0009;transform:translateY(12px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .25s var(--ease),visibility .25s}
+#episodePanel.open{opacity:1;transform:translateY(0);visibility:visible;pointer-events:auto}
+#wrap:not(.started) #episodePanel,#wrap:has(#err.on) #episodePanel{bottom:62px;max-height:calc(100% - 76px)}
+#episodePanel header{padding:14px 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+#episodePanel header div{flex:1;min-width:0}
+#episodePanel header b{display:block;font:700 15px var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#episodePanel header small{color:var(--muted)}
+#episodePanel header button{font-size:22px;width:32px;height:32px;border-radius:9px}
+#episodePanel header button:hover{background:var(--glass-hi)}
+#episodeList{overflow:auto;overscroll-behavior:contain;padding:7px}
+.episodeRow{width:100%;display:flex;align-items:center;text-align:left;gap:12px;padding:8px;border-radius:12px;min-height:60px;border:1px solid transparent}
+.episodeRow:hover{background:var(--glass-hi)}
+.episodeRow.current{border-color:color-mix(in srgb,var(--a1) 65%,transparent);background:color-mix(in srgb,var(--a1) 12%,transparent)}
+.epThumb{width:98px;aspect-ratio:16/9;flex:0 0 98px;border-radius:8px;background:linear-gradient(135deg,#252139,#100e1a);display:grid;place-items:center;overflow:hidden;color:var(--muted);font-weight:700}
+.epThumb img{width:100%;height:100%;object-fit:cover}
+.epMeta{flex:1;min-width:0;overflow-wrap:anywhere}
+.epMeta small{display:block;color:var(--muted);font-size:11px}
+.epMeta strong{display:block;font-weight:600;line-height:1.25}
+.episodeRow.current .epMeta small{color:var(--a1)}
+#seriesLoading{position:absolute;inset:0;z-index:15;display:grid;place-items:center;background:#000;color:var(--muted);font-weight:600}
+@container(max-width:560px){#episodePanel{right:8px;bottom:77px;width:min(370px,calc(100% - 16px));max-height:calc(100% - 88px)}.epThumb{width:76px;flex-basis:76px}#episodeQuick{right:8px;bottom:8px}#wrap:not(.started) #episodePanel{bottom:54px;max-height:calc(100% - 66px)}}
