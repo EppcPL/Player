@@ -977,8 +977,8 @@ else {
     if (OP && t >= OP[0] && t < OP[1] - 1) { r = OP; name = 'opening'; } else if (ED && t >= ED[0] && t < ED[1] - 1) { r = ED; name = 'ending'; }
     if (r && autoSkip && !skipped.has(name) && !v.paused) { skipped.add(name); v.currentTime = r[1]; toast('Pominięto ' + name); r = null; }
     skipRange = r;   // klawisz S działa przez cały opening/ending
-    // przycisk sam wisi tylko przez pierwszą 1/4 openingu/endingu (min. 5 s); później wraca, gdy widać kontrolki
-    const win = r ? Math.max(5, (r[1] - r[0]) / 4) : 0, early = r && t < r[0] + win;
+    // Opening: 1/8 długości (min. 2,5 s); ending: 1/4 (min. 5 s). Potem przycisk wraca przy kontrolkach.
+    const win = r ? (name === 'opening' ? Math.max(2.5, (r[1] - r[0]) / 8) : Math.max(5, (r[1] - r[0]) / 4)) : 0, early = r && t < r[0] + win;
     $('#skip').classList.toggle('on', !!r && (early || wrap.classList.contains('ui')));
     if (r) { $('#skipT').textContent = 'Pomiń ' + name; $('#skip').style.setProperty('--left', (early ? 1 - (t - r[0]) / win : 0) * 100 + '%'); }
   }
