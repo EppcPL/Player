@@ -320,7 +320,7 @@
       <div class="sp"></div>
       <button class="b" id="bSubs" aria-label="Napisy (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M7 13h4M13 13h4M7 16h7"/></svg></button>
       <button class="b wide" id="bPip" aria-label="Obraz w obrazie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><rect x="12" y="11" width="7" height="6" rx="1.5" fill="currentColor" stroke="none"/></svg></button>
-      <button class="b" id="bEpisodes" aria-label="Odcinki" aria-expanded="false" aria-controls="episodePanel" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M7 21h10M10 8l5 2.5L10 13z" fill="currentColor"/></svg></button>
+      <button class="b" id="bEpisodes" aria-label="Odcinki" aria-expanded="false" aria-controls="episodePanel" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="11" rx="2"/><path d="M7 8h6M7 11h4M7 19h12a2 2 0 0 0 2-2V8"/></svg><span>Odcinki</span></button>
       <button class="b" id="bSet" aria-label="Ustawienia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
       <button class="b" id="bFs" aria-label="Pełny ekran (F)"></button>
     </div>
@@ -328,7 +328,7 @@
 
   <button id="episodeQuick" aria-expanded="false" aria-controls="episodePanel" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M7 21h10M10 8l5 2.5L10 13z" fill="currentColor"/></svg> Odcinki</button>
   <aside id="episodePanel" aria-label="Lista odcinków" aria-hidden="true" inert>
-    <header><div><b id="episodeTitle">Odcinki</b><small id="episodeCount"></small></div><button id="episodeClose" aria-label="Zamknij listę odcinków">×</button></header>
+    <header><div><span class="episode-kicker">Lista odcinków</span><b id="episodeTitle">Odcinki</b><small id="episodeCount"></small></div><button id="episodeClose" aria-label="Zamknij listę odcinków"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
     <div id="episodeList"></div>
   </aside>
   <div id="seriesLoading" hidden>Wczytywanie playlisty…</div>
@@ -352,9 +352,10 @@
   </div>
 
   <div id="next"><div class="card">
-    <div class="ring"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="52" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="5"/><circle id="nextArc" cx="56" cy="56" r="52" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+    <div id="nextThumb" hidden><img alt=""></div>
+    <div class="next-content"><div class="ring"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="52" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="5"/><circle id="nextArc" cx="56" cy="56" r="52" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
       <button id="nextGo" aria-label="Następny odcinek"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></button></div>
-    <h3 id="nextH">Następny odcinek</h3><p id="nextP">za 8 s</p>
+    <div class="next-info"><span>Następny odcinek</span><h3 id="nextH">Następny odcinek</h3><p id="nextP">za 8 s</p></div></div>
     <button class="cancel" id="nextX">Zostań tutaj</button>
   </div></div>
 
@@ -386,8 +387,17 @@
 </div>
 
 <div id="gen"><main>
-  <h1>Osadź odcinek z napisami</h1>
-  <p class="lead">Utwórz odtwarzacz, dodaj odcinki i zapisz playlistę. Możesz też nadal wygenerować tradycyjny link bez konta.</p>
+  <header class="studio-head">
+    <div class="studio-heading"><div class="studio-symbol" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="7" width="36" height="30" rx="9" stroke="currentColor" stroke-width="2"/><path d="m19 15 11 7-11 7V15Z" fill="currentColor"/></svg></div><div><h1>Osadź odcinek z napisami</h1><p class="lead">Twórz playlisty, konfiguruj player i udostępniaj stałe linki.</p></div></div>
+  </header>
+  <div class="studio-grid"><aside class="studio-sidebar">
+  <section class="card studio-playlist">
+    <div class="studio-cardhead"><h2>Playlista</h2><span id="plCurrent"></span></div>
+    <label for="plTitle">Nazwa playlisty</label><input id="plTitle" type="text" maxlength="200" placeholder="Nazwa serii">
+    <div id="plList"></div>
+    <div class="btns"><button class="btn ghost" id="plAdd">+ Dodaj odcinek</button></div>
+  </section>
+
   <section class="card" id="plAuth">
     <h2>Konto właściciela</h2>
     <p>Oglądanie nie wymaga logowania. Tylko właściciel może zapisywać zmiany.</p>
@@ -398,16 +408,9 @@
     <div class="plAccount" id="plAccount" hidden><span id="plAccountLabel"></span><button class="btn ghost" id="plLogout">Wyloguj</button></div>
     <p id="plStatus" role="status" aria-live="polite">Ładowanie Firebase…</p>
   </section>
+  </aside><div class="studio-editor">
   <section class="card">
-    <h2>Playlista</h2>
-    <label for="plTitle">Nazwa playlisty</label><input id="plTitle" type="text" maxlength="200" placeholder="Nazwa serii">
-    <div id="plList"></div>
-    <div class="btns"><button class="btn ghost" id="plAdd">+ Dodaj odcinek</button></div>
-    <div id="plCurrent"></div>
-  </section>
-
-  <section class="card">
-    <h2>Pliki</h2>
+    <h2>Źródła odtwarzania</h2>
     <p>Wideo musi mieć bezpośredni link: plik .mp4 (H.264 + AAC) albo strumień .m3u8. Linki z Dropboxa i GitHuba możesz wklejać bez zmian.</p>
     <label for="gV">Wideo</label>
     <input type="text" id="gV" placeholder="https://www.dropbox.com/scl/fi/…/odcinek.mp4?rlkey=…&dl=0">
@@ -418,7 +421,7 @@
   </section>
 
   <section class="card">
-    <h2>Odcinek</h2>
+    <h2>Szczegóły odcinka</h2>
     <p>Czasy openingu i endingu wpisz jak na zegarze, np. 1:30-3:00. Pojawi się wtedy przycisk pomijania.</p>
     <div class="two">
       <div><label for="gT">Tytuł</label><input type="text" id="gT" placeholder="Nazwa anime"></div>
@@ -441,7 +444,7 @@
   </section>
 
   <section class="card out" id="gOut" hidden>
-    <h2>Gotowe</h2>
+    <h2>Udostępnij player</h2>
     <label for="gCode">Kod do wklejenia</label>
     <textarea id="gCode" readonly rows="4"></textarea>
     <label for="gLink">Bezpośredni link</label>
@@ -450,6 +453,7 @@
     <div id="gEditRow" hidden><label for="gEditLink">Link do edycji (tylko właściciel)</label><input type="text" id="gEditLink" readonly><div class="btns"><button class="btn ghost" id="gCopyEdit">Kopiuj link edycji</button><button class="btn ghost" id="gOpenEdit">Otwórz edytor</button></div></div>
     <div class="prev"><iframe id="gPrev" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
   </section>
+  </div></div>
 </main></div>
 
 <script type="module">
@@ -544,6 +548,16 @@ else {
   const nextIndex = playlist ? playlistModel.nextEpisodeIndex(playlistIndex, playlist.episodes) : -1;
   const episodeUrl = (i, autoplay = true) => playlistModel.playerLink('series',route.get('series'),playlist.episodes[i].id,autoplay);
   const NEXT = playlist ? (nextIndex >= 0 ? episodeUrl(nextIndex) : null) : q.get('next') ? fixUrl(q.get('next')) : null;
+  if(playlist && nextIndex >= 0) {
+    const nextParams = new URLSearchParams(playlist.episodes[nextIndex].params);
+    const imageUrl = playlistModel.safeUrl(nextParams.get('p'), BASE);
+    if(imageUrl) {
+      const image = $('#nextThumb img');
+      image.onload = () => $('#nextThumb').hidden = false;
+      image.onerror = () => $('#nextThumb').hidden = true;
+      image.src = fixUrl(imageUrl);
+    }
+  }
   let setEpisodesOpen = () => {};
   if (!playlist) {
     $('#importLegacy').hidden = false;
@@ -581,9 +595,9 @@ else {
         image.onload=()=>thumb.replaceChildren(image); image.src=fixUrl(poster);
       }
       const meta=document.createElement('span'); meta.className='epMeta';
-      const detail=document.createElement('small'); detail.textContent=i===playlistIndex?'Oglądasz · Odcinek '+(i+1):'Odcinek '+(i+1);
+      const detail=document.createElement('small'); detail.textContent=i===playlistIndex?'Oglądasz · Odcinek '+(i+1):i===nextIndex?'Następny · Odcinek '+(i+1):'Odcinek '+(i+1);
       const name=document.createElement('strong'); name.textContent=playlistModel.episodeName(ep,i);
-      meta.append(detail,name);row.append(thumb,meta);
+      meta.append(detail,name);const indicator=document.createElement('span'); indicator.className='epIndicator'; indicator.setAttribute('aria-hidden','true'); indicator.textContent=i===playlistIndex?'▶':'›'; row.append(thumb,meta,indicator);
       row.onclick=()=>{if(i===playlistIndex)setEpisodesOpen(false);else location.assign(episodeUrl(i));};
       list.append(row);
     });
