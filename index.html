@@ -400,7 +400,7 @@
   <div class="studio-grid"><aside class="studio-sidebar">
   <section class="card studio-playlist">
     <div class="studio-cardhead"><h2>Playlista</h2><span id="plCurrent"></span></div>
-    <label for="plTitle">Nazwa playlisty</label><input id="plTitle" type="text" maxlength="200" placeholder="Nazwa serii">
+    <label for="plSelect">Playlisty</label><select id="plSelect"></select><div class="btns"><button class="btn ghost" id="plAddList" type="button">+ Dodaj playlistę</button></div><label for="plTitle">Nazwa playlisty</label><input id="plTitle" type="text" maxlength="200" placeholder="Nazwa playlisty">
     <div id="plList"></div>
     <div class="btns"><button class="btn ghost" id="plAdd">+ Dodaj odcinek</button></div>
   </section>
@@ -452,7 +452,7 @@
 
   <section class="card out" id="gOut" hidden>
     <h2>Udostępnij player</h2>
-    <label for="gStart">Zacznij od odcinka</label><select id="gStart"><option value="">Pierwszy odcinek</option></select>
+    <label for="gPlaylistStart">Playlista w linku</label><select id="gPlaylistStart" hidden></select><label for="gStart">Zacznij od odcinka</label><select id="gStart"><option value="">Pierwszy odcinek</option></select>
     <label for="gCode">Kod do wklejenia</label>
     <textarea id="gCode" readonly rows="4"></textarea>
     <label for="gLink">Bezpośredni link</label>
@@ -491,14 +491,15 @@ function setAccent(c) {
   if (hex[1]) document.documentElement.style.setProperty('--a2', '#' + hex[1]);
 }
 const route = new URLSearchParams(location.search);
-let playlist = null, playlistIndex = 0, seriesError = null, playlistModel;
+let playlist = null, playlistIndex = 0, playlistId = '', seriesError = null, playlistModel;
 if (route.has('series')) {
   $('#seriesLoading').hidden = false;
   try {
     playlistModel = await import('./playlist-model.mjs');
     if (!playlistModel.validId(route.get('series'))) throw new Error('Nieprawidłowy link do playera.');
     const { fetchSeries } = await import('./firebase-client.mjs');
-    playlist = playlistModel.readSeries(await fetchSeries(route.get('series')), BASE);
+    const saved=playlistModel.readSeries(await fetchSeries(route.get('series')), BASE);
+    playlist=saved.playlists.find(pl=>pl.id===route.get('playlist'))||saved.playlists[0]; playlistId=playlist.id;
     const requested = route.get('episode');
     if (requested) {
       playlistIndex = playlist.episodes.findIndex(ep => ep.id === requested);
@@ -554,7 +555,7 @@ else {
   let subDelay = parseFloat((q.get('o') || '0').replace(',', '.')) || 0;
   const OP = parseRange(q.get('op')), ED = parseRange(q.get('ed'));
   const nextIndex = playlist ? playlistModel.nextEpisodeIndex(playlistIndex, playlist.episodes) : -1;
-  const episodeUrl = (i, autoplay = true) => playlistModel.playerLink('series',route.get('series'),playlist.episodes[i].id,autoplay);
+  const episodeUrl = (i, autoplay = true) => playlistModel.playerLink('series',route.get('series'),playlist.episodes[i].id,autoplay,location.href,playlistId);
   const NEXT = playlist ? (nextIndex >= 0 ? episodeUrl(nextIndex) : null) : q.get('next') ? fixUrl(q.get('next')) : null;
   if(playlist && nextIndex >= 0) {
     const nextParams = new URLSearchParams(playlist.episodes[nextIndex].params);
@@ -578,6 +579,7 @@ else {
     const panel = $('#episodePanel'), list = $('#episodeList');
     $('#bEpisodes').hidden = false; $('#episodeQuick').hidden = false;
     $('#episodeTitle').textContent = playlist.title || 'Odcinki';
+    $('#episodePanel header .episode-kicker').textContent = playlist.title || 'Lista odcinków';
     $('#episodeCount').textContent = (playlistIndex+1) + ' / ' + playlist.episodes.length + ' odcinków';
     setEpisodesOpen = open => {
       panel.classList.toggle('open',open); panel.inert=!open;
