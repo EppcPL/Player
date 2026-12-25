@@ -901,6 +901,10 @@ else {
   v.addEventListener('volumechange', () => { updVol(); store.set('vol', v.volume); store.set('muted', v.muted ? '1' : '0'); });
   for (const e of ['waiting', 'seeking']) v.addEventListener(e, () => wrap.classList.add('loading'));
   for (const e of ['playing', 'canplay', 'seeked', 'pause']) v.addEventListener(e, () => wrap.classList.remove('loading'));
+  // Schowaj poprzedni komunikat, gdy odtwarzanie faktycznie ruszyło.
+  const clearVideoError = () => $('#err').classList.remove('on');
+  v.addEventListener('playing', clearVideoError);
+  v.addEventListener('canplay', clearVideoError);
   v.addEventListener('ended', onEnded);
   v.addEventListener('error', () => {
     if (hls || hlsFailed) return;   // błędy HLS obsługuje hls.js
