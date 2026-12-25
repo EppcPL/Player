@@ -842,8 +842,8 @@ else {
     hls.levels.map((l, i) => [l, i]).sort((a, b) => (b[0].height || b[0].bitrate) - (a[0].height || a[0].bitrate))
       .slice(0, 4).forEach(([l, i]) => add(name(l), i));
   }
-
-
+  function showError(msg) { $('#errM').textContent = msg; $('#errU').textContent = src.length > 120 ? src.slice(0, 117) + '…' : src; $('#err').classList.add('on'); }
+  loadSource();
   if (isHls) $('#prev .shot').classList.add('none');   // podgląd klatki tylko dla zwykłych plików
   const vol = parseFloat(store.get('vol')); if (!isNaN(vol)) v.volume = vol;
   if (store.get('muted') === '1' && !v.autoplay) v.muted = true;
@@ -901,10 +901,6 @@ else {
   v.addEventListener('volumechange', () => { updVol(); store.set('vol', v.volume); store.set('muted', v.muted ? '1' : '0'); });
   for (const e of ['waiting', 'seeking']) v.addEventListener(e, () => wrap.classList.add('loading'));
   for (const e of ['playing', 'canplay', 'seeked', 'pause']) v.addEventListener(e, () => wrap.classList.remove('loading'));
-  // Schowaj poprzedni komunikat, gdy odtwarzanie faktycznie ruszyło.
-  const clearVideoError = () => $('#err').classList.remove('on');
-  v.addEventListener('playing', clearVideoError);
-  v.addEventListener('canplay', clearVideoError);
   v.addEventListener('ended', onEnded);
   v.addEventListener('error', () => {
     if (hls || hlsFailed) return;   // błędy HLS obsługuje hls.js
