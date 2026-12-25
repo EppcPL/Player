@@ -842,8 +842,15 @@ else {
     hls.levels.map((l, i) => [l, i]).sort((a, b) => (b[0].height || b[0].bitrate) - (a[0].height || a[0].bitrate))
       .slice(0, 4).forEach(([l, i]) => add(name(l), i));
   }
-  function showError(msg) { $('#errM').textContent = msg; $('#errU').textContent = src.length > 120 ? src.slice(0, 117) + '…' : src; $('#err').classList.add('on'); }
-  loadSource();
+function showError(msg) {
+  $('#errM').textContent = msg;
+  $('#errU').textContent = src.length > 120 ? src.slice(0, 117) + '…' : src;
+  $('#err').classList.add('on');
+}
+
+function hideError() {
+  $('#err').classList.remove('on');
+}  loadSource();
   if (isHls) $('#prev .shot').classList.add('none');   // podgląd klatki tylko dla zwykłych plików
   const vol = parseFloat(store.get('vol')); if (!isNaN(vol)) v.volume = vol;
   if (store.get('muted') === '1' && !v.autoplay) v.muted = true;
