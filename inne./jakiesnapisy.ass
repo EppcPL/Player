@@ -95,7 +95,6 @@ Dialogue: 0,0:02:15.90,0:02:21.32,OP Kara,,0,0,0,karaoke,{\k19}REA{\k19}SON {\k1
 Dialogue: 0,0:02:15.90,0:02:21.32,OP PL,,0,0,0,karaoke,Nie zdradzaj mi powodu, dla którego mnie całujesz.
 Dialogue: 1,0:02:27.00,0:02:33.13,Title,Ep Title,0,0,0,,{\fad(0,519)\pos(854.629,594.114)}『Pokaz! Konkurs strojów kąpielowych!』
 Dialogue: 3,0:02:27.00,0:02:33.13,Title,Ep Title,0,0,0,,{\fad(0,519)\pos(412.8,599.6)}Odcinek 13
-Dialogue: 3,0:02:27.00,0:02:33.13,Credits,Ep Title,0,0,0,,{\fad(0,519)}Tłumaczenie: OromisMasta
 Dialogue: 5,0:02:32.04,0:02:34.31,Default,Mina,0,0,0,,{\an8}Lisara, zjedzmy razem...
 Dialogue: 5,0:02:34.31,0:02:37.05,Default,Lisara,0,0,0,,{\an8}Musimy znaleźć pozostałych sześciu z tych ośmiu geniuszy.
 Dialogue: 5,0:02:37.05,0:02:39.18,Default,Ryousuke,0,0,0,,Znowu będziemy się wszystkich o nich wypytywać?{TO TLC done: please change this accordingly, Ryousuke is referring to a previous event which I don't know of, so, this is as accurate as I can get.}
