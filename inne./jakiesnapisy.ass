@@ -53,7 +53,7 @@ Dialogue: 0,0:01:00.58,0:01:05.71,OP PL,,0,0,0,,rozpal mnie i daj się ponieść
 Dialogue: 0,0:01:05.71,0:01:07.25,OP Kara,,0,0,0,,{\k24}{\k9}hi{\k8}to{\k12}tsu {\k13}ni {\k12}na{\k12}ro{\k12}u {\k126}yo
 Dialogue: 0,0:01:05.71,0:01:07.25,OP PL,,0,0,0,,Stańmy się jednością!
 Dialogue: 1,0:01:13.96,0:01:16.68,OP Kara,,0,0,0,,{\k16}{\k34}o{\k41}yo{\k36}i{\k18}da {\k22}me{\k50}se{\k53}n
-Dialogue: 0,0:01:14.00,0:01:17.00,Default,,0,0,0,,{\an5\pos(1680,430)}Tłumaczenie: Twoje Napisy
+Dialogue: 2,0:01:14.00,0:01:17.00,Default,,0,0,0,,{\an5\pos(1110,290)}Tłumaczenie: Twoje Napisy
 Dialogue: 1,0:01:13.96,0:01:16.68,OP PL,,0,0,0,,Twe pożądliwe spojrzenie
 Dialogue: 1,0:01:16.68,0:01:19.85,OP Kara,,0,0,0,,{\k31}fu{\k23}ra{\k17}chi {\k12}na {\k20}sa{\k17}ma{\k20}yo{\k21}e{\k11}ru {\k39}e{\k15}go{\k39}i{\k18}zu{\k28}mu
 Dialogue: 1,0:01:16.68,0:01:19.85,OP PL,,0,0,0,,i ten twój skandaliczny egoizm.
